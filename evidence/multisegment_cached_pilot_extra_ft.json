@@ -1,0 +1,199 @@
+{
+  "schema": "r149_multisegment_cached_pilot_v1",
+  "status": "POSITIVE_PILOT_NOT_PROMOTED",
+  "note": "Fine-tune from v2 dice1 ckpt250 on 48 cached extra public PHercParis4 patches (from 7 converted segments; public CC BY-NC 4.0), 200 steps lr1e-4 custom BCE+Dice with random y/x flip; extra-segment diagnostics are training-contaminated for this model and must not be used; R67/R68/w00 dev remain dev diagnostics; not promoted to candidate due tiny dev regression/small data/custom script; motivates cloud multi-segment training.",
+  "base_v2": {
+    "dev": {
+      "n": 6821934,
+      "n_pos": 2500537,
+      "n_neg": 4321397,
+      "prevalence": 0.3665437103319968,
+      "auroc": 0.9569946554504607,
+      "auprc": 0.9330493549455781,
+      "balanced_acc": 0.8818612212661665,
+      "tpr": 0.9202667267071033,
+      "tnr": 0.8434557158252297,
+      "tp": 2301161,
+      "fp": 676490,
+      "tn": 3644907,
+      "fn": 199376,
+      "logits_mean": -0.35736706852912903,
+      "logits_std": 3.863515853881836
+    },
+    "r67": {
+      "n": 84139,
+      "n_pos": 41746,
+      "n_neg": 42393,
+      "prevalence": 0.49615517179904683,
+      "auroc": 0.5468187712905858,
+      "auprc": 0.5221904283873112,
+      "balanced_acc": 0.526536152400279,
+      "tpr": 0.2981363483926604,
+      "tnr": 0.7549359564078976,
+      "tp": 12446,
+      "fp": 10389,
+      "tn": 32004,
+      "fn": 29300,
+      "logits_mean": -1.9590529203414917,
+      "logits_std": 3.089268445968628
+    },
+    "r68": {
+      "n": 40981,
+      "n_pos": 6614,
+      "n_neg": 34367,
+      "prevalence": 0.16139186452258364,
+      "auroc": 0.8225059963703657,
+      "auprc": 0.4499514073091792,
+      "balanced_acc": 0.7071356888740454,
+      "tpr": 0.6409132143937103,
+      "tnr": 0.7733581633543807,
+      "tp": 4239,
+      "fp": 7789,
+      "tn": 26578,
+      "fn": 2375,
+      "logits_mean": -1.9701228141784668,
+      "logits_std": 3.3543386459350586
+    }
+  },
+  "seed42_ft200": {
+    "dev": {
+      "n": 6821934,
+      "n_pos": 2500537,
+      "n_neg": 4321397,
+      "prevalence": 0.3665437103319968,
+      "auroc": 0.9557584481604116,
+      "auprc": 0.9310261357068023,
+      "balanced_acc": 0.8780982442870053,
+      "tpr": 0.9250361022452377,
+      "tnr": 0.8311603863287729,
+      "tp": 2313087,
+      "fp": 729623,
+      "tn": 3591774,
+      "fn": 187450,
+      "logits_mean": -0.2330070585012436,
+      "logits_std": 3.7843093872070312
+    },
+    "r67": {
+      "n": 84139,
+      "n_pos": 41746,
+      "n_neg": 42393,
+      "prevalence": 0.49615517179904683,
+      "auroc": 0.5489274543977205,
+      "auprc": 0.5275092021999432,
+      "balanced_acc": 0.5327771032580391,
+      "tpr": 0.3416375221578115,
+      "tnr": 0.7239166843582667,
+      "tp": 14262,
+      "fp": 11704,
+      "tn": 30689,
+      "fn": 27484,
+      "logits_mean": -1.706084966659546,
+      "logits_std": 3.0581114292144775
+    },
+    "r68": {
+      "n": 40981,
+      "n_pos": 6614,
+      "n_neg": 34367,
+      "prevalence": 0.16139186452258364,
+      "auroc": 0.8342546865721787,
+      "auprc": 0.48329096242226693,
+      "balanced_acc": 0.7188110299550463,
+      "tpr": 0.6605684910795283,
+      "tnr": 0.7770535688305642,
+      "tp": 4369,
+      "fp": 7662,
+      "tn": 26705,
+      "fn": 2245,
+      "logits_mean": -1.9064360857009888,
+      "logits_std": 3.3459455966949463
+    }
+  },
+  "seed43_ft200": {
+    "dev": {
+      "n": 6821934,
+      "n_pos": 2500537,
+      "n_neg": 4321397,
+      "prevalence": 0.3665437103319968,
+      "auroc": 0.9553885174668454,
+      "auprc": 0.9303158895601841,
+      "balanced_acc": 0.876859865305034,
+      "tpr": 0.9259263110283911,
+      "tnr": 0.827793419581677,
+      "tp": 2315313,
+      "fp": 744173,
+      "tn": 3577224,
+      "fn": 185224,
+      "logits_mean": -0.18707098066806793,
+      "logits_std": 3.7797937393188477
+    },
+    "r67": {
+      "n": 84139,
+      "n_pos": 41746,
+      "n_neg": 42393,
+      "prevalence": 0.49615517179904683,
+      "auroc": 0.5485668592498433,
+      "auprc": 0.5296704735414327,
+      "balanced_acc": 0.5299738993368769,
+      "tpr": 0.33287021511042975,
+      "tnr": 0.7270775835633241,
+      "tp": 13896,
+      "fp": 11570,
+      "tn": 30823,
+      "fn": 27850,
+      "logits_mean": -1.7059904336929321,
+      "logits_std": 3.0428144931793213
+    },
+    "r68": {
+      "n": 40981,
+      "n_pos": 6614,
+      "n_neg": 34367,
+      "prevalence": 0.16139186452258364,
+      "auroc": 0.8315315985372815,
+      "auprc": 0.4791591843237521,
+      "balanced_acc": 0.7189919049934937,
+      "tpr": 0.6670698518294527,
+      "tnr": 0.7709139581575348,
+      "tp": 4412,
+      "fp": 7873,
+      "tn": 26494,
+      "fn": 2202,
+      "logits_mean": -1.8293356895446777,
+      "logits_std": 3.3481404781341553
+    }
+  },
+  "dev_paired_seed42": {
+    "auroc_diff": -0.0012,
+    "ci95": [
+      -0.00248,
+      0.00014
+    ],
+    "auprc_diff": -0.00401,
+    "auprc_ci": [
+      -0.00644,
+      -0.00194
+    ],
+    "ba_diff": -0.00318,
+    "ba_ci": [
+      -0.00596,
+      -9e-05
+    ]
+  },
+  "cross_paired_seed42_r68": {
+    "auroc_diff": 0.01308,
+    "ci": [
+      0.00454,
+      0.02154
+    ],
+    "auprc_diff": 0.02253,
+    "ci_ap": [
+      0.00163,
+      0.05689
+    ]
+  },
+  "caveats": [
+    "extra segment diagnostics contaminated (patches used in training)",
+    "only 48 cached patches; custom loss/optimizer; 2 seeds deterministic flips",
+    "dev AUPRC/BA tiny but significant regression; not promoted",
+    "not official/Gold/read-text"
+  ]
+}

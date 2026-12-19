@@ -47,3 +47,12 @@ Neither improves both cross-scroll diagnostics vs v2; not promoted. v2 dice1 see
 ## Follow-up label-thickness sweep: dice1 + projection half-thickness 4/4 (rejected)
 
 - Config `run_1k_dice1_th4`, seed42, 1000 steps, `full_3d.label_projection_half_thickness=4`, `background_projection_half_thickness=4`; ckpt250 dev .9576/.9339/.8831; R67 .5458/.5203/.5251; R68 .8203/.4430/.7051; ckpt500–1000 R68 .8070–.8112. Slightly lower cross-scroll than v2 (.5468/.5222 R67, .8225/.4500 R68); rejected, v2 retained. Local evidence `train_ext/eval_run2/dice1_th4`.
+
+
+## Multi-segment cached pilot: extra_ft_200 (positive signal, not promoted)
+
+Fine-tuned v2 dice1 ckpt250 for 200 steps (SGD lr1e-4, custom BCE+Dice, random y/x flips) on 48 cached extra public PHercParis4 patches from the 7 converted extra segments (public CC BY-NC 4.0; extra-segment diagnostics become training-contaminated and are not used).
+- seed42 ft200: dev .9558/.9310/.8781; R67 .5489/.5275/.5328; R68 .8343/.4833/.7188 (vs v2 .9570/.9330/.8819; .5468/.5222/.5265; .8225/.4500/.7071). R68 paired per-crop AUROC +.0131 CI[+.0045,+.0215], AUPRC +.0225 CI[+.0016,+.0569]; R67 tiny positive CI crosses 0.
+- seed43 ft200 (different random order/flips, same 48 patches): dev .9554/.9303/.8769; R67 .5486/.5297/.5300; R68 .8315/.4792/.7190 — direction replicated.
+- Dev paired differences: AUROC -.0012 CI[-.0025,+.0001], AUPRC -.0040 CI[-.0064,-.0019], BA -.0032 CI[-.0060,-.0001] (tiny but slight regression).
+- Decision: **not promoted** to official candidate (only 48 patches, custom script, small dev regression, extra diagnostics contaminated); recorded as positive pilot motivating cloud multi-segment training with all 14,298 patches. Evidence: `evidence/multisegment_cached_pilot_extra_ft.json`.

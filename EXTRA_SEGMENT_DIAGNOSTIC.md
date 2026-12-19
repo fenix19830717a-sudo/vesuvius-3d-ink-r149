@@ -92,3 +92,33 @@
 
 - Paired per-patch: candidate wins 5/6 AUROC (+0.0813, 95% CI [+0.0347,+0.1113]), 5/6 AUPRC (+0.0384, CI [-0.0039,+0.0736]), 5/6 BA (+0.0599, CI [+0.0195,+0.1040]). Depth-shift control rises for both; real-minus-depth gap +0.0506 (candidate) vs +0.0340 (baseline). Exploratory same-scroll, 6 patches, locally converted public 2D labels; not official/Gold/read-text.
 - Evidence: `evidence/extra_segment_20231012184424_results.json`.
+
+
+## Seventh (last) extra segment: PHercParis4 `20231007101619` (6 patches, exploratory only)
+
+- Provenance: public S3 `PHercParis4/segments/20231007101619/ink-labels/2.4um-volume-20260411134726/20260918/{inklabels,supervision}.zarr/` (2D Zarr v3 level0 `52040×108140`, 5.6B pixels) and 2.4 µm mesh; converted locally to 65-plane pyramid via `write_label_zarr` (ink labels 189.4s; supervision 230.8s); not redistributed and not used in training. `InkDataset` discovered 3313 patches; fixed exploratory subset indices `[0,550,1100,1650,2200,2750]` (6 patches; patch 0 has zero positive labels and is excluded from per-patch AUROC) read through the stock `full_3d` pipeline. Evaluated on CPU (16 threads).
+- Results (pooled on supervision>0 voxels):
+
+| Model | AUROC | AUPRC | Balanced Acc | Macro AUROC | Depth-shift control AUROC |
+|---|---:|---:|---:|---:|---:|
+| Candidate D1 ckpt250 | **0.8037** | **0.6224** | **0.7053** | **0.8825** | 0.5445 |
+| Baseline ckpt_012000_adapted | 0.7064 | 0.4097 | 0.6120 | 0.7806 | 0.5371 |
+
+- Paired per-patch (valid paired n=5): candidate wins 4/5 AUROC (+0.1019, 95% CI [+0.0131,+0.2335]), 5/5 AUPRC (+0.1970, CI [+0.0582,+0.4163]), 4/5 BA (+0.1078, CI [+0.0124,+0.2219]). Depth-shift control ~0.54 for both; real-minus-depth gap +0.2592 (candidate) vs +0.1693 (baseline). Same exploratory caveats: same scroll, 6 patches, locally converted public 2D labels, public data license CC BY-NC 4.0; not official/Gold/read-text.
+- Evidence: `evidence/extra_segment_20231007101619_results.json`.
+
+## All 7 extra public segments summary (exploratory, same scroll)
+
+Candidate D1 ckpt250 vs baseline `ckpt_012000_adapted` pooled AUROC/AUPRC:
+
+| Segment | Patches | Candidate AUROC/AUPRC | Baseline AUROC/AUPRC |
+|---|---:|---|---|
+| 20231031143852 | 12 | .8140/.7460 | .7744/.6516 |
+| 20231106155351 | 8 | .7391/.7706 | .5696/.5879 |
+| 20230702185753 | 6 | .7071/.6461 | .6083/.4727 |
+| 20231210121321 | 6 | .8322/.8480 | .7746/.7147 |
+| 20230929220926 | 6 | .7722/.8422 | .6903/.7618 |
+| 20231012184424 | 6 | .7594/.8098 | .6865/.7315 |
+| 20231007101619 | 6 | .8037/.6224 | .7064/.4097 |
+
+All seven are same-scroll PHercParis4 exploratory diagnostics (not training data; depth-shift controls often elevated; not official/Gold/read-text). They support that D1 generalizes better than the baseline across different Paris4 segments, but do not satisfy the official cross-scroll readable-text bar.

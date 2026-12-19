@@ -37,3 +37,17 @@
 
 - Paired per-patch (8 patches): candidate wins 8/8 on AUROC, AUPRC, and balanced accuracy; mean paired diffs AUROC +0.2109 (95% CI [+0.1584,+0.2716]), AUPRC +0.1650 ([+0.1144,+0.2237]), BA +0.1530 ([+0.0935,+0.2101]). Depth-shift control is ~equal for both (~0.624), so the candidate's real-minus-depth gap is positive (~0.115) while baseline's is negative (~-0.055), but the control remains high; exploratory only.
 - Evidence: `evidence/extra_segment_20231106155351_results.json`. Same caveats: same scroll, single segment, 8 patches, locally converted public 2D labels; not official/Gold/read-text.
+
+
+## Third extra segment: PHercParis4 `20230702185753` (6 patches, exploratory only)
+
+- Provenance: public S3 `PHercParis4/segments/20230702185753/ink-labels/2.4um-volume-20260411134726/20260918/{inklabels,supervision}.zarr/` (2D Zarr v3 level0 `50600×36400`) and 2.4 µm mesh; converted locally to 65-plane pyramid via `write_label_zarr`; not redistributed and not used in training. `InkDataset` discovered 1504 patches; fixed exploratory subset indices `[0,250,500,750,1000,1250]` (6 patches) read through the stock `full_3d` pipeline.
+- Results (pooled on supervision>0 voxels):
+
+| Model | AUROC | AUPRC | Balanced Acc | Macro AUROC | Macro AUPRC | Depth-shift control AUROC |
+|---|---:|---:|---:|---:|---:|---:|
+| Candidate D1 ckpt250 | **0.7071** | **0.6461** | **0.6551** | **0.6835** | **0.6373** | 0.5745 |
+| Baseline ckpt_012000_adapted | 0.6083 | 0.4727 | 0.5812 | 0.5950 | 0.5086 | 0.5909 |
+
+- Paired per-patch (6 patches): candidate wins 5/6 AUROC and 6/6 AUPRC and balanced accuracy; mean paired diffs AUROC +0.0886 (95% CI [+0.0180,+0.1695]), AUPRC +0.1288 ([+0.0557,+0.2005]), BA +0.0773 ([+0.0526,+0.1082]). Depth-shift control is lower for candidate (0.5745 vs 0.5909), real-minus-depth gap +0.1326 vs +0.0174; still exploratory same-scroll, 6 patches, locally converted public 2D labels; not official/Gold/read-text.
+- Evidence: `evidence/extra_segment_20230702185753_results.json`.

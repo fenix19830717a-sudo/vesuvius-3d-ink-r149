@@ -91,6 +91,7 @@ The wrapper reconstructs `weights/candidate_model_model_only.pt` from `weights/p
 
 ## Additional diagnostics and engineering documentation
 
+- `training/GPU_RUN2_REPORT.md` — GPU run2 ablations (later source, lower LR, no-aug, soups): all rejected under cross-scroll gate; D1 ckpt250 retained.
 - `EXTRA_SEGMENT_DIAGNOSTIC.md` — exploratory 12-patch diagnostic on a second public PHercParis4 labeled segment (not used in training; not Gold/official).
 - `DELIVERY_READINESS.md` — requirement-by-requirement delivery checklist, verification summary, known limitations, and user handoff steps.
 

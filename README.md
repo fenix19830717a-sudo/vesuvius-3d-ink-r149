@@ -76,7 +76,7 @@ checkpoint and fixture is recorded in `evidence/candidate_infer_real_fixture_man
   multi-GPU/full-volume throughput proof, License for source `ckpt_012000`/data beyond challenge
   open-data terms (see `TRAINING_DATA_MANIFEST.md`), weights hosting >100 MB (GitHub LFS/external
   release needed).
-- Public GitHub release is available at this repository. The official Google Form was submitted on 2026-12-19 using the user-authorized Google account (confirmation "response recorded" saved locally; personal details not stored in this repository). Official clarification emails have not been sent.
+- Public GitHub release is available at this repository. The official Google Form was submitted on 2026-12-19 using the user-authorized Google account (confirmation "response recorded" saved locally; personal details not stored in this repository). An official clarification email was sent to team@scrollprize.org on 2026-12-19 (from the user-authorized Google account; local 0600 evidence).
 
 ## Official-evaluation wrapper
 

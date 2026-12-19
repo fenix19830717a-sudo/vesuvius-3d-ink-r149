@@ -1,5 +1,7 @@
 # 3D Ink Detection — Stage Candidate Method Write-up (R149)
 
+> **Current submitted candidate update (2026-12-19, v2)** — the repository `weights/parts/` now mirror the v2 candidate: `run_1k_dice1/ckpt_000250.pth` with `LabelSmoothedDCAndBCELoss weight_dice=1.0` (otherwise identical data/split/seed42/architecture/hyperparameters to the D1 description below). Full checkpoint SHA256 `af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812`; public model-only SHA256 `a4f5e92c566bb731631030eeb8d2d25668f89c62f4c797bd2e4a6d62644f4753`. Diagnostics vs D1 ckpt250: w00 dev pooled AUROC/AUPRC/BA .9570/.9330/.8819 (tiny pooled difference; paired CIs cross 0; per-patch macro AUROC .9424 vs .9416); R67 .5468/.5222/.5265 vs .5464/.5141/.5192; R68 .8225/.4500/.7071 vs .8182/.4301/.7035; 7 same-scroll extra public Paris4 segments 5/7 higher; seed43 replication cross-scroll direction consistent (R67 .5273/.5105 vs .5222/.5014, R68 .8281/.4826 vs .8245/.4595). See `training/GPU_RUN3_DICE_REPORT.md` and `evidence/gpu_run3_dice_report.json`. The sections below document the earlier D1 candidate (weight_dice 0.25, full SHA `154ee733...`) and remain historical dev diagnostics; no official/read-text claim.
+
 ## Method
 
 Pure-CT single-channel 3D U-Net (`vesuvius_unet`, autoconfigured 6-stage encoder/decoder,

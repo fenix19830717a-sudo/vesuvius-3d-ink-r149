@@ -17,7 +17,7 @@ source 980 boxes, hashes, configs). This file summarizes.
 | Split file | original local split SHA256 `9d482a1042ce89c9ba0bf92af4f672cca5c09edff4aa4571f66725e6e65e8d10`; public sanitized copy `training/patches_spatial_split.sanitized.json` (path prefixes replaced; coordinates unchanged; SHA in `training/patches_spatial_split.meta.json`) |
 | Exact coordinates | train 791 bboxes + dev 114 bboxes in `evidence/training_data_manifest.json`; all within ranges above |
 | Training steps | 1000 iterations, batch 1, FP32, seed 42, SGD lr 1e-3, warmup 50, cosine; budget used 1017 s V100 |
-| Selected weights | step 250: `weights/candidate_model.pth`, SHA256 `154ee73351b3d44bb4b7b58329dbbf3a95e75cf2019fc1f25cdb4fb377f5c7f5` |
+| Selected weights | v2 step 250 (`run_1k_dice1`, `weight_dice=1.0`): `weights/candidate_model.pth`, SHA256 `af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812`; config `training/pure_ct_finetune_dice1.json`; historical D1 full SHA `154ee73351b3d44bb4b7b58329dbbf3a95e75cf2019fc1f25cdb4fb377f5c7f5` |
 
 ## 2. Initial weights chain (`ckpt_012000.pth`)
 

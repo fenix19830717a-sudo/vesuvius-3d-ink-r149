@@ -1,6 +1,8 @@
+> **2026-12-19 update**: public `weights/parts/` now serve the v2 dice1 candidate (full SHA `af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812`, model-only `a4f5e92c566bb731631030eeb8d2d25668f89c62f4c797bd2e4a6d62644f4753`); frozen local stage package remains D1 historical evidence (`154ee73351b3d44bb4b7b58329dbbf3a95e75cf2019fc1f25cdb4fb377f5c7f5`). See `training/GPU_RUN3_DICE_REPORT.md`.
+
 # Submission Stage Status (2026-12-19)
 
-## Ready in this package (public mirror + local frozen package)
+## Ready in this package
 - [x] Candidate weights `weights/candidate_model.pth` (ckpt250, SHA256 `154ee733...`).
 - [x] Inference script `candidate_infer.py` (single crop 80x128x128 <=1.23 mm/side; robust_mad per crop;
       overlap blend only; sparse native-grid `code.zarr/0`; `--z-range`/ROI; resume/repair; tests pass).
@@ -11,7 +13,8 @@
 - [x] Other checkpoints/trajectory (250/500/750/1000) in `../train_ext/run_1k/`.
 
 ## Not ready / must do before official submission
-- [x] Public GitHub mirror created: https://github.com/fenix19830717a-sudo/vesuvius-3d-ink-r149 ; model-only weight (389 MB FP32, SHA256 e3e053c8...) stored as 130 base64 parts under `weights/parts/` with `weights/reconstruct_weights.py`; full 778 MiB training checkpoint remains in local frozen package.
+- [ ] Public GitHub/LFS/hosting for 778 MiB weight (current GitHub private snapshot has only <=100 MB
+      files; needs Git LFS or external release link; Form asks for repo link).
 - [ ] Decide final submitted checkpoint after any further training (seed-43 replication done; selected
       stage candidate remains seed42 ckpt250); do not overfit checkpoint choice to dev metrics.
 - [ ] Read-text/papyrology evaluation on independent/reserved regions (not done; rules require >=5

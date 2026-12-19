@@ -16,9 +16,9 @@ organizers' decision. DEV diagnostics only; no official attainment/read-text cla
 | No PHerc0172 (internal G1 DENY), PHerc1447/0306B mixed, PHerc0800, R67/R68 in training | `training_data_manifest.json` exclusions_confirmed; manifest coordinate lists only w00; R67/R68 dev diagnostics only. | PASS |
 | Code, weights, training data publicly released under open license by deadline | Public repo `vesuvius-3d-ink-r149` main: MIT code, CC BY-NC 4.0 weights/docs declaration, model-only weight reconstructable from 130 base64 parts, training-data coordinate manifest; full 778 MiB checkpoint remains local. Licensing confirmation open. | READY (license confirmation pending) |
 | Submit code, weights, inference script for whole volume or z-range, instructions, write-up, training volume/region list | Public repo + `candidate_infer.py` (`--z-range`/ROI, resume/repair), `RUN_INSTRUCTIONS.md`, `WRITEUP.md`, `TRAINING_DATA_MANIFEST.md`/JSON. | READY |
-| Mention preferred recto slab thickness | `SLAB_THICKNESS.md`: ±3 native level-2 voxels (~±29 µm; total ~58 µm) rendering hint; weights/settings unchanged. | READY (hint) |
+| Mention preferred recto slab thickness | Not yet chosen (evaluation informs slab); can be added without weights/settings change. | OPEN |
 | Readable text / papyrology evidence | NOT DONE; R67/R68 surface-point dev diagnostics only; no claim of official attainment/read-text. | NOT CLAIMED |
-| Full-volume/full-z performance | V100 80x1024x1024 ROI benchmark: 3.82 tiles/s, 176s, peak 9777 MiB (`PERFORMANCE_BENCHMARK.md`); 13-volume z32 native tiling estimate 1.4–2.1 GPU-days (`FULL_VOLUME_SCALING.md`); real full scroll full-z not run. | PARTIAL / OPEN |
+| Full-volume/full-z performance | Not benchmarked on real 8–9 µm full scroll; small ROI/V100 fixture + CPU mock only. | OPEN |
 
 ## Form / user actions
 - Google Form submission and Terms checkbox: user action; local draft

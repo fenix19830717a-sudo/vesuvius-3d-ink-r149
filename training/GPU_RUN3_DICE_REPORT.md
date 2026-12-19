@@ -1,0 +1,24 @@
+# GPU Run 3 — Dice-term weight ablation (weight_dice=1.0) and v2 candidate
+
+**Status: v2 candidate selected 2026-12-19; dev/cross diagnostics only, not official/Gold/read-text.**
+
+## Change
+Single-variable change vs D1: `LabelSmoothedDCAndBCELoss` `weight_dice` 0.25 -> 1.0 (`weight_ce`=1.0), same PHercParis4 w00 train791/dev114/buffer75 split, deterministic FP32, 80x128x128, batch1, 1000 steps, SGD lr1e-3, warmup50, seed42, default augmentation, start `ckpt_012000_adapted`.
+
+## Selected v2 checkpoint
+- Full checkpoint: `ckpt_000250.pth` SHA256 `af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812`
+- Model-only: SHA256 `a4f5e92c566bb731631030eeb8d2d25668f89c62f4c797bd2e4a6d62644f4753` (reconstructed from `weights/parts/`)
+- Config: `training/pure_ct_finetune_dice1.json`
+
+## Diagnostics (seed42, v2 vs previous D1)
+| Metric | D1 ckpt250 | v2 dice1 ckpt250 |
+|---|---:|---:|
+| w00 dev pooled AUROC / AUPRC / BA | .95732 / .93351 / .88437 | .9570 / .9330 / .8819 |
+| R67 PHerc0500P2 AUROC / AUPRC / BA | .54643 / .51412 / .51919 | **.5468 / .5222 / .5265** |
+| R68 PHerc0841 AUROC / AUPRC / BA | .81822 / .43015 / .70352 | **.8225 / .4500 / .7071** |
+
+- Paired per-crop v2-D1: R67 AUROC +.0060 CI[-.0048,+.0171], AUPRC +.0102 CI[-.0012,+.0229], BA +.0109 CI[+.0022,+.0209]; R68 AUROC +.0177 CI[+.0049,+.0286], AUPRC +.0151 CI[+.0044,+.0263], BA +.0071 CI[+.0009,+.0139].
+- Extra 7 public Paris4 segments (same-scroll exploratory): 5/7 AUROC/AUPRC higher than D1; seg values in evidence JSON.
+- Seed43 replication (dice1 vs seed43 baseline): dev .9608/.9379/.8916 vs .9607/.9378/.8922; R67 .5273/.5105/.4976 vs .5222/.5014/.4944; R68 .8281/.4826/.7179 vs .8245/.4595/.7178 — consistent cross-scroll direction, dev unchanged.
+- Real PHerc0125 reserved single-crop smoke with new model-only weights: 48/48 chunks complete, 0.402s, peak 9777.17MiB (engineering only; no labels/training/read-text claim).
+- Caveats: dev pooled differences tiny and non-significant; R67/R68 dev diagnostics; depth-shift control caveat remains; no readable-text claim.

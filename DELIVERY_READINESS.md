@@ -22,6 +22,8 @@ Repository: `fenix19830717a-sudo/vesuvius-3d-ink-r149` · latest main commit rec
 
 ## 2. Engineering verification summary
 
+- Current v2 candidate (dice1, `weight_dice=1.0`) diagnostics: dev .9570/.9330/.8819; R67 .5468/.5222/.5265; R68 .8225/.4500/.7071; seed43 replication cross-scroll improvements; 7 extra same-scroll segments 5/7 higher; real PHerc0125 reserved-crop smoke 48/48 complete. See `training/GPU_RUN3_DICE_REPORT.md`.
+
 - Frozen stage package (local, not in this public mirror): 1178 files, `SHA256SUMS` `8bbd149a246ead48537ca4cb1dc26a81bed856117563a6e7ce537bb62a8ea2eb`; 23/23 checks PASS.
 - CPU mock suites: v1 `tests/test_candidate_infer.py` PASS; v2 `tests/test_candidate_infer_v2.py` 9/9 PASS (default lru512, LRU parity, z-range, resume, corrupt/missing repair, parameter mismatch, >2.5 mm, CPU --amp rejection).
 - Real-device engineering smokes on public GP13 reserved regions (no labels/training/read-text claim): PHerc0125 single crop (48/48 chunks, 0.377 s, 9777 MiB), PHerc0125 multi-tile 160×192×192 (12 crops/180 blocks, 3.555 s, determinism 0 diffs), PHerc0268 8.640 µm single crop (48/48 chunks, 0.39 s), full-global-shape sparse output `[20840,8387,8387]` with 64 chunks, and public model-only weights parity to full checkpoint (0 byte diffs).
@@ -39,7 +41,7 @@ Repository: `fenix19830717a-sudo/vesuvius-3d-ink-r149` · latest main commit rec
 ## 4. User handoff steps
 
 1. Review `RUN_INSTRUCTIONS.md`, `OFFICIAL_EVALUATION_RUNBOOK.md`, `TRAINING_DATA_RELEASE.md`, `WRITEUP.md`, and `COMPLIANCE_MATRIX.md`.
-2. Verify weights rebuild: `python3 weights/reconstruct_weights.py` → SHA256 `e3e053c84b9778520d57dc7167b687bee840615db2d1e1deefd7a7e31f2c4929`.
+2. Verify weights rebuild: `python3 weights/reconstruct_weights.py` → SHA256 `a4f5e92c566bb731631030eeb8d2d25668f89c62f4c797bd2e4a6d62644f4753`.
 3. Verify training data: `python3 training/fetch_public_training_data.py --out <dir>` (26 files, 718,700 bytes, hashes checked).
 4. Run tests: `python3 -B tests/test_candidate_infer_v2.py` (and v1 test).
 5. Official Google Form was submitted on 2026-12-19 using the user-authorized account with this repository link; clarification email was sent to team@scrollprize.org on 2026-12-19.

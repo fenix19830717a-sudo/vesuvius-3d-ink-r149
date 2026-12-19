@@ -83,7 +83,51 @@
   },
   "caveats": [
     "default remains FP32; --amp optional",
-    "dev comparison is same-scroll w00 spatial dev only; cross-scroll R67/R68 not separately re-evaluated under FP16",
+    "w00 dev and R67/R68 cross-scroll dev metrics under FP16 differ from FP32 by <=3.3e-5 AUROC and <=1e-5 AUPRC (all dev diagnostics; R67 non-blind mixed, R68 provenance gate failed; not official/gold)",
     "same weights/settings requirement: use one precision consistently across all evaluation scrolls"
-  ]
+  ],
+  "cross_scroll_dev_compare": {
+    "r67": {
+      "fp16": {
+        "auroc": 0.5464496401342821,
+        "auprc": 0.5141276776950404,
+        "balanced_acc": 0.519228759046413
+      },
+      "fp32": {
+        "auroc": 0.5464285158230903,
+        "auprc": 0.5141182078028252,
+        "balanced_acc": 0.5191935586417575
+      },
+      "delta": {
+        "auroc": 2.1124311191833556e-05,
+        "auprc": 9.469892215174802e-06,
+        "balanced_acc": 3.520040465543328e-05
+      },
+      "fp16_elapsed_sec": 7.75,
+      "fp16_peak_gpu_mib": 5289.35,
+      "fp16_macro_auroc": 0.5747038592873135,
+      "fp32_macro_auroc": 0.57465707839804
+    },
+    "r68": {
+      "fp16": {
+        "auroc": 0.8182507354995376,
+        "auprc": 0.4301423660052022,
+        "balanced_acc": 0.7035632160404086
+      },
+      "fp32": {
+        "auroc": 0.8182178125338397,
+        "auprc": 0.430146596735375,
+        "balanced_acc": 0.7035167165033009
+      },
+      "delta": {
+        "auroc": 3.292296569790132e-05,
+        "auprc": -4.230730172749553e-06,
+        "balanced_acc": 4.64995371076693e-05
+      },
+      "fp16_elapsed_sec": 7.86,
+      "fp16_peak_gpu_mib": 5289.35,
+      "fp16_macro_auroc": 0.6450855230416416,
+      "fp32_macro_auroc": 0.6450661849952698
+    }
+  }
 }

@@ -87,7 +87,7 @@ The wrapper reconstructs `weights/candidate_model_model_only.pt` from `weights/p
 
 ## Performance-optimized inference (`candidate_infer_v2.py`)
 
-`candidate_infer_v2.py` uses O(1) journal metadata (`stream-journal.jsonl`), optional fsync, and z-innermost block order for tile reuse; optional `--amp` enables CUDA FP16 autocast (default FP32; V100 ~5.1 GB vs 9.8 GB peak, dev metrics within ~1e-5, see `PERFORMANCE_BENCHMARK.md`); it is code-identical to v1 on the real fixture and benchmarked at 3.82 tiles/s on V100 (80x1024x1024 ROI, 675 tiles/3072 blocks/98 MB, 176.4 s, peak 9777 MiB). See `PERFORMANCE_BENCHMARK.md`; use `--weights weights/candidate_model_model_only.pt --villa-root vendor/villa`.
+`candidate_infer_v2.py` uses O(1) journal metadata (`stream-journal.jsonl`), optional fsync, and z-innermost block order for tile reuse; optional `--amp` enables CUDA FP16 autocast (default FP32; V100 ~5.1 GB vs 9.8 GB peak, dev and R67/R68 cross-scroll dev metrics within ~3e-5 AUROC, see `PERFORMANCE_BENCHMARK.md`); it is code-identical to v1 on the real fixture and benchmarked at 3.82 tiles/s on V100 (80x1024x1024 ROI, 675 tiles/3072 blocks/98 MB, 176.4 s, peak 9777 MiB). See `PERFORMANCE_BENCHMARK.md`; use `--weights weights/candidate_model_model_only.pt --villa-root vendor/villa`.
 
 
 ## Additional diagnostics and engineering documentation

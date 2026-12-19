@@ -1,0 +1,76 @@
+{
+  "schema": "r149_extra_segment_ct_chunk_requirements_v1",
+  "chunk_bytes": 2097152,
+  "note": "native level2 CT chunks (128^3, 2MiB raw) needed by InkDataset patches computed from mesh crop_bbox; local volume_cache hit checked against current 1479 cached PHercParis4 level2 chunks; planning only",
+  "segments": {
+    "20231031143852": {
+      "patches": 748,
+      "unique_native_chunks": 814,
+      "bytes": 1707081728,
+      "cache_hit": 111,
+      "cache_missing": 703,
+      "missing_bytes": 1474297856,
+      "cap_bytes": 814
+    },
+    "20231106155351": {
+      "patches": 1307,
+      "unique_native_chunks": 1240,
+      "bytes": 2600468480,
+      "cache_hit": 92,
+      "cache_missing": 1148,
+      "missing_bytes": 2407530496,
+      "cap_bytes": 1240
+    },
+    "20230702185753": {
+      "patches": 1504,
+      "unique_native_chunks": 1554,
+      "bytes": 3258974208,
+      "cache_hit": 456,
+      "cache_missing": 1098,
+      "missing_bytes": 2302672896,
+      "cap_bytes": 1554
+    },
+    "20231210121321": {
+      "patches": 2219,
+      "unique_native_chunks": 2278,
+      "bytes": 4777312256,
+      "cache_hit": 123,
+      "cache_missing": 2155,
+      "missing_bytes": 4519362560,
+      "cap_bytes": 2278
+    },
+    "20230929220926": {
+      "patches": 944,
+      "unique_native_chunks": 1046,
+      "bytes": 2193620992,
+      "cache_hit": 51,
+      "cache_missing": 995,
+      "missing_bytes": 2086666240,
+      "cap_bytes": 1046
+    },
+    "20231012184424": {
+      "patches": 4263,
+      "unique_native_chunks": 3226,
+      "bytes": 6765412352,
+      "cache_hit": 257,
+      "cache_missing": 2969,
+      "missing_bytes": 6226444288,
+      "cap_bytes": 3226
+    },
+    "20231007101619": {
+      "patches": 3313,
+      "unique_native_chunks": 2877,
+      "bytes": 6033506304,
+      "cache_hit": 96,
+      "cache_missing": 2781,
+      "missing_bytes": 5832179712,
+      "cap_bytes": 2877
+    }
+  },
+  "union_unique_native_chunks": 8854,
+  "union_bytes": 18568183808,
+  "union_GiB": 17.29,
+  "cache_missing_union": 8003,
+  "cache_missing_union_bytes": 16783507456,
+  "cache_missing_union_GiB": 15.63
+}

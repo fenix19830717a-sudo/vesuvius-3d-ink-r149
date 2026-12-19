@@ -45,3 +45,22 @@ Converted extra segments total 14,298 patches (plus w00 980). All 7 extra public
 - Provenance/source manifest: `evidence/extra_public_segments_manifest.json` (segment UUIDs, S3 URLs, mesh hashes, patch counts).
 - Extra segment results: `train_ext/extra_segment_eval/*`, public `EXTRA_SEGMENT_DIAGNOSTIC.md`, `evidence/extra_segment_*_results.json`.
 - Form submitted 2026-12-19 (local 0600 record); current candidate D1 ckpt250 unchanged.
+
+
+## Exact CT chunk requirements for extra-segment training (computed 2026-12-19)
+
+From mesh `crop_bbox` over every discovered patch (native level2 chunks 128³, 2 MiB raw each):
+
+| Segment | Patches | Unique CT chunks | Raw MiB | Current local cache hit | Missing chunks |
+|---|---:|---:|---:|---:|---:|
+| 20231031143852 | 748 | 814 | 1,628 | 111 | 703 |
+| 20231106155351 | 1307 | 1240 | 2,480 | 92 | 1148 |
+| 20230702185753 | 1504 | 1554 | 3,108 | 456 | 1098 |
+| 20231210121321 | 2219 | 2278 | 4,556 | 123 | 2155 |
+| 20230929220926 | 944 | 1046 | 2,092 | 51 | 995 |
+| 20231012184424 | 4263 | 3226 | 6,452 | 257 | 2969 |
+| 20231007101619 | 3313 | 2877 | 5,754 | 96 | 2781 |
+| **Union** | 14,298 | **8,854** | **17.29 GiB** | — | **8,003 chunks ≈ 15.63 GiB** |
+
+- Local vc_reader cache holds 1,479 PHercParis4 level-2 chunks; union missing is 15.63 GiB, so local proxy download is not recommended. A cloud instance with fast S3 bandwidth can mirror these chunks (or stream via vc_reader with a ≥20 GiB cache) and cache them before multi-segment training.
+- Full details: `evidence/extra_segment_ct_chunk_requirements.json`. Planning only; no multi-segment training run executed yet.

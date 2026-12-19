@@ -52,6 +52,7 @@ exact training-data coordinates, licenses/notices, and reproducible dev/cross-sc
 ```bash
 cd submission_stage_20261219
 PYTHONPATH="$PWD/vendor/villa/vesuvius/src" <VESUVIUS_ROOT>/.venv/bin/python -B tests/test_candidate_infer.py
+python3 -B tests/test_candidate_infer_v2.py   # v2 mock tests: lru512, z-range, resume/repair, >2.5mm
 sha256sum -c SHA256SUMS
 ```
 

@@ -88,3 +88,12 @@ From v2 dice1 ckpt250, 500 steps lr5e-5 custom BCE+Dice, 50% from 300 cached w00
 - ft250: dev .95703/.93309/.88125; R67 .5458/.5227; R68 .8271/.4649.
 - ft500: dev .95692/.93295/.88082; R67 .5460/.5243; R68 .8265/.4650.
 Dev matches v2 (.9570/.9330/.8819) closely while R68 gains +.0046 AUROC/+ .015 AP; weaker cross gain than extra-only ft500 but better dev preservation. Not promoted (pilot/custom script); supports cloud balanced multi-segment training. Evidence `evidence/mixed300_528_pilot.json`.
+
+
+## Soup v2 + 528-patch multi-segment fine-tune (not promoted)
+
+Weight soups between v2 dice1 ckpt250 and the 528-patch extra public segment ft500 checkpoint:
+- seed42 α=0.25: dev .95698/.93291/.88161; R67 .5467/.5232; R68 .8256/.4597.
+- seed42 α=0.50: dev .95693/.93271/.88126; R67 .5465/.5243; R68 .8287/.4690.
+- seed43 ft500 α=0.50: dev .9566/.9324/.8804; R67 .5472/.5236; R68 .8278/.4698.
+Consistent R68 gains (+.005–.006 AUROC/+ .020 AUPRC) with tiny dev drop (-.0001–.0004); R67 flat/slightly improved. Not promoted (tiny gain, custom pilot weights, extra diagnostics contaminated); evidence `evidence/soup_v2_extra528_evidence.json`; candidate for cloud-scale retrain.

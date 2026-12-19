@@ -39,3 +39,8 @@ The CT level-2 volume is large and is not included in this repository or downloa
 - No GP13 reserved region data was used for training, fine-tuning, distillation, pseudo-labeling, initialization, or as a teacher; PHercParis4 is not a GP13 list volume. PHerc0172, PHerc1447/PHerc0306B, PHerc0800 fixture, and R67/R68 dev diagnostics were not training data.
 - Code is MIT; candidate weights and documentation/data descriptions are CC BY-NC 4.0 (allowed by the 3D Ink Prize rule). The CT scan, labels, supervision mask, and mesh are distributed by the Vesuvius Challenge open-data bucket; this repository provides fetch/verification scripts and exact hashes rather than redistributing them.
 - No personal information or credentials are included in the public repository.
+
+
+## 5. Dataset license (public bucket)
+
+The `vesuvius-challenge-open-data` S3 bucket root contains `LICENSE.txt` (19,346 bytes, SHA256 `3711f963c05d0be80d53e5923308a6dee31b203da23435c9cfb7c7b6e4dd5e19`), the Creative Commons **Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)** license; the open-data README also states `CC-BY-NC 4.0`. `PHercParis4/LICENSE.txt` itself is 404, so the bucket-root license is treated as the controlling public notice for the PHercParis4 CT volume, labels, supervision masks and mesh. This repository does not redistribute the raw CT/labels/mesh; it provides public S3 URLs, SHA256 hashes, and fetch/verification scripts. Our code is MIT; our weights/documentation are CC BY-NC 4.0, compatible with both the bucket license and the 3D Ink rule allowing non-commercial licenses. Final form T&C wording clarification remains with the user.

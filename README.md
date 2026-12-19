@@ -79,6 +79,12 @@ checkpoint and fixture is recorded in `evidence/candidate_infer_real_fixture_man
 - Actual Google Form submission, public GitHub release, and official emails remain user actions;
   no form was submitted and no official email was sent by this work.
 
+## Official-evaluation wrapper
+
+`bash run_official_inference.sh --zarr <volume.zarr/0> --out <out> --native-spacing-um <pitch> [--origin Z Y X --shape SZ SY SX | --z-range Z0 Z1] --output-manifest <out>/manifest.json`
+
+The wrapper reconstructs `weights/candidate_model_model_only.pt` from `weights/parts/` if missing, applies the fixed config/villa path/device defaults (`DEVICE=cuda`, `PYTHON=python3` overridable), and calls `candidate_infer_v2.py` with `--lru-tiles 512` (overridable by later CLI flags). See `RUN_INSTRUCTIONS.md` and `OFFICIAL_EVALUATION_RUNBOOK.md`.
+
 ## Performance-optimized inference (`candidate_infer_v2.py`)
 
 `candidate_infer_v2.py` uses O(1) journal metadata (`stream-journal.jsonl`), optional fsync, and z-innermost block order for tile reuse; it is code-identical to v1 on the real fixture and benchmarked at 3.82 tiles/s on V100 (80x1024x1024 ROI, 675 tiles/3072 blocks/98 MB, 176.4 s, peak 9777 MiB). See `PERFORMANCE_BENCHMARK.md`; use `--weights weights/candidate_model_model_only.pt --villa-root vendor/villa`.

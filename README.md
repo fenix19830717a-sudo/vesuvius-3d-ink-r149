@@ -81,3 +81,9 @@ checkpoint and fixture is recorded in `evidence/candidate_infer_real_fixture_man
 ## Performance-optimized inference (`candidate_infer_v2.py`)
 
 `candidate_infer_v2.py` uses O(1) journal metadata (`stream-journal.jsonl`), optional fsync, and z-innermost block order for tile reuse; it is code-identical to v1 on the real fixture and benchmarked at 3.82 tiles/s on V100 (80x1024x1024 ROI, 675 tiles/3072 blocks/98 MB, 176.4 s, peak 9777 MiB). See `PERFORMANCE_BENCHMARK.md`; use `--weights weights/candidate_model_model_only.pt --villa-root vendor/villa`.
+
+
+## Additional diagnostics and engineering documentation
+
+- `RESERVED_REGION_SMOKE.md` — real GP13 PHerc0125 reserved-highest-z single-crop inference smoke (engineering only; no labels/training/read-text claim).
+- `ROW_METRICS.md`, `SLAB_THICKNESS.md`, `FULL_VOLUME_SCALING.md`, `PERFORMANCE_BENCHMARK.md`, `COMPLIANCE_MATRIX.md` — row-structure diagnostics, slab-thickness guidance, scaling estimates, v2 benchmark, and compliance boundary matrix.

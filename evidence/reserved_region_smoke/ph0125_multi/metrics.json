@@ -1,0 +1,40 @@
+{
+  "manifest_sha256": "3dfe1732ed79d26936143f4f1c86f3c0e1c76b36717704feba3cc5aaa0d5465a",
+  "output_chunks": 180,
+  "expected_chunks": 180,
+  "verify_complete": true,
+  "missing_blocks": 0,
+  "bad_blocks": 0,
+  "output_shape": [
+    160,
+    192,
+    192
+  ],
+  "coverage_fraction": 1.0,
+  "tiles_forwarded": 12,
+  "blocks_written": 180,
+  "elapsed_s": 3.555,
+  "peak_gpu_mib": 9777.17,
+  "code_min": 26,
+  "code_max": 253,
+  "code_mean": 112.5203,
+  "decoded_logit_min": -10.2,
+  "decoded_logit_max": 12.5,
+  "decoded_logit_mean": -1.548,
+  "output_chunk_tree_sha256": "fe6afaf16e9296344b2bf7267a4e13e0fa3b1dca230149c53129d78fdc29e344",
+  "repeat_run_changed_codes": 0,
+  "repeat_run_max_abs": 0,
+  "resume_on_complete": {
+    "tiles_forwarded": 0,
+    "blocks_written": 0,
+    "elapsed_s": 0.047,
+    "note": "resumed complete output skipped already-written blocks (idempotent resume)"
+  },
+  "claims": {
+    "training_performed": false,
+    "labels_used": false,
+    "read_text_claim": "NOT_DONE",
+    "real_heldout_verified": false,
+    "official_attainment_claim": "NOT_DONE"
+  }
+}

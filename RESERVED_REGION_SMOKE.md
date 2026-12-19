@@ -37,3 +37,13 @@ Does not prove: any ink-detection quality, readability, held-out performance, pa
 - Same weights/config/settings as PHerc0125 (no per-scroll tuning), FP32 deterministic batch 1 V100: 1 tile, 48/48 blocks, `reader_missing_chunks=0`, `elapsed_s=0.39`, peak GPU 9777.17 MiB, `complete=true`, missing 0, bad 0; repeated run `changed=0`, `max_abs=0`.
 - Code stats (telemetry only): min/max/mean `44/230/112.1138`; decoded logit `-8.4/10.2/-1.5886`; output chunk tree SHA256 `5868495bac7d23e7fa0d5127e3f217f9a91d3de66cb91585b7aa145cc356e7d3`.
 - Evidence: `evidence/reserved_region_smoke/ph0268/{source.json,metrics.json,manifest.json}`. No labels, training, derivative model, or read-text claim.
+
+
+## Multi-tile overlap-blend smoke on real reserved CT (PHerc0125)
+
+- Same public volume PHerc0125; ROI global origin `[15000, 4000, 4000]`, shape `[160, 192, 192]`, entirely in the reserved highest-z third (`z=15000..15160`, `z>=13894`); physical ROI extent `1.498 x 1.797 x 1.797 mm`.
+- Local input Zarr contained only this ROI (8 remote 128^3 chunks, 16 MiB total); each forward crop remained `80x128x128` (1.198 mm max edge), stride `40x64x64`, so 12 adjacent overlapping crops were blended with the separable Hann window across all three axes.
+- V100 FP32 deterministic, same weights/config/settings as the single-crop runs: 12 tiles forwarded, 180/180 blocks written, `reader_missing_chunks=0`, `elapsed_s=3.555` (3.38 tiles/s incl. block writing), peak GPU 9777.17 MiB, `complete=true`, missing 0, bad 0, coverage 1.0.
+- Independent repeat run: `changed=0`, `max_abs=0`. Resume on the complete output skipped all blocks (`tiles_forwarded=0`, `blocks_written=0`, `elapsed_s=0.047`), leaving codes intact.
+- Telemetry only: code min/max/mean `26/253/112.5203`; decoded logit `-10.2/12.5/-1.548`; output chunk tree SHA256 `fe6afaf16e9296344b2bf7267a4e13e0fa3b1dca230149c53129d78fdc29e344`.
+- Evidence: `evidence/reserved_region_smoke/ph0125_multi/{source.json,metrics.json,manifest.json}`. No labels, training, derivative model, read-text, or quality claim.

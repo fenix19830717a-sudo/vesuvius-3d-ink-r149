@@ -1,0 +1,106 @@
+{
+  "volume": "PHerc0125",
+  "official_status": "GP13 public volume (public S3 open data)",
+  "zarr_path": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/0",
+  "remote_shape": [
+    20840,
+    8387,
+    8387
+  ],
+  "remote_chunks": [
+    128,
+    128,
+    128
+  ],
+  "dtype": "|u1",
+  "compressor": null,
+  "native_spacing_um": 9.362,
+  "reserved_zone_definition": "highest 1/3 of z voxel range: z >= 13894 of 20840",
+  "roi_global_origin": [
+    15000,
+    4000,
+    4000
+  ],
+  "roi_shape": [
+    160,
+    192,
+    192
+  ],
+  "roi_global_extent": [
+    [
+      15000,
+      15160
+    ],
+    [
+      4000,
+      4192
+    ],
+    [
+      4000,
+      4192
+    ]
+  ],
+  "roi_extent_mm": [
+    1.49792,
+    1.797504,
+    1.797504
+  ],
+  "roi_reserved_check": "15000 >= 13894 and 15160 <= 20840: entirely within highest-z third",
+  "crop_shape": [
+    80,
+    128,
+    128
+  ],
+  "crop_max_extent_mm": 1.198336,
+  "stride": [
+    40,
+    64,
+    64
+  ],
+  "remote_chunks_used": [
+    "117/31/31",
+    "117/31/32",
+    "117/32/31",
+    "117/32/32",
+    "118/31/31",
+    "118/31/32",
+    "118/32/31",
+    "118/32/32"
+  ],
+  "downloaded_chunks": {
+    "117_31_31.bin": {
+      "bytes": 2097152,
+      "sha256": "34509075aa82b8814723a52ebab61171bfd7ca1b6d6d9866b9821d4d8362ee2f"
+    },
+    "117_31_32.bin": {
+      "bytes": 2097152,
+      "sha256": "29fd6be057e63e2e66003e77fd371ab4922b1c90b2ab3da6d439abdd65fe9ce3"
+    },
+    "117_32_31.bin": {
+      "bytes": 2097152,
+      "sha256": "7c4a3310bd8f5cb66bdb4ef0092be9f9944b0b6415510766ef38d44461747463"
+    },
+    "117_32_32.bin": {
+      "bytes": 2097152,
+      "sha256": "cc6563bd0f62c8b7571631145e7f36c6066462405529cb7ac0818af6f54e0a1b"
+    },
+    "118_31_31.bin": {
+      "bytes": 2097152,
+      "sha256": "36cdaccdce8a3782470d55370043dc20003f6ea5af1a061213a8fd4cb03c997d"
+    },
+    "118_31_32.bin": {
+      "bytes": 2097152,
+      "sha256": "236f20970e116e19149f4a1c30bfc4455a85a9d990b025704f070f35d50628e6"
+    },
+    "118_32_31.bin": {
+      "bytes": 2097152,
+      "sha256": "ef8994a2a0905e689099aca5afb678e10bc963a854382cc2c566f4bb7715bde8"
+    },
+    "118_32_32.bin": {
+      "bytes": 2097152,
+      "sha256": "4629625d8412014b024930b7037c50cdcefc24100b99b987f799cf1990c1d24d"
+    }
+  },
+  "roi_uint8_sha256": "9f40bcb4b024ef1f6da6e5fe49f468e35b5f780fc7c72a5b21bfee65612f4c44",
+  "local_reader_note": "local Zarr contained only this 160x192x192 ROI; each forward crop was 80x128x128 within ROI"
+}

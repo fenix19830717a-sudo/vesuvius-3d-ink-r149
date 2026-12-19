@@ -28,3 +28,8 @@
 ## Python dependencies (not bundled)
 - PyTorch (BSD-style), NumPy (BSD-3-Clause); optional numcodecs for blosc input chunks.
 - Users must install compatible dependencies; see `RUN_INSTRUCTIONS.md`.
+
+
+## Public dataset license (added 2026-12-19)
+
+`vesuvius-challenge-open-data` bucket root `LICENSE.txt` (19,346 bytes, SHA256 `3711f963c05d0be80d53e5923308a6dee31b203da23435c9cfb7c7b6e4dd5e19`) is CC BY-NC 4.0; the open-data README states CC-BY-NC 4.0. `PHercParis4/LICENSE.txt` returns 404, so this bucket license is treated as the public notice for PHercParis4 CT, labels, supervision and mesh. No raw data is redistributed in this repository.

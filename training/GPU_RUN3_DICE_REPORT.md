@@ -56,3 +56,11 @@ Fine-tuned v2 dice1 ckpt250 for 200 steps (SGD lr1e-4, custom BCE+Dice, random y
 - seed43 ft200 (different random order/flips, same 48 patches): dev .9554/.9303/.8769; R67 .5486/.5297/.5300; R68 .8315/.4792/.7190 — direction replicated.
 - Dev paired differences: AUROC -.0012 CI[-.0025,+.0001], AUPRC -.0040 CI[-.0064,-.0019], BA -.0032 CI[-.0060,-.0001] (tiny but slight regression).
 - Decision: **not promoted** to official candidate (only 48 patches, custom script, small dev regression, extra diagnostics contaminated); recorded as positive pilot motivating cloud multi-segment training with all 14,298 patches. Evidence: `evidence/multisegment_cached_pilot_extra_ft.json`.
+
+
+## Multi-segment cached pilot lower-LR sweep (lr=5e-5, not promoted)
+
+Same 48 cached extra public PHercParis4 patches, lr=5e-5 (vs 1e-4), seed42:
+- ft100: dev .9567/.9327/.8809; R67 .5473/.5233; R68 .8262/.4606.
+- ft200: dev .9564/.9321/.8800; R67 .5481/.5249; R68 .8290/.4683.
+Finite steps/LR smoothly trade small dev change for cross-scroll gains; still 48 patches/custom script/extra diagnostics contaminated, so **not promoted**; v2 dice1 retained. Evidence `evidence/multisegment_cached_pilot_lr5e5.json`.

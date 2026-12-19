@@ -19,9 +19,11 @@
 - PHercParis4 level-0/level-2 CT scan: Vesuvius Challenge open data
   (`s3://vesuvius-challenge-open-data/PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/`).
   Not redistributed in this package; only patch coordinates/hashes are listed.
-- PHercParis4 w00 labels: local InkDataset `w00_20231016151002` label zarrs; not redistributed.
-  Redistribution terms of these labels are not asserted here; stage candidate only lists
-  coordinates and hashes.
+- PHercParis4 w00 labels & supervision mask: public Vesuvius Challenge open data
+  `s3://vesuvius-challenge-open-data/PHercParis4/segments/20231016151002/ink-labels/2.4um-volume-20260411134726/20260918/{inklabels,supervision}.zarr/`
+  (26 objects, 718,700 bytes; hashes in `evidence/public_training_data_hashes.json`; script
+  `training/fetch_public_training_data.py`; see `TRAINING_DATA_RELEASE.md`). Local backups matched
+  all 26 public files byte-for-byte (0 mismatches).
 
 ## Python dependencies (not bundled)
 - PyTorch (BSD-style), NumPy (BSD-3-Clause); optional numcodecs for blosc input chunks.

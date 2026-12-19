@@ -14,7 +14,7 @@ source 980 boxes, hashes, configs). This file summarizes.
 | Patch size | 80 x 128 x 128 voxels ZYX (level2) |
 | Source patch index | 980 patches (all w00): SHA256 `8f7f67d8925cc52a1707a2702439af514dd9e8b2070d2a672c6aa6df0ca9aaa7`; bbox ranges z[9433,9513], y[896,5632], x[448,9728] level2 |
 | Spatial split | x-center in [6500,7000) = dev 114 patches; train = center <6244 or >=7256 (791 patches); buffer 75 patches dropped; 0 x-interval intersections |
-| Split file | `evidence/patches_spatial_split.json` SHA256 `9d482a1042ce89c9ba0bf92af4f672cca5c09edff4aa4571f66725e6e65e8d10` |
+| Split file | original local split SHA256 `9d482a1042ce89c9ba0bf92af4f672cca5c09edff4aa4571f66725e6e65e8d10`; public sanitized copy `training/patches_spatial_split.sanitized.json` (path prefixes replaced; coordinates unchanged; SHA in `training/patches_spatial_split.meta.json`) |
 | Exact coordinates | train 791 bboxes + dev 114 bboxes in `evidence/training_data_manifest.json`; all within ranges above |
 | Training steps | 1000 iterations, batch 1, FP32, seed 42, SGD lr 1e-3, warmup 50, cosine; budget used 1017 s V100 |
 | Selected weights | step 250: `weights/candidate_model.pth`, SHA256 `154ee73351b3d44bb4b7b58329dbbf3a95e75cf2019fc1f25cdb4fb377f5c7f5` |
@@ -47,6 +47,7 @@ source 980 boxes, hashes, configs). This file summarizes.
 
 - Code: MIT; documentation/data descriptions and candidate weights: CC BY-NC 4.0 (non-commercial
   allowed by 3D Ink Prize rule L433 footnote; confirm before public release).
-- PHercParis4 CT is Vesuvius Challenge open data (not redistributed here); label files are not
-  redistributed; only coordinates/hashes are listed.
+- PHercParis4 CT, labels, supervision mask, and mesh are public Vesuvius Challenge open data
+  (S3 paths and per-file SHA256 hashes in `TRAINING_DATA_RELEASE.md` and
+  `evidence/public_training_data_hashes.json`; fetch script `training/fetch_public_training_data.py`).
 - Upstream Villa code used to build/run the U-Net: MIT (see `vendor/villa/LICENSE` and `THIRD_PARTY_NOTICES.md`).

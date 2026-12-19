@@ -1,0 +1,78 @@
+{
+  "out_dir": "<R149_ROOT>/train2/pilot",
+  "seed": 42,
+  "mode": "full_3d",
+  "model_type": "vesuvius_unet",
+  "model_config": {
+    "autoconfigure": true
+  },
+  "targets": {
+    "ink": {
+      "out_channels": 1,
+      "activation": "none"
+    }
+  },
+  "patch_size": [
+    80,
+    128,
+    128
+  ],
+  "patch_overlap": 0.5,
+  "patch_min_labeled_coverage": 0.05,
+  "full_3d": {
+    "label_projection_half_thickness": 8,
+    "background_projection_half_thickness": 8
+  },
+  "batch_size": 1,
+  "num_iterations": 50,
+  "learning_rate": 0.01,
+  "warmup_steps": 10,
+  "mixed_precision": "no",
+  "dataloader_workers": 0,
+  "pin_memory": false,
+  "volume_cache_dir": "<VESUVIUS_ROOT>/volume_cache",
+  "volume_cache_max_gb": 10,
+  "val_every": 25,
+  "save_every": 25,
+  "in_channels": 1,
+  "datasets": [
+    {
+      "segments_path": "<VESUVIUS_ROOT>/ink-dataset/phercparis4",
+      "segments": [
+        "w00_20231016151002"
+      ],
+      "volume_path": "s3://vesuvius-challenge-open-data/PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/",
+      "volume_scale": "2"
+    }
+  ],
+  "checkpoint": "<R149_ROOT>/train2/pilot/ckpt_012000_adapted.pth",
+  "weights_only": true,
+  "patch_cache_filename": "<VESUVIUS_ROOT>/runs/ink_full3d/flat_ink_patches_dm-labeled_pf-labeled-default-v7-po-0.5-mlc-0.05-pfs-_ps-80x128x128_labels-auto.json",
+  "loss": {
+    "terms": [
+      {
+        "name": "LabelSmoothedDCAndBCELoss",
+        "metric_name": "base",
+        "weight": 1.0,
+        "weight_dice": 0.25,
+        "weight_ce": 1.0,
+        "dice_label_smoothing": 0.0,
+        "bce_label_smoothing": 0.0
+      }
+    ]
+  },
+  "optimizer": "sgd",
+  "optimizer_momentum": 0.9,
+  "optimizer_nesterov": false,
+  "weight_decay": 0.0001,
+  "scheduler": {
+    "name": "diffusers_cosine_warmup"
+  },
+  "ema": {
+    "enabled": false
+  },
+  "log_every": 1,
+  "val_steps": 0,
+  "verify_finite_gradients_steps": 50,
+  "max_amp_overflow_events": 0
+}

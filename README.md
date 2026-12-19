@@ -86,5 +86,6 @@ checkpoint and fixture is recorded in `evidence/candidate_infer_real_fixture_man
 ## Additional diagnostics and engineering documentation
 
 - `RESERVED_REGION_SMOKE.md` — real GP13 PHerc0125 reserved-highest-z single-crop inference smoke (engineering only; no labels/training/read-text claim).
+- `TRAINING_DATA_RELEASE.md` — public S3 paths, per-file hashes and fetch script for the PHercParis4 labels/supervision/CT/mesh; labels verified byte-identical to training workspace backup.
 - `OFFICIAL_EVALUATION_RUNBOOK.md` — live GP13 metadata, reserved-z boundaries, whole-volume/reserved-zone cost estimates, and inference command templates.
 - `ROW_METRICS.md`, `SLAB_THICKNESS.md`, `FULL_VOLUME_SCALING.md`, `PERFORMANCE_BENCHMARK.md`, `COMPLIANCE_MATRIX.md` — row-structure diagnostics, slab-thickness guidance, scaling estimates, v2 benchmark, and compliance boundary matrix.

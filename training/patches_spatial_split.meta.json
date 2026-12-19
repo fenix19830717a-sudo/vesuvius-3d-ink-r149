@@ -14,5 +14,9 @@
   "train_patches": 791,
   "dev_patches": 114,
   "excluded_buffer_patches": 75,
-  "x_interval_intersections": 0
+  "x_interval_intersections": 0,
+  "original_local_split_sha256": "9d482a1042ce89c9ba0bf92af4f672cca5c09edff4aa4571f66725e6e65e8d10",
+  "public_sanitized_split_file": "training/patches_spatial_split.sanitized.json",
+  "public_sanitized_split_sha256": "f5bbc243714c5b0126f03bd00aad8f2ff7b470381717e01423e5a1cba932e3dd",
+  "sanitization_note": "Local path prefixes were replaced with <VESUVIUS_ROOT>/<R149_ROOT>; patch coordinates/labels/split membership are unchanged."
 }

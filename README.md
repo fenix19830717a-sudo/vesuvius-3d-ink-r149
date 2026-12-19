@@ -92,6 +92,8 @@ The wrapper reconstructs `weights/candidate_model_model_only.pt` from `weights/p
 
 ## Additional diagnostics and engineering documentation
 
+- `DELIVERY_READINESS.md` — requirement-by-requirement delivery checklist, verification summary, known limitations, and user handoff steps.
+
 - `RESERVED_REGION_SMOKE.md` — real GP13 PHerc0125 reserved-highest-z single-crop inference smoke (engineering only; no labels/training/read-text claim).
 - `TRAINING_DATA_RELEASE.md` — public S3 paths, per-file hashes and fetch script for the PHercParis4 labels/supervision/CT/mesh; labels verified byte-identical to training workspace backup.
 - `OFFICIAL_EVALUATION_RUNBOOK.md` — live GP13 metadata, reserved-z boundaries, whole-volume/reserved-zone cost estimates, and inference command templates.

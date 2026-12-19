@@ -97,3 +97,11 @@ Weight soups between v2 dice1 ckpt250 and the 528-patch extra public segment ft5
 - seed42 α=0.50: dev .95693/.93271/.88126; R67 .5465/.5243; R68 .8287/.4690.
 - seed43 ft500 α=0.50: dev .9566/.9324/.8804; R67 .5472/.5236; R68 .8278/.4698.
 Consistent R68 gains (+.005–.006 AUROC/+ .020 AUPRC) with tiny dev drop (-.0001–.0004); R67 flat/slightly improved. Not promoted (tiny gain, custom pilot weights, extra diagnostics contaminated); evidence `evidence/soup_v2_extra528_evidence.json`; candidate for cloud-scale retrain.
+
+
+## Export-free expanded multi-segment pilot: 867 cached extra patches (positive, not promoted)
+
+Expanded local extra training cache from 528 to 867 patches (segment-balanced, all 7 segments) by downloading 200 missing CT chunks (~400 MiB) into a local sparse level-2 zarr (re-downloaded one NTFS-cached chunk with I/O error; all local chunks materialized). Fine-tuned v2 dice1 ckpt250 500 steps lr5e-5 seed42 custom BCE+Dice:
+- ft250: dev .95677/.93241/.88113; R67 .5497/.5255; R68 .8248/.4633.
+- ft500: dev .95654/.93202/.88001; R67 .5514/.5275; R68 .8284/.4798 (vs v2 .9570/.9330/.8819; .5468/.5222/.5265; .8225/.4500/.7071).
+Cross-scroll R67/R68 both improve; dev AUPRC/BA slight drop (-.001/-.002). Extra diagnostics contaminated; not promoted (custom pilot, 867/14,298 patches); evidence `evidence/multisegment_cached867_pilot.json`.

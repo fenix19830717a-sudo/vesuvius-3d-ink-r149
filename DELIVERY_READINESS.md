@@ -33,7 +33,7 @@ Repository: `fenix19830717a-sudo/vesuvius-3d-ink-r149` · latest main commit rec
 - **No official attainment / no read-text proof**: internal w00 dev and R67/R68 cross-scroll diagnostics improve, but R67/R68 provenance/gate issues, depth-shift control rises (0.661→0.713), and dev is same-scroll with initial-weight contamination. See `WRITEUP.md`, `COMPLIANCE_MATRIX.md`.
 - **Full-volume runs not executed**: cost estimates are extrapolations from live S3 metadata + measured tile rate.
 - **License confirmation**: code MIT, weights/docs CC BY-NC 4.0 under the 3D Ink rule; form T&C wording differs (footnote excludes 3D Ink) — clarification email draft prepared locally for user.
-- **Formal submission and official email are user actions**: a local Google Form draft and official clarification email draft are prepared; no form was submitted and no official email was sent by this work.
+- **Formal submission / email**: the official Google Form was submitted on 2026-12-19 using the user-authorized Google account; the form confirmation ("response recorded") and filled-form screenshot are stored locally (0600, personal info not in this repository). No official clarification email has been sent.
 - **Additional labeled PHercParis4 segments** exist publicly (8 segments with ink-labels); only w00 was converted/used; the extra segments remain a future lead and are not part of this candidate.
 
 ## 4. User handoff steps
@@ -42,4 +42,4 @@ Repository: `fenix19830717a-sudo/vesuvius-3d-ink-r149` · latest main commit rec
 2. Verify weights rebuild: `python3 weights/reconstruct_weights.py` → SHA256 `e3e053c84b9778520d57dc7167b687bee840615db2d1e1deefd7a7e31f2c4929`.
 3. Verify training data: `python3 training/fetch_public_training_data.py --out <dir>` (26 files, 718,700 bytes, hashes checked).
 4. Run tests: `python3 -B tests/test_candidate_infer_v2.py` (and v1 test).
-5. Submit via the official Google Form using the user's own account and GitHub link; send any clarification from the user's own email if desired.
+5. Official Google Form was submitted on 2026-12-19 using the user-authorized account with this repository link; optional clarification email remains available locally for the user to send if desired.

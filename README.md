@@ -76,8 +76,7 @@ checkpoint and fixture is recorded in `evidence/candidate_infer_real_fixture_man
   multi-GPU/full-volume throughput proof, License for source `ckpt_012000`/data beyond challenge
   open-data terms (see `TRAINING_DATA_MANIFEST.md`), weights hosting >100 MB (GitHub LFS/external
   release needed).
-- Actual Google Form submission, public GitHub release, and official emails remain user actions;
-  no form was submitted and no official email was sent by this work.
+- Public GitHub release is available at this repository. The official Google Form was submitted on 2026-12-19 using the user-authorized Google account (confirmation "response recorded" saved locally; personal details not stored in this repository). Official clarification emails have not been sent.
 
 ## Official-evaluation wrapper
 

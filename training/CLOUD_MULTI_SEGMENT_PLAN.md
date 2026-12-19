@@ -15,9 +15,9 @@ All are public S3 open data under `s3://vesuvius-challenge-open-data/PHercParis4
 | 20231210121321 | 51000×39980 | 2219 | converted; exploratory 6-patch diagnostic only |
 | 20230929220926 | 32080×75800 | 944 | converted; exploratory 6-patch diagnostic only |
 | 20231012184424 | 50800×75720 | 4263 | converted; exploratory 6-patch diagnostic only |
-| 20231007101619 | 52040×108140 (5.6B pixels) | not discovered | mesh/labels downloaded only; conversion deferred to cloud/chunked step |
+| 20231007101619 | 52040×108140 (5.6B pixels) | 3313 | converted locally (ink labels 189.4s, supervision 230.8s; 5.6B-pixel level0 in 125GB-RAM host); no model validation run on it |
 
-Converted extra segments total 10,985 patches (plus w00 980). Because all six extra segments were used for exploratory diagnostics, they are **not clean unbiased holdouts**; any future training using them must document this and keep separate diagnostic reporting (R67/R68 and w00 dev remain dev diagnostics; official evaluation is GP13 reserved data).
+Converted extra segments total 14,298 patches (plus w00 980). All 7 extra public segments are now converted; only the first 6 have exploratory model diagnostics, segment7 has no model evaluation. Because all six extra segments were used for exploratory diagnostics, they are **not clean unbiased holdouts**; any future training using them must document this and keep separate diagnostic reporting (R67/R68 and w00 dev remain dev diagnostics; official evaluation is GP13 reserved data).
 
 ## Data admission / compliance before any cloud run
 
@@ -29,11 +29,11 @@ Converted extra segments total 10,985 patches (plus w00 980). Because all six ex
 
 - Public S3 CT level2 shape `18946×8174×8174`, chunks 128³ u1 (2 MiB raw; source `PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr/2/`).
 - w00 training used ~3.2 GiB `volume_cache` (1610 cached chunks). Extra segments span wider X/Y; expect several additional GiB of CT chunks if caching full segment surfaces; cloud instance should provision ≥100 GiB disk, `volume_cache_max_gb` configurable, and fast S3 access (no proxy needed in cloud).
-- Segment 7 conversion: `write_label_zarr` holds the 2D level0 image in memory (~5.6 GB uint8) and downsampling/writing may take >10 min; use a high-RAM instance and a long timeout, or implement chunked conversion.
+- Segment 7 conversion completed locally on 2026-12-19: `write_label_zarr` held the 2D level0 image in memory (~5.6 GB uint8) and took ~7 min total (ink labels 189.4s, supervision 230.8s) on a 125GB-RAM host; for repeat cloud jobs use a high-RAM instance and ≥20 min timeout.
 
 ## Suggested cloud experiment order (after explicit approval)
 
-1. Convert segment `20231007101619` on cloud (only if license/admission check passes) and discover patches; record script/config.
+1. Segment `20231007101619` is already converted locally (3313 patches discovered; no model validation run); reproduce conversion on cloud if needed with a high-RAM instance and long timeout.
 2. Build a clean split: e.g., train = w00 train791 + extra segments excluding one or more held-out segments; validate on w00 dev114; keep R67/R68 (and held-out extra) for cross-scroll diagnostics only.
 3. Fine-tune the same pure-CT 80×128×128 model (deterministic FP32, batch1 or validated FP16, seed42) for budgeted steps; evaluate every 250 steps on w00 dev, R67/R68 and extra diagnostics; promote only if cross-scroll both improve and controls do not worsen.
 4. Inference scale: use focused z-ROI/XY ROIs (`candidate_infer_v2.py --origin/--shape --lru-tiles 512`, optional `--amp`) across multiple GPUs; full reserved-zone estimate ~2,678 GPUh single V100, full-z ~7,982 GPUh, dense output ~16.6 TiB — do not launch whole-volume on one GPU.

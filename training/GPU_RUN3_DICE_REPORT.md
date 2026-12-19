@@ -22,3 +22,11 @@ Single-variable change vs D1: `LabelSmoothedDCAndBCELoss` `weight_dice` 0.25 -> 
 - Seed43 replication (dice1 vs seed43 baseline): dev .9608/.9379/.8916 vs .9607/.9378/.8922; R67 .5273/.5105/.4976 vs .5222/.5014/.4944; R68 .8281/.4826/.7179 vs .8245/.4595/.7178 — consistent cross-scroll direction, dev unchanged.
 - Real PHerc0125 reserved single-crop smoke with new model-only weights: 48/48 chunks complete, 0.402s, peak 9777.17MiB (engineering only; no labels/training/read-text claim).
 - Caveats: dev pooled differences tiny and non-significant; R67/R68 dev diagnostics; depth-shift control caveat remains; no readable-text claim.
+
+
+## Follow-up sweep: weight_dice=2.0 (not promoted)
+
+After v2 promotion, weight_dice=2.0 was tested with both seeds:
+- seed42 ckpt250: dev .9564/.9320/.8796; R67 .5477/.5307/.5313; R68 .8238/.4593/.7093.
+- seed43 ckpt250: dev .9606/.9372/.8913; R67 .5327/.5211/.5023; R68 .8270/.4950/.7145; ckpt750 dev .9640/.9434/.8953, R67 .5538/.5283/.5092, R68 .8215/.4955/.6993.
+- Dice2 is roughly comparable to dice1 (tiny cross-scroll changes within seed noise; dev slightly lower at ckpt250; R68/BA variance across seeds/checkpoints). **Not promoted**; v2 dice1 ckpt250 remains selected to avoid chasing noise. Full metrics in local `train_ext/eval_run2/dice2*`.

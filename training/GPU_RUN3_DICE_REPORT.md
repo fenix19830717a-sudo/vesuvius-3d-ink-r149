@@ -105,3 +105,11 @@ Expanded local extra training cache from 528 to 867 patches (segment-balanced, a
 - ft250: dev .95677/.93241/.88113; R67 .5497/.5255; R68 .8248/.4633.
 - ft500: dev .95654/.93202/.88001; R67 .5514/.5275; R68 .8284/.4798 (vs v2 .9570/.9330/.8819; .5468/.5222/.5265; .8225/.4500/.7071).
 Cross-scroll R67/R68 both improve; dev AUPRC/BA slight drop (-.001/-.002). Extra diagnostics contaminated; not promoted (custom pilot, 867/14,298 patches); evidence `evidence/multisegment_cached867_pilot.json`.
+
+
+## Further cache expansion: 1058 extra patches (no further gain, v3 retained)
+
+Downloaded another 100 missing CT chunks (~200 MiB; total ~400 MiB over two expansions) to expand local extra patch coverage 867 -> 1058 (+191). Fine-tuned v2 500 steps lr5e-5 seed42:
+- ft250: dev .95681/.93256/.88080; R67 .5467/.5236; R68 .8270/.4672.
+- ft500: dev .95650/.93200/.87982; R67 .5481/.5248; R68 .8301/.4801.
+No improvement over v3 (867 ft500: dev .9565/.9320/.8800; R67 .5514/.5275; R68 .8284/.4798); **v3 retained**, extra expansion recorded as negative/neutral. Evidence `evidence/multisegment_cached1058_pilot.json`.

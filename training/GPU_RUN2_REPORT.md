@@ -35,3 +35,11 @@ Soups (zero-training weight average): D1+C250 dev .9606 / R67 .5412 / R68 .8155;
 - Local full eval outputs: `train_ext/eval_run2/{ckpt020000,lr3e4,noaug,summary.json}`.
 - Configs: `train_ext/pure_ct_finetune_{ckpt020000,lr3e4,noaug}.json`; start adapted `train_ext/source_020000_adapted.pth`.
 - GPU ledger entries for A/B/C training and evals added to local `GPU_HOURS.jsonl`.
+
+## Early checkpoint probe (save_every=50)
+
+A same-config D1 run with `save_every=50` was stopped at ~250 steps; ckpt250 model-state hash `397fc2e8...` equals D1. Results: ckpt200 R68 AUROC/AUPRC .8243/.4419 (slightly above D1 .8182/.4301) but R67 .5394/.5101 (below D1 .5464/.5141); ckpt50/100/150 dev .946/.946/.953, R67 .522–.534, R68 .789–.811. No dual cross-scroll improvement; D1 retained. (Local evidence `train_ext/eval_run2/early_s50`.)
+
+## Freeze-encoder configuration note (no-op run)
+
+An attempted `freeze_encoder=true` run completed (1000 steps) but stock `InkConfig` only enables the flag when `pretrained_backbone` is non-empty; parsing showed `freeze_encoder=False`, so it duplicated D1 (model-state hash identical; all metrics identical to D1). A separate runner (`train_ext/train_true_freeze.py`) was verified for 10 steps (encoder diff 0/448 keys, decoder diff 52/52) but its full 1000-step run was stopped at step ~905 by a read-only coordination request and is not a completed result. No candidate change.

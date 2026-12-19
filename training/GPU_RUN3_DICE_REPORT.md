@@ -42,3 +42,8 @@ Neither improves both cross-scroll diagnostics vs v2; not promoted. v2 dice1 see
 ## Follow-up augmentation sweep: dice1 + `spatial_intensity_no_clip` (rejected)
 
 - Config `run_1k_dice1_spint`, seed42, 1000 steps, otherwise dice1 settings; ckpt250 dev .9580/.9360/.8876, R67 .5449/.5191/.5189, R68 .7995/.4246/.6854 (R68 notably lower than v2 .8225/.4500); ckpt500–1000 R67 .5335–.5358, R68 .8051–.8062. Rejected; v2 dice1 ckpt250 retained. Local evidence `train_ext/eval_run2/dice1_spint`.
+
+
+## Follow-up label-thickness sweep: dice1 + projection half-thickness 4/4 (rejected)
+
+- Config `run_1k_dice1_th4`, seed42, 1000 steps, `full_3d.label_projection_half_thickness=4`, `background_projection_half_thickness=4`; ckpt250 dev .9576/.9339/.8831; R67 .5458/.5203/.5251; R68 .8203/.4430/.7051; ckpt500–1000 R68 .8070–.8112. Slightly lower cross-scroll than v2 (.5468/.5222 R67, .8225/.4500 R68); rejected, v2 retained. Local evidence `train_ext/eval_run2/dice1_th4`.

@@ -6,8 +6,11 @@ single-channel 3D U-Net inference script (`candidate_infer.py`), model config, t
 coordinate manifest (791 train / 114 dev / 75 buffer patches of PHercParis4 w00 level2), DEV-only
 evaluation evidence, upstream Villa model code (`vendor/villa`, MIT), and tests. The candidate weight
 (`weights/candidate_model.pth`, SHA256 `154ee73351b3d44bb4b7b58329dbbf3a95e75cf2019fc1f25cdb4fb377f5c7f5`,
-778 MiB full training checkpoint; model-only extract 389 MB) is not yet stored in this repository;
-see `weights/HOSTING_NOTE.md`. No official attainment/read-text claim; DEV diagnostics only.
+778 MiB full training checkpoint; model-only extract 389 MB) is stored as 130 base64 parts under `weights/parts/`
+(model-only extract, 389 MB FP32, SHA256 `e3e053c84b9778520d57dc7167b687bee840615db2d1e1deefd7a7e31f2c4929`); reconstruct with
+`python3 weights/reconstruct_weights.py` then pass `--weights weights/candidate_model_model_only.pt`. The full
+training checkpoint SHA256 `154ee73351b3d44bb4b7b58329dbbf3a95e75cf2019fc1f25cdb4fb377f5c7f5` is in the local
+frozen stage package. No official attainment/read-text claim; DEV diagnostics only.
 
 # Vesuvius 3D Ink — Stage Candidate Package (R149, 2026-12-19)
 

@@ -47,3 +47,11 @@ Does not prove: any ink-detection quality, readability, held-out performance, pa
 - Independent repeat run: `changed=0`, `max_abs=0`. Resume on the complete output skipped all blocks (`tiles_forwarded=0`, `blocks_written=0`, `elapsed_s=0.047`), leaving codes intact.
 - Telemetry only: code min/max/mean `26/253/112.5203`; decoded logit `-10.2/12.5/-1.548`; output chunk tree SHA256 `fe6afaf16e9296344b2bf7267a4e13e0fa3b1dca230149c53129d78fdc29e344`.
 - Evidence: `evidence/reserved_region_smoke/ph0125_multi/{source.json,metrics.json,manifest.json}`. No labels, training, derivative model, read-text, or quality claim.
+
+
+## Public repository parity check (real reserved crop)
+
+- Ran the exact public files: `candidate_infer_v2.py` (new default `--lru-tiles 512`), `deploy_model_config.json`, `vendor/villa`, and the model-only weights reconstructed from `weights/parts/` via `weights/reconstruct_weights.py` (SHA256 `e3e053c84b9778520d57dc7167b687bee840615db2d1e1deefd7a7e31f2c4929`).
+- Input: the same real PHerc0125 reserved single crop (`80x128x128`, origin `[15000,4000,4000]`); output: 48/48 sparse chunks, `complete=true`, `reader_missing_chunks=0`, `elapsed_s=0.376`, peak GPU 9777.17 MiB.
+- **Parity:** all 48 output chunks are byte-identical to the staged full-checkpoint reference run (`chunk_byte_diffs=0`, tree SHA256 `76101c5322ec1288dbcd38065431e9db69b2347c1224afd7e9120db102cc183d`). This verifies the publicly hosted lightweight weights + script/config reproduce the stage output on real reserved-region CT.
+- Evidence: `evidence/reserved_region_smoke/public_repo_parity/{metrics.json,manifest.json}`. No labels, training, derivative model, read-text, or quality claim.

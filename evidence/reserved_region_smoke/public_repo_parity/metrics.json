@@ -1,0 +1,39 @@
+{
+  "description": "Public repository files (candidate_infer_v2.py default lru512, deploy_model_config.json, reconstructed model-only weights e3e053c8...) reproduce the staged full-checkpoint output on the real PHerc0125 reserved single crop byte-for-byte.",
+  "public_files": {
+    "candidate_infer_v2_sha256": "7b783e49c7a243b52c932df2cbb56d31a362fccfe70720dc8556af87a01ceb63",
+    "config_sha256": "8ff224825b1629c8e48d6103310f6a1dd2d612f39e3796ca62ea55c18d068fe1",
+    "weights_sha256": "e3e053c84b9778520d57dc7167b687bee840615db2d1e1deefd7a7e31f2c4929"
+  },
+  "reference_staged_output": {
+    "chunks": 48,
+    "tree_sha256": "76101c5322ec1288dbcd38065431e9db69b2347c1224afd7e9120db102cc183d"
+  },
+  "public_repo_output": {
+    "chunks": 48,
+    "tree_sha256": "76101c5322ec1288dbcd38065431e9db69b2347c1224afd7e9120db102cc183d"
+  },
+  "chunk_byte_diffs": 0,
+  "identical": true,
+  "complete": true,
+  "blocks_written": 48,
+  "runtime": {
+    "tiles_forwarded": 1,
+    "blocks_written": 48,
+    "elapsed_s": 0.376,
+    "reader_missing_chunks": 0,
+    "peak_gpu_mib": 9777.17,
+    "fsync_chunks": false,
+    "fsync_meta": false,
+    "lru_tiles": 512,
+    "block_order": "y_x_z"
+  },
+  "claims": {
+    "training_performed": false,
+    "labels_used": false,
+    "read_text_claim": "NOT_DONE",
+    "real_heldout_verified": false,
+    "official_attainment_claim": "NOT_DONE"
+  },
+  "config_note": "Public deploy_model_config.json differs from frozen stage config only in volume_cache_dir sanitization (<VESUVIUS_ROOT>/volume_cache vs local path); inference output byte-identical."
+}

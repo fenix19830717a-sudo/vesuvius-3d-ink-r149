@@ -1,0 +1,89 @@
+{
+  "schema": "vesuvius_3d_ink_candidate_infer_v1",
+  "status": "ready",
+  "params": {
+    "schema": "vesuvius_3d_ink_candidate_native_sparse_v1",
+    "zarr": "local-single-crop-zarr",
+    "reader_shape": [
+      80,
+      128,
+      128
+    ],
+    "roi_origin": [
+      0,
+      0,
+      0
+    ],
+    "roi_shape": [
+      80,
+      128,
+      128
+    ],
+    "block_size": 32,
+    "crop_shape": [
+      80,
+      128,
+      128
+    ],
+    "stride": [
+      40,
+      64,
+      64
+    ],
+    "native_spacing_um": 9.362,
+    "crop_max_extent_mm": 1.198336,
+    "window": "separable_hann_floor_1e-3",
+    "weights": "weights/candidate_model_model_only.pt (reconstructed)",
+    "weights_sha256": "e3e053c84b9778520d57dc7167b687bee840615db2d1e1deefd7a7e31f2c4929",
+    "config": "deploy_model_config.json",
+    "config_sha256": "8ff224825b1629c8e48d6103310f6a1dd2d612f39e3796ca62ea55c18d068fe1",
+    "model_id": "candidate_pure_ct_unet_v1",
+    "forward": "model",
+    "device": "cuda",
+    "output_scope": "native_grid_sparse_roi"
+  },
+  "params_sha256": "fc53cef86c51357fec6e5b6e90c3208df4056f28d3d23258232b7b3c8554d6b6",
+  "runtime": {
+    "tiles_forwarded": 1,
+    "blocks_written": 48,
+    "elapsed_s": 0.376,
+    "reader_missing_chunks": 0,
+    "peak_gpu_mib": 9777.17,
+    "fsync_chunks": false,
+    "fsync_meta": false,
+    "lru_tiles": 512,
+    "block_order": "y_x_z"
+  },
+  "verify": {
+    "complete": true,
+    "blocks_written": 48,
+    "expected_blocks": 48,
+    "missing_blocks": 0,
+    "bad_blocks": 0,
+    "output_shape": [
+      80,
+      128,
+      128
+    ],
+    "block_box": [
+      [
+        0,
+        80
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ]
+    ]
+  },
+  "claims": {
+    "training_performed": false,
+    "read_text_claim": "NOT_DONE",
+    "real_heldout_verified": false,
+    "official_attainment_claim": "NOT_DONE"
+  }
+}

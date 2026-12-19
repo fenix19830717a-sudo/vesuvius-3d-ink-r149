@@ -1,0 +1,30 @@
+{
+  "lru32": {
+    "tiles_forwarded": 148,
+    "blocks_written": 64,
+    "elapsed_s": 38.461,
+    "reader_missing_chunks": 15,
+    "peak_gpu_mib": 9777.17,
+    "tree_sha256": "9a40f07193609be248be77356ede58912242e9dce510f003064b140be2bafd69",
+    "complete": true
+  },
+  "lru512": {
+    "tiles_forwarded": 80,
+    "blocks_written": 64,
+    "elapsed_s": 20.989,
+    "reader_missing_chunks": 15,
+    "peak_gpu_mib": 9777.17,
+    "tree_sha256": "9a40f07193609be248be77356ede58912242e9dce510f003064b140be2bafd69",
+    "complete": true
+  },
+  "lru512_vs_lru32_chunk_byte_diffs": 0,
+  "lru512_vs_lru32_identical": true,
+  "finding": "default lru-tiles=32 evicted/recomputed tiles at ROI boundaries: 148 forwards/38.46s vs 80 forwards/20.99s with lru-tiles=512 (1.85x forward reduction, 1.83x faster); outputs byte-identical.",
+  "claims": {
+    "training_performed": false,
+    "labels_used": false,
+    "read_text_claim": "NOT_DONE",
+    "real_heldout_verified": false,
+    "official_attainment_claim": "NOT_DONE"
+  }
+}

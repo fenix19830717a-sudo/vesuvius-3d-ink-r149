@@ -94,3 +94,15 @@ A quick forward-only probe (random input, candidate weights, cuDNN disabled, sam
 | 128×256×256 | — | — | OOM |
 
 Takeaway: simply increasing crop size on this architecture/V100 is not a free speedup (per-tile cost grows superlinearly; 256³ FP32 OOMs). The current `80×128×128`/`40×64×64` crop is efficient per output voxel for this model. Full-reserved-zone feasibility would require batching/sharding across GPUs and/or a re-trained architecture with larger receptive/crop settings validated under the contract, not an unvalidated runtime crop change. Raw probe: `evidence/crop_size_probe.json`. No quality claim; candidate settings unchanged.
+
+
+## Full-shape global-origin ROI smoke and LRU setting (PHerc0125)
+
+We ran the real candidate on a local input Zarr carrying the **full global shape `[20840, 8387, 8387]`** (chunks `128^3`) but with only 12 real chunks around the reserved ROI (other chunks filled 0 by the reader), using `--origin 15000 4000 4000 --shape 80 128 128`. Output metadata was full native shape `[20840, 8387, 8387]` with only 64 sparse `32^3` chunks written in the block-aligned box `[14976,15104] x [4000,4128] x [4000,4128]`; both runs `complete=true`, missing 0, bad 0, peak GPU 9777.17 MiB, `reader_missing_chunks=15` (expected only because the local test Zarr omitted context chunks; a full mounted volume has them present).
+
+| Setting | Tiles forwarded | Elapsed s | Output |
+|---|---:|---:|---|
+| default `--lru-tiles 32` | 148 | 38.461 | 64 chunks byte-identical |
+| `--lru-tiles 512` | 80 | 20.989 | 64 chunks byte-identical (tree SHA256 `9a40f07193609be248be77356ede58912242e9dce510f003064b140be2bafd69` — see evidence JSON) |
+
+**Recommendation:** use `--lru-tiles 512` (CPU cache only; ~2.5 GB worst case) for whole-volume/ROI runs; the default 32 is memory-light but causes tile eviction/recomputation at ROI boundaries in this test (148 vs 80 forwards, ~1.83x slower). Outputs are byte-identical. This was a real full-shape metadata/global-origin-grid IO test, not a full-volume run. Evidence: `evidence/reserved_region_smoke/fullshape/{source.json,metrics.json,manifest_lru32.json,manifest_lru512.json}`.

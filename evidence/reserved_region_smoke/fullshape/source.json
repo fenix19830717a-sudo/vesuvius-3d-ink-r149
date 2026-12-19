@@ -1,0 +1,38 @@
+{
+  "volume": "PHerc0125",
+  "zarr_path": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/0",
+  "remote_shape": [
+    20840,
+    8387,
+    8387
+  ],
+  "remote_chunks": [
+    128,
+    128,
+    128
+  ],
+  "native_spacing_um": 9.362,
+  "roi_global_origin": [
+    15000,
+    4000,
+    4000
+  ],
+  "roi_shape": [
+    80,
+    128,
+    128
+  ],
+  "reserved_zone": "highest z 1/3 starts z>=13894; ROI entirely inside",
+  "local_zarr_note": "local Zarr had full global shape metadata [20840,8387,8387] with chunks128^3 but only 12 real chunks around ROI (z116..118 x y31..32 x x31..32); other chunks filled 0 by reader; on a full mounted volume reader_missing_chunks would be 0. Output written only for block_box [14976,15104]x[4000,4128]x[4000,4128] (64 sparse 32^3 chunks).",
+  "output_shape_metadata": [
+    20840,
+    8387,
+    8387
+  ],
+  "output_chunks": [
+    32,
+    32,
+    32
+  ],
+  "output_chunk_files": 64
+}

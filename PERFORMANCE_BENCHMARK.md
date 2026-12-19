@@ -1,0 +1,25 @@
+# Candidate Inference Performance Benchmark (V100, 2026-12-19)
+
+## `candidate_infer_v2.py` optimizations vs v1
+- **O(1) journal metadata**: per-block records appended to `stream-journal.jsonl`; `.stream-meta` is a small header saved on init/finalize (v1 rewrote a growing full metadata JSON on every block -> O(N^2)).
+- **Optional fsync**: `--fsync-chunks` / `--fsync-meta` default off (atomic temp+rename per chunk; journal append); enable for power-loss durability.
+- **z-innermost output block order** (`y_x_z`) and default `--lru-tiles 32` (use 512 for large ROIs) improve tile reuse.
+- Same single-crop inference contract, same window/blending/code encoding; `candidate_infer_v2.py` was verified **code-identical** to v1 on real fixture PHerc0800 (48 sparse chunks, changed=0).
+
+## Large-ROI synthetic stress (V100)
+- Input: synthetic uint8 Zarr v2 shape 160x1024x1024 (chunks 64^3), ROI origin(0,0,0) shape(80,1024,1024), 9.6 µm.
+- Output: global shape (160,1024,1024), sparse 3072 blocks/chunks, 98 MB; verify complete (missing=0, bad=0).
+- Runtime (model load excluded in manifest): **176.45 s** for 675 tile forwards + 3072 blocks written;
+  `tiles_forwarded=675`, throughput **3.82 tiles/s**, peak GPU **9777.17 MiB**, max RSS ~3.87 GB,
+  CPU 101% (single-thread Python/reader).
+- Tile-local time ≈0.26 s/tile (FP32, cuDNN off, batch1, 80x128x128 native crop).
+- Synthetic fixture had 256 missing input chunks (z boundary not written by generator) filled by reader;
+  this slightly understates I/O; real scroll chunks are fully available. Not a full 13-volume run.
+
+## Scaling note (extrapolation only)
+13 volumes z32 XY from release_limits (~3.28M gambiarra 4.8 µm tiles) is a different tiling; the
+candidate's native 80x128x128 crop (stride 40/64/64) covers a larger physical FOV per crop. For a
+32-native-z full-XY slab, candidate tile count ≈ 3 z-origins × ceil(Y/64)×ceil(X/64) per scroll
+(e.g. ~108k tiles for 12145×12145 native XY) → roughly 8 h at 3.82 tiles/s for that scroll
+(excluding setup/writes), still requiring z-ROI or parallel workers for full volumes. Full 13-volume
+and full-z runtime remains unmeasured.

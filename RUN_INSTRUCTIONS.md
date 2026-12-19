@@ -73,7 +73,7 @@ v2 was verified byte-identical to v1 on the real fixture and to the stage full c
 a real PHerc0125 reserved crop using the public reconstructed model-only weights (see
 `RESERVED_REGION_SMOKE.md`). See `OFFICIAL_EVALUATION_RUNBOOK.md` for 13-volume metadata, reserved-z
 boundaries, cost estimates, and `--lru-tiles 512` rationale. `python3 -B tests/test_candidate_infer_v2.py`
-runs the self-contained v2 CPU mock suite (default lru512, z-range, resume/repair, >2.5mm rejection).
+runs the self-contained v2 CPU mock suite (default lru512, z-range, resume/repair, >2.5mm rejection). Optional `--amp` enables CUDA FP16 autocast (default FP32; peak ~5.1 GB vs 9.8 GB on V100; w00 dev metrics within ~1e-5; use the same precision on every evaluation scroll; see `PERFORMANCE_BENCHMARK.md`).
 
 ## Output layout
 

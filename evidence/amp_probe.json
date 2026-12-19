@@ -1,0 +1,89 @@
+{
+  "probe": {
+    "fp32_single_s": 0.2969,
+    "fp32_repeat_s": [
+      0.2188,
+      0.2328,
+      0.2191
+    ],
+    "fp16_single_s": 0.1692,
+    "fp16_peak_mib": 5098.5,
+    "fp16_vs_fp32_logit_max_abs": 0.0064716339111328125,
+    "fp16_vs_fp32_logit_mean_abs": 0.000897939782589674,
+    "code_diff_count_fp16_vs_fp32": 12282,
+    "total_voxels": 1310720
+  },
+  "dev_compare": {
+    "elapsed_both_s": 49.4,
+    "peak_mib": 9784.7,
+    "n": 114,
+    "fp32": {
+      "auroc": 0.9573215933047446,
+      "auprc": 0.9335110282823397,
+      "ba": 0.8843747580039674,
+      "macro_auroc": 0.9416311862671214
+    },
+    "fp16": {
+      "auroc": 0.9573227716826598,
+      "auprc": 0.9334947112656258,
+      "ba": 0.8843758408785648,
+      "macro_auroc": 0.9416364108328452
+    },
+    "delta": {
+      "auroc": 1.1783779151341989e-06,
+      "auprc": -1.631701671389596e-05,
+      "ba": 1.0828745974356124e-06,
+      "macro_auroc": 5.224565723827013e-06
+    },
+    "logit_max_abs": 0.01195979118347168,
+    "logit_mean_abs": 0.0009383284486830235,
+    "code_diff_frac": 0.00981309455737733
+  },
+  "real_reserved_amp_smoke": {
+    "runtime": {
+      "tiles_forwarded": 1,
+      "blocks_written": 48,
+      "elapsed_s": 0.36,
+      "reader_missing_chunks": 0,
+      "peak_gpu_mib": 5090.98,
+      "fsync_chunks": false,
+      "fsync_meta": false,
+      "lru_tiles": 512,
+      "amp": true,
+      "block_order": "y_x_z"
+    },
+    "verify": {
+      "complete": true,
+      "blocks_written": 48,
+      "expected_blocks": 48,
+      "missing_blocks": 0,
+      "bad_blocks": 0,
+      "output_shape": [
+        80,
+        128,
+        128
+      ],
+      "block_box": [
+        [
+          0,
+          80
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          0,
+          128
+        ]
+      ]
+    },
+    "manifest_sha256": "e0942892c5ec612aa3bc9e806e5ce06520afcd3b424104936ed86fc381177ac4",
+    "note": "PHerc0125 reserved single crop; 48/48 chunks complete; 12283/1572864 code values differ vs FP32 (0.78%)"
+  },
+  "caveats": [
+    "default remains FP32; --amp optional",
+    "dev comparison is same-scroll w00 spatial dev only; cross-scroll R67/R68 not separately re-evaluated under FP16",
+    "same weights/settings requirement: use one precision consistently across all evaluation scrolls"
+  ]
+}

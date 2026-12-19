@@ -71,6 +71,7 @@ def main():
     assert m['verify']['output_shape'] == [192, 128, 128]
     assert m['runtime']['blocks_written'] == 48 and m['runtime']['tiles_forwarded'] > 1
     assert m['params']['crop_max_extent_mm'] <= 2.5
+    assert m['params']['amp'] is False and m['runtime']['amp'] is False
     z = json.loads((out / 'code.zarr' / '0' / '.zarray').read_text())
     assert z['shape'] == [192, 128, 128] and z['chunks'] == [32, 32, 32] and z['dtype'] == '|u1'
     ref = chunk_bytes(out)
@@ -124,6 +125,11 @@ def main():
             + roi, expect=1)
     assert '2.5' in (r.stderr + r.stdout)
     print('PASS v2 >2.5mm rejection')
+
+    # 9) --amp requires CUDA (rejected early on cpu)
+    r = run(base + ['--out', tmp / 'out_amp', '--amp'] + roi, expect=1)
+    assert 'amp requires a cuda device' in (r.stderr + r.stdout).lower()
+    print('PASS v2 --amp cpu rejection')
     print('ALL_V2_TESTS_PASS')
 
 

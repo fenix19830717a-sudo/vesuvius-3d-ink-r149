@@ -401,6 +401,9 @@ def run(args):
             raise ValueError(f'reader dim{d}={reader.shape[d]} < crop {patch[d]}')
     block_box = align_block_box(origin, shape, reader.shape, bs=32)
     grid_weight = hann_window(patch)
+    use_amp = bool(getattr(args, 'amp', False))
+    if use_amp and not str(args.device).startswith('cuda'):
+        raise ValueError('--amp requires a cuda device')
     pitch = float(args.native_spacing_um)
     max_mm = max(patch[d] * pitch for d in range(3)) / 1000.0
     if max_mm > 2.5 + 1e-9:
@@ -416,6 +419,7 @@ def run(args):
         'config': str(Path(args.config).resolve()), 'config_sha256': sha_file(args.config),
         'model_id': args.model_id, 'forward': args.forward, 'device': args.device,
         'output_scope': 'native_grid_sparse_roi',
+        'amp': use_amp,
     }
     writer = NativeSparseCodeWriter(args.out, params, reader.shape, block_box,
                                     resume=args.resume, repair=args.repair,
@@ -437,7 +441,11 @@ def run(args):
             x = robust_mad_normalize(crop_raw)
             xt = torch.from_numpy(np.ascontiguousarray(x))[None, None].to(args.device)
             with torch.no_grad():
-                out = model(xt)
+                if use_amp:
+                    with torch.autocast('cuda', dtype=torch.float16):
+                        out = model(xt)
+                else:
+                    out = model(xt)
                 out = out['ink'] if isinstance(out, dict) else out
             return out[0, 0].detach().float().cpu().numpy()
     tile_cache = OrderedDict()
@@ -513,6 +521,7 @@ def run(args):
                     'elapsed_s': round(elapsed, 3), 'reader_missing_chunks': reader.missing_chunks,
                     'peak_gpu_mib': peak_gpu, 'fsync_chunks': bool(args.fsync_chunks),
                     'fsync_meta': bool(args.fsync_meta), 'lru_tiles': args.lru_tiles,
+                    'amp': use_amp,
                     'block_order': 'y_x_z'},
         'verify': stats,
         'claims': {'training_performed': False, 'read_text_claim': 'NOT_DONE',
@@ -539,6 +548,7 @@ def build_parser():
     p.add_argument('--device', default='cpu')
     p.add_argument('--villa-root', default=None)
     p.add_argument('--forward', choices=['model', 'mock'], default='model')
+    p.add_argument('--amp', action='store_true', default=False, help='optional CUDA FP16 autocast (default FP32)')
     p.add_argument('--lru-tiles', type=int, default=512)
     p.add_argument('--fsync-chunks', dest='fsync_chunks', action='store_true', default=False)
     p.add_argument('--no-fsync-chunks', dest='fsync_chunks', action='store_false')

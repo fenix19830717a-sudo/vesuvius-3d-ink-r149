@@ -23,3 +23,17 @@ candidate's native 80x128x128 crop (stride 40/64/64) covers a larger physical FO
 (e.g. ~108k tiles for 12145×12145 native XY) → roughly 8 h at 3.82 tiles/s for that scroll
 (excluding setup/writes), still requiring z-ROI or parallel workers for full volumes. Full 13-volume
 and full-z runtime remains unmeasured.
+
+
+## Optional FP16 autocast (`--amp`, default off)
+
+`candidate_infer_v2.py --amp` enables `torch.autocast('cuda', dtype=torch.float16)` for CUDA forward; default remains FP32 and all parity results above used FP32. Engineering probe on V100 (public reconstructed weights, same config):
+
+| Setting | Time | Peak GPU |
+|---|---:|---:|
+| FP32 single (warm) | ~0.219 s | 9,777 MiB |
+| FP16 single | 0.169 s | 5,099 MiB |
+| FP16 batch 2 | 0.326 s (6.13 tiles/s) | 5,505 MiB |
+| FP16 batch 4 | 0.644 s (6.21 tiles/s) | 6,258 MiB |
+
+Dev comparison on all 114 w00 dev patches (same-scroll dev only): AUROC `0.9573216 -> 0.9573228`, AUPRC `0.9335110 -> 0.9334947`, BA `0.8843748 -> 0.8843758`, macro AUROC `0.941631 -> 0.941636` (deltas ~1e-6 to 1.6e-5); logits mean abs diff 0.00094, max abs 0.012; 0.98% of code values differ (mostly 1 LSB). On the real PHerc0125 reserved crop, `--amp` completed 48/48 chunks with peak 5,090.98 MiB and 0.78% code differences vs FP32. Cross-scroll R67/R68 were not separately re-evaluated under FP16; if used, apply the same precision to every evaluation scroll. Raw evidence: `evidence/amp_probe.json`.

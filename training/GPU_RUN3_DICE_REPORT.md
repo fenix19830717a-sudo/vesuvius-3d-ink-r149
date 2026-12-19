@@ -30,3 +30,10 @@ After v2 promotion, weight_dice=2.0 was tested with both seeds:
 - seed42 ckpt250: dev .9564/.9320/.8796; R67 .5477/.5307/.5313; R68 .8238/.4593/.7093.
 - seed43 ckpt250: dev .9606/.9372/.8913; R67 .5327/.5211/.5023; R68 .8270/.4950/.7145; ckpt750 dev .9640/.9434/.8953, R67 .5538/.5283/.5092, R68 .8215/.4955/.6993.
 - Dice2 is roughly comparable to dice1 (tiny cross-scroll changes within seed noise; dev slightly lower at ckpt250; R68/BA variance across seeds/checkpoints). **Not promoted**; v2 dice1 ckpt250 remains selected to avoid chasing noise. Full metrics in local `train_ext/eval_run2/dice2*`.
+
+
+## Cross-seed dice1 weight soups (not promoted)
+
+- v2(seed42 ckpt250)+seed43 dice1 ckpt250: dev .9598/.9368/.8882; R67 .5357/.5167; R68 .8274/.4717 (R67 lower than v2).
+- v2+seed43 dice1 ckpt750: dev .9621/.9408/.8915; R67 .5433/.5223; R68 .8272/.4761 (R67 lower than v2).
+Neither improves both cross-scroll diagnostics vs v2; not promoted. v2 dice1 seed42 ckpt250 remains selected.

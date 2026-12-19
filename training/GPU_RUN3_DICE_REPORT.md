@@ -37,3 +37,8 @@ After v2 promotion, weight_dice=2.0 was tested with both seeds:
 - v2(seed42 ckpt250)+seed43 dice1 ckpt250: dev .9598/.9368/.8882; R67 .5357/.5167; R68 .8274/.4717 (R67 lower than v2).
 - v2+seed43 dice1 ckpt750: dev .9621/.9408/.8915; R67 .5433/.5223; R68 .8272/.4761 (R67 lower than v2).
 Neither improves both cross-scroll diagnostics vs v2; not promoted. v2 dice1 seed42 ckpt250 remains selected.
+
+
+## Follow-up augmentation sweep: dice1 + `spatial_intensity_no_clip` (rejected)
+
+- Config `run_1k_dice1_spint`, seed42, 1000 steps, otherwise dice1 settings; ckpt250 dev .9580/.9360/.8876, R67 .5449/.5191/.5189, R68 .7995/.4246/.6854 (R68 notably lower than v2 .8225/.4500); ckpt500–1000 R67 .5335–.5358, R68 .8051–.8062. Rejected; v2 dice1 ckpt250 retained. Local evidence `train_ext/eval_run2/dice1_spint`.

@@ -80,3 +80,11 @@ Fine-tuned v2 dice1 ckpt250 for 500 steps (SGD lr5e-5, custom BCE+Dice, random y
 - seed42 ft500: dev .9567/.9321/.8805; R67 .5461/.5269/.5256; R68 .8346/.4867/.7163 (vs v2 .9570/.9330/.8819; .5468/.5222/.5265; .8225/.4500/.7071). R68 paired per-crop AUROC +.0257 CI[+.0051,+.0473], AUPRC +.0321 CI[-.0021,+.0893]; dev AUROC/BA CIs cross 0, AUPRC -.0028 CI[-.0051,-.0009].
 - seed43 ft500: dev .9560/.9314/.8787; R67 .5474/.5254; R68 .8327/.4891 — direction replicated.
 - Decision: **not promoted** (custom pilot script, 528/14,298 patches, slight dev AUPRC/BA drop); v2 dice1 retained. Strong evidence that multi-segment data improves cross-scroll, supporting cloud training on all 14,298 patches. Evidence: `evidence/multisegment_cached528_pilot.json`.
+
+
+## Balanced cached pilot: 50/50 w00(300) + extra(528)
+
+From v2 dice1 ckpt250, 500 steps lr5e-5 custom BCE+Dice, 50% from 300 cached w00 train patches + 50% from 528 fully-cached extra public PHercParis4 patches (segment-balanced; extra diagnostics contaminated):
+- ft250: dev .95703/.93309/.88125; R67 .5458/.5227; R68 .8271/.4649.
+- ft500: dev .95692/.93295/.88082; R67 .5460/.5243; R68 .8265/.4650.
+Dev matches v2 (.9570/.9330/.8819) closely while R68 gains +.0046 AUROC/+ .015 AP; weaker cross gain than extra-only ft500 but better dev preservation. Not promoted (pilot/custom script); supports cloud balanced multi-segment training. Evidence `evidence/mixed300_528_pilot.json`.

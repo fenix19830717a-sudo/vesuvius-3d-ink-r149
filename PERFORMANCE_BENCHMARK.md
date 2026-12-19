@@ -3,7 +3,7 @@
 ## `candidate_infer_v2.py` optimizations vs v1
 - **O(1) journal metadata**: per-block records appended to `stream-journal.jsonl`; `.stream-meta` is a small header saved on init/finalize (v1 rewrote a growing full metadata JSON on every block -> O(N^2)).
 - **Optional fsync**: `--fsync-chunks` / `--fsync-meta` default off (atomic temp+rename per chunk; journal append); enable for power-loss durability.
-- **z-innermost output block order** (`y_x_z`) and default `--lru-tiles 32` (use 512 for large ROIs) improve tile reuse.
+- **z-innermost output block order** (`y_x_z`) and `--lru-tiles 512` (default in public `candidate_infer_v2.py` after the full-shape ROI test; old default 32 caused 148 vs 80 forwards at ROI boundaries with byte-identical output) improve tile reuse. Use `--lru-tiles 32` to reproduce the earlier memory-light setting.
 - Same single-crop inference contract, same window/blending/code encoding; `candidate_infer_v2.py` was verified **code-identical** to v1 on real fixture PHerc0800 (48 sparse chunks, changed=0).
 
 ## Large-ROI synthetic stress (V100)

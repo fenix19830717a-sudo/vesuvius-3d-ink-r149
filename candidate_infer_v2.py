@@ -539,7 +539,7 @@ def build_parser():
     p.add_argument('--device', default='cpu')
     p.add_argument('--villa-root', default=None)
     p.add_argument('--forward', choices=['model', 'mock'], default='model')
-    p.add_argument('--lru-tiles', type=int, default=32)
+    p.add_argument('--lru-tiles', type=int, default=512)
     p.add_argument('--fsync-chunks', dest='fsync_chunks', action='store_true', default=False)
     p.add_argument('--no-fsync-chunks', dest='fsync_chunks', action='store_false')
     p.add_argument('--fsync-meta', dest='fsync_meta', action='store_true', default=False)

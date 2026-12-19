@@ -1,0 +1,465 @@
+{
+  "scope": "EXPLORATORY ONLY: fourth extra public PHercParis4 segment 20231210121321 (public 2D ink-labels converted to 65-plane pyramid), 6 patches, same-scroll different segment; not Gold/official/held-out-scroll; not used in training",
+  "n_patches": 6,
+  "models": {
+    "candidate_ckpt250_model_only": {
+      "weights_sha256": "e3e053c84b9778520d57dc7167b687bee840615db2d1e1deefd7a7e31f2c4929",
+      "pooled": {
+        "n": 263378,
+        "n_pos": 132790,
+        "n_neg": 130588,
+        "prevalence": 0.504180303594074,
+        "auroc": 0.8322255348803642,
+        "auprc": 0.8480412768173451,
+        "balanced_acc": 0.7565014068351752,
+        "tpr": 0.7860983507794261,
+        "tnr": 0.7269044628909241,
+        "tp": 104386,
+        "fp": 35663,
+        "tn": 94925,
+        "fn": 28404,
+        "logits_mean": 0.5377019643783569,
+        "logits_std": 3.47894024848938
+      },
+      "macro_auroc": 0.86763245270343,
+      "macro_auprc": 0.8961189940856693,
+      "n_two_class": 5,
+      "per_patch": [
+        {
+          "n": 39583,
+          "n_pos": 23131,
+          "n_neg": 16452,
+          "prevalence": 0.5843670262486421,
+          "auroc": 0.9813067104355984,
+          "auprc": 0.9880179210852478,
+          "balanced_acc": 0.9301147935905142,
+          "tpr": 0.8808957675846267,
+          "tnr": 0.9793338195964016,
+          "tp": 20376,
+          "fp": 340,
+          "tn": 16112,
+          "fn": 2755,
+          "logits_mean": 0.05541389435529709,
+          "logits_std": 4.658575057983398,
+          "index": 0,
+          "bbox": [
+            9433,
+            512,
+            5376,
+            9513,
+            640,
+            5504
+          ]
+        },
+        {
+          "n": 54264,
+          "n_pos": 25807,
+          "n_neg": 28457,
+          "prevalence": 0.47558233819843726,
+          "auroc": 0.8559462064368898,
+          "auprc": 0.879874996903218,
+          "balanced_acc": 0.7090346015277371,
+          "tpr": 0.7935831363583524,
+          "tnr": 0.6244860666971219,
+          "tp": 20480,
+          "fp": 10686,
+          "tn": 17771,
+          "fn": 5327,
+          "logits_mean": 1.3730149269104004,
+          "logits_std": 3.6556081771850586,
+          "index": 300,
+          "bbox": [
+            9433,
+            1472,
+            4160,
+            9513,
+            1600,
+            4288
+          ]
+        },
+        {
+          "n": 34028,
+          "n_pos": 24802,
+          "n_neg": 9226,
+          "prevalence": 0.7288703420712355,
+          "auroc": 0.8313061253058321,
+          "auprc": 0.9393465346014782,
+          "balanced_acc": 0.6930973037652659,
+          "tpr": 0.8039271026530118,
+          "tnr": 0.5822675048775201,
+          "tp": 19939,
+          "fp": 3854,
+          "tn": 5372,
+          "fn": 4863,
+          "logits_mean": 1.7344034910202026,
+          "logits_std": 2.716970443725586,
+          "index": 600,
+          "bbox": [
+            9433,
+            3200,
+            8320,
+            9513,
+            3328,
+            8448
+          ]
+        },
+        {
+          "n": 61543,
+          "n_pos": 13479,
+          "n_neg": 48064,
+          "prevalence": 0.2190175974521879,
+          "auroc": 0.9790602809220221,
+          "auprc": 0.928050912352739,
+          "balanced_acc": 0.9334447107840188,
+          "tpr": 0.948364121967505,
+          "tnr": 0.9185252996005326,
+          "tp": 12783,
+          "fp": 3916,
+          "tn": 44148,
+          "fn": 696,
+          "logits_mean": -1.4485812187194824,
+          "logits_std": 2.3218421936035156,
+          "index": 900,
+          "bbox": [
+            9433,
+            5376,
+            8128,
+            9513,
+            5504,
+            8256
+          ]
+        },
+        {
+          "n": 16551,
+          "n_pos": 16551,
+          "n_neg": 0,
+          "prevalence": 1.0,
+          "auroc": null,
+          "auprc": null,
+          "balanced_acc": null,
+          "tpr": 0.43066884176182707,
+          "tnr": null,
+          "tp": 7128,
+          "fp": 0,
+          "tn": 0,
+          "fn": 9423,
+          "logits_mean": -0.8381139039993286,
+          "logits_std": 2.64846134185791,
+          "index": 1200,
+          "bbox": [
+            9433,
+            6336,
+            6272,
+            9513,
+            6464,
+            6400
+          ]
+        },
+        {
+          "n": 57409,
+          "n_pos": 29020,
+          "n_neg": 28389,
+          "prevalence": 0.5054956539915344,
+          "auroc": 0.6905429404168081,
+          "auprc": 0.7453046054856631,
+          "balanced_acc": 0.6109251991609431,
+          "tpr": 0.8159889731219848,
+          "tnr": 0.40586142519990137,
+          "tp": 23680,
+          "fp": 16867,
+          "tn": 11522,
+          "fn": 5340,
+          "logits_mean": 1.8973249197006226,
+          "logits_std": 2.731546640396118,
+          "index": 1500,
+          "bbox": [
+            9433,
+            7744,
+            4864,
+            9513,
+            7872,
+            4992
+          ]
+        }
+      ],
+      "negative_controls": {
+        "depth_shift_z37": {
+          "n": 263378,
+          "n_pos": 132790,
+          "n_neg": 130588,
+          "prevalence": 0.504180303594074,
+          "auroc": 0.5124956352022383,
+          "auprc": 0.48578877700931206,
+          "balanced_acc": 0.5119738211184048,
+          "tpr": 0.49624218691166505,
+          "tnr": 0.5277054553251447,
+          "tp": 65896,
+          "fp": 61676,
+          "tn": 68912,
+          "fn": 66894,
+          "logits_mean": -0.0463673360645771,
+          "logits_std": 2.977076768875122
+        }
+      },
+      "eval_elapsed_cpu_s": 16.88,
+      "paired_vs_baseline": {
+        "auroc": {
+          "mean_diff": 0.052260390788496223,
+          "ci95": [
+            0.0059733672448359695,
+            0.09229043988340066
+          ],
+          "wins": 4,
+          "n": 5
+        },
+        "auprc": {
+          "mean_diff": 0.08488249383031721,
+          "ci95": [
+            0.02550088649629285,
+            0.16009808120354205
+          ],
+          "wins": 5,
+          "n": 5
+        },
+        "balanced_acc": {
+          "mean_diff": 0.04931033341530098,
+          "ci95": [
+            0.010475041851462507,
+            0.08197523733083038
+          ],
+          "wins": 4,
+          "n": 5
+        }
+      }
+    },
+    "baseline_ckpt012000_adapted": {
+      "weights_sha256": "f281da47aff409fd9ecde7e7a0bce32ec82fab0db8ae24ef6d6b1276cf4badff",
+      "pooled": {
+        "n": 263378,
+        "n_pos": 132790,
+        "n_neg": 130588,
+        "prevalence": 0.504180303594074,
+        "auroc": 0.7746141606490963,
+        "auprc": 0.7146865519719623,
+        "balanced_acc": 0.7218629018205232,
+        "tpr": 0.7759921680849462,
+        "tnr": 0.6677336355561001,
+        "tp": 103044,
+        "fp": 43390,
+        "tn": 87198,
+        "fn": 29746,
+        "logits_mean": 0.33480754494667053,
+        "logits_std": 3.2051303386688232
+      },
+      "macro_auroc": 0.8153720619149339,
+      "macro_auprc": 0.8112365002553519,
+      "n_two_class": 5,
+      "per_patch": [
+        {
+          "n": 39583,
+          "n_pos": 23131,
+          "n_neg": 16452,
+          "prevalence": 0.5843670262486421,
+          "auroc": 0.9309013894298148,
+          "auprc": 0.957926009827361,
+          "balanced_acc": 0.8339821172347233,
+          "tpr": 0.673252345337426,
+          "tnr": 0.9947118891320205,
+          "tp": 15573,
+          "fp": 87,
+          "tn": 16365,
+          "fn": 7558,
+          "logits_mean": -1.5319937467575073,
+          "logits_std": 3.9230353832244873,
+          "index": 0,
+          "bbox": [
+            9433,
+            512,
+            5376,
+            9513,
+            640,
+            5504
+          ]
+        },
+        {
+          "n": 54264,
+          "n_pos": 25807,
+          "n_neg": 28457,
+          "prevalence": 0.47558233819843726,
+          "auroc": 0.8833039999783548,
+          "auprc": 0.866588951637645,
+          "balanced_acc": 0.7326752172111802,
+          "tpr": 0.9722555895687217,
+          "tnr": 0.4930948448536388,
+          "tp": 25091,
+          "fp": 14425,
+          "tn": 14032,
+          "fn": 716,
+          "logits_mean": 1.6549357175827026,
+          "logits_std": 2.6810123920440674,
+          "index": 300,
+          "bbox": [
+            9433,
+            1472,
+            4160,
+            9513,
+            1600,
+            4288
+          ]
+        },
+        {
+          "n": 34028,
+          "n_pos": 24802,
+          "n_neg": 9226,
+          "prevalence": 0.7288703420712355,
+          "auroc": 0.7520968957298099,
+          "auprc": 0.8985980151669335,
+          "balanced_acc": 0.6151161508708913,
+          "tpr": 0.8394887509071849,
+          "tnr": 0.3907435508345979,
+          "tp": 20821,
+          "fp": 5621,
+          "tn": 3605,
+          "fn": 3981,
+          "logits_mean": 1.7715835571289062,
+          "logits_std": 2.0469470024108887,
+          "index": 600,
+          "bbox": [
+            9433,
+            3200,
+            8320,
+            9513,
+            3328,
+            8448
+          ]
+        },
+        {
+          "n": 61543,
+          "n_pos": 13479,
+          "n_neg": 48064,
+          "prevalence": 0.2190175974521879,
+          "auroc": 0.9463292936494694,
+          "auprc": 0.8081324927221918,
+          "balanced_acc": 0.8717961826301979,
+          "tpr": 0.8687588100007418,
+          "tnr": 0.8748335552596538,
+          "tp": 11710,
+          "fp": 6016,
+          "tn": 42048,
+          "fn": 1769,
+          "logits_mean": -1.6534594297409058,
+          "logits_std": 2.2658143043518066,
+          "index": 900,
+          "bbox": [
+            9433,
+            5376,
+            8128,
+            9513,
+            5504,
+            8256
+          ]
+        },
+        {
+          "n": 16551,
+          "n_pos": 16551,
+          "n_neg": 0,
+          "prevalence": 1.0,
+          "auroc": null,
+          "auprc": null,
+          "balanced_acc": null,
+          "tpr": 0.4703643284393692,
+          "tnr": null,
+          "tp": 7785,
+          "fp": 0,
+          "tn": 0,
+          "fn": 8766,
+          "logits_mean": -0.1224135309457779,
+          "logits_std": 2.4609334468841553,
+          "index": 1200,
+          "bbox": [
+            9433,
+            6336,
+            6272,
+            9513,
+            6464,
+            6400
+          ]
+        },
+        {
+          "n": 57409,
+          "n_pos": 29020,
+          "n_neg": 28389,
+          "prevalence": 0.5054956539915344,
+          "auroc": 0.5642287307872205,
+          "auprc": 0.5249370319226287,
+          "balanced_acc": 0.5764952738049816,
+          "tpr": 0.760303239145417,
+          "tnr": 0.39268730846454614,
+          "tp": 22064,
+          "fp": 17241,
+          "tn": 11148,
+          "fn": 6956,
+          "logits_mean": 1.785780668258667,
+          "logits_std": 2.8833179473876953,
+          "index": 1500,
+          "bbox": [
+            9433,
+            7744,
+            4864,
+            9513,
+            7872,
+            4992
+          ]
+        }
+      ],
+      "negative_controls": {
+        "depth_shift_z37": {
+          "n": 263378,
+          "n_pos": 132790,
+          "n_neg": 130588,
+          "prevalence": 0.504180303594074,
+          "auroc": 0.5228943531141584,
+          "auprc": 0.5279883929304265,
+          "balanced_acc": 0.5055606753622645,
+          "tpr": 0.5416371714737556,
+          "tnr": 0.4694841792507734,
+          "tp": 71924,
+          "fp": 69279,
+          "tn": 61309,
+          "fn": 60866,
+          "logits_mean": 0.21555285155773163,
+          "logits_std": 3.185818910598755
+        }
+      },
+      "eval_elapsed_cpu_s": 17.79
+    }
+  },
+  "provenance": {
+    "segment": "20231210121321",
+    "scroll": "PHercParis4",
+    "public_labels_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20231210121321/ink-labels/2.4um-volume-20260411134726/20260918/",
+    "mesh_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20231210121321/mesh/20231210121321-on-20260411134726-2.4um.tifxyz/",
+    "public_label_level0_shape": [
+      51000,
+      39980
+    ],
+    "labels_conversion": "public 2D Zarr v3 level0 converted locally to 65-plane pyramid via write_label_zarr; not redistributed; not used in training",
+    "patch_indices": [
+      0,
+      300,
+      600,
+      900,
+      1200,
+      1500
+    ],
+    "n_patches": 6,
+    "patches_found": 2219,
+    "caveats": [
+      "same-scroll (PHercParis4), different segment; not held-out scroll",
+      "single extra segment, 6 patches exploratory",
+      "not Gold/official/papyrology; no read-text claim",
+      "candidate was not trained on this segment; labels converted locally from public S3 2D labels",
+      "evaluated on CPU (16 threads) while GPU training ran; deterministic model forward, cuDNN N/A"
+    ]
+  }
+}

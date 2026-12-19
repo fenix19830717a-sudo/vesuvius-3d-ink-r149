@@ -1,0 +1,25 @@
+# Extra Public Segment Diagnostic — PHercParis4 `20231031143852` (Exploratory Only)
+
+**Scope: EXPLORATORY / DEV DIAGNOSTIC ONLY. Not Gold, not official, not a held-out scroll, no read-text or papyrology claim. This segment was NOT used to train the candidate.** It is a different labeled segment of the same PHercParis4 scroll, added to probe generalization beyond the w00 dev split.
+
+## Provenance
+
+- Segment `20231031143852` of PHercParis4 (public S3 open data; PHercParis4 is not a GP13 volume).
+- Public 2D ink labels and supervision mask at `PHercParis4/segments/20231031143852/ink-labels/2.4um-volume-20260411134726/20260918/{inklabels,supervision}.zarr/` (2D Zarr v3 sharded, levels 0..5); mesh `.../mesh/20231031143852-on-20260411134726-2.4um.tifxyz/`.
+- Converted locally to the 65-plane training label pyramid with `vesuvius.tifxyz_label_transfer.make_label_zarrs.write_label_zarr` from public level0 (`34180×44020`); not redistributed, not used in training.
+- `InkDataset` patch discovery found 748 patches for this segment. A fixed exploratory subset of 12 patch indices `[0,50,100,150,200,250,300,350,400,450,500,600]` was read using the stock `full_3d` pipeline (crop `80×128×128` at level2, label/background projection half-thickness 8).
+
+## Results (12 patches, pooled on supervision>0 voxels)
+
+| Model | AUROC | AUPRC | Balanced Acc | Macro AUROC | Macro AUPRC |
+|---|---:|---:|---:|---:|---:|
+| Candidate (D1 ckpt250 model-only, `e3e053c8…`) | **0.8140** | **0.7460** | **0.7583** | **0.7316** | **0.5887** |
+| Baseline (`ckpt_012000_adapted` `f281da47…`) | 0.7744 | 0.6516 | 0.7003 | 0.7164 | 0.5313 |
+
+- Pooled differences candidate-baseline: AUROC +0.0396, AUPRC +0.0944, BA +0.0580. Paired per-patch (12 patches): candidate wins 8/12 AUROC and 10/12 AUPRC; mean paired per-patch diff AUROC +0.0152 (per-patch bootstrap 95% CI [-0.0758, +0.0900]), AUPRC +0.0574 (CI [+0.0010, +0.1450]), BA +0.0649 (CI [+0.0094, +0.1307]) — wide CIs with n=12, exploratory only.
+- Negative controls: depth-shift (z+37) AUROC `0.6022 -> 0.6410`, label permutation ~0.50, random logits ~0.50 — same caveat as w00: the depth-shift control also rises, so the real-minus-depth gap is essentially unchanged (~0.172 -> ~0.173); not a clean control pass.
+- This is a same-scroll, single-extra-segment, 12-patch exploratory diagnostic with converted public labels; it is supporting evidence only, not the ≥5 reserved scrolls readable-text bar.
+
+## Evidence
+
+`evidence/extra_segment_eval_results.json` (per-patch metrics, paired bootstrap, negative controls, provenance). Candidate weights and settings are unchanged.

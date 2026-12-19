@@ -92,6 +92,7 @@ The wrapper reconstructs `weights/candidate_model_model_only.pt` from `weights/p
 
 ## Additional diagnostics and engineering documentation
 
+- `EXTRA_SEGMENT_DIAGNOSTIC.md` — exploratory 12-patch diagnostic on a second public PHercParis4 labeled segment (not used in training; not Gold/official).
 - `DELIVERY_READINESS.md` — requirement-by-requirement delivery checklist, verification summary, known limitations, and user handoff steps.
 
 - `RESERVED_REGION_SMOKE.md` — real GP13 PHerc0125 reserved-highest-z single-crop inference smoke (engineering only; no labels/training/read-text claim).

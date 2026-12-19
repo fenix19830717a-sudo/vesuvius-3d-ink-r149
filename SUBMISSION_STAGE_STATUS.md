@@ -1,6 +1,6 @@
 # Submission Stage Status (2026-12-19)
 
-## Ready in this package
+## Ready in this package (public mirror + local frozen package)
 - [x] Candidate weights `weights/candidate_model.pth` (ckpt250, SHA256 `154ee733...`).
 - [x] Inference script `candidate_infer.py` (single crop 80x128x128 <=1.23 mm/side; robust_mad per crop;
       overlap blend only; sparse native-grid `code.zarr/0`; `--z-range`/ROI; resume/repair; tests pass).
@@ -11,8 +11,7 @@
 - [x] Other checkpoints/trajectory (250/500/750/1000) in `../train_ext/run_1k/`.
 
 ## Not ready / must do before official submission
-- [ ] Public GitHub/LFS/hosting for 778 MiB weight (current GitHub private snapshot has only <=100 MB
-      files; needs Git LFS or external release link; Form asks for repo link).
+- [x] Public GitHub mirror created: https://github.com/fenix19830717a-sudo/vesuvius-3d-ink-r149 ; model-only weight (389 MB FP32, SHA256 e3e053c8...) stored as 130 base64 parts under `weights/parts/` with `weights/reconstruct_weights.py`; full 778 MiB training checkpoint remains in local frozen package.
 - [ ] Decide final submitted checkpoint after any further training (seed-43 replication done; selected
       stage candidate remains seed42 ckpt250); do not overfit checkpoint choice to dev metrics.
 - [ ] Read-text/papyrology evaluation on independent/reserved regions (not done; rules require >=5

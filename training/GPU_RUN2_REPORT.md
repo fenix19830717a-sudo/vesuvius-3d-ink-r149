@@ -21,7 +21,7 @@
 | C_noaug ckpt_000250.pth | 0.9624/0.9410/0.8954 | 0.5369/0.5118 | 0.8108/0.4116 | AUROC 0.807/0.668/0.655/0.822/0.765 |
 | C_noaug ckpt_001000.pth | 0.9684/0.9506/0.9045 | 0.5310/0.5149 | 0.8106/0.3862 | AUROC 0.809/0.699/0.676/0.834/0.778 |
 
-Soups (zero-training weight average): D1+C250 dev .9606 / R67 .5412 / R68 .8155; D1+B1000 dev .9613 / R67 .5350 / R68 .8212 — neither improves both cross-scroll diagnostics over D1 ckpt250.
+Soups (zero-training weight average): D1+C250 dev .9606 / R67 .5412 / R68 .8155; D1+B1000 dev .9613 / R67 .5350 / R68 .8212; D1+early200 dev .9568 / R67 .5427 / R68 .8216 — none improves both cross-scroll diagnostics over D1 ckpt250.
 
 ## Conclusion / decision
 

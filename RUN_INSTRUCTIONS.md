@@ -55,9 +55,7 @@ order, default `--lru-tiles 512`) via the wrapper, which reconstructs the model-
 needed and applies fixed candidate settings:
 
 ```bash
-DEVICE=cuda bash run_official_inference.sh \
-  --zarr /path/to/volume.zarr/0 --out /path/to/out \
-# Preferred whole-volume / ROI forms (choose one):
+# Choose one ROI form:
 DEVICE=cuda bash run_official_inference.sh \
   --zarr /path/to/volume.zarr/0 --out /path/to/out_reserved \
   --native-spacing-um 9.362 \

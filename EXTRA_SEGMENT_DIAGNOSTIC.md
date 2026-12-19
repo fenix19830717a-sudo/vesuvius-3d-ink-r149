@@ -1,3 +1,5 @@
+> **v3 training contamination warning (2026-12-20)**: the current v3 candidate was fine-tuned on 867 cached patches drawn from all 7 extra segments described below. The extra-segment diagnostics in this file were measured with v2/D1 and are **training-contaminated and invalid for v3**; do not use them as v3 model metrics. w00 dev and R67/R68 remain dev diagnostics (v3 results in `evidence/v3_multisegment_report.json`).
+
 # Extra Public Segment Diagnostic — PHercParis4 `20231031143852` (Exploratory Only)
 
 **Scope: EXPLORATORY / DEV DIAGNOSTIC ONLY. Not Gold, not official, not a held-out scroll, no read-text or papyrology claim. This segment was NOT used to train the candidate.** It is a different labeled segment of the same PHercParis4 scroll, added to probe generalization beyond the w00 dev split.

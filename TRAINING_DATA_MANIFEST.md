@@ -17,7 +17,7 @@ source 980 boxes, hashes, configs). This file summarizes.
 | Split file | original local split SHA256 `9d482a1042ce89c9ba0bf92af4f672cca5c09edff4aa4571f66725e6e65e8d10`; public sanitized copy `training/patches_spatial_split.sanitized.json` (path prefixes replaced; coordinates unchanged; SHA in `training/patches_spatial_split.meta.json`) |
 | Exact coordinates | train 791 bboxes + dev 114 bboxes in `evidence/training_data_manifest.json`; all within ranges above |
 | Training steps | 1000 iterations, batch 1, FP32, seed 42, SGD lr 1e-3, warmup 50, cosine; budget used 1017 s V100 |
-| Selected weights | v2 step 250 (`run_1k_dice1`, `weight_dice=1.0`): `weights/candidate_model.pth`, SHA256 `af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812`; config `training/pure_ct_finetune_dice1.json`; historical D1 full SHA `154ee73351b3d44bb4b7b58329dbbf3a95e75cf2019fc1f25cdb4fb377f5c7f5` |
+| Selected weights | v2 step 250 (`run_1k_dice1`, `weight_dice=1.0`): `weights/candidate_model.pth`, SHA256 `b9892477a4dbd791280139a84dafbd7c49f4085d0ac5adf74fbf1f998ddeac10`; config `training/pure_ct_finetune_dice1.json`; historical D1 full SHA `154ee73351b3d44bb4b7b58329dbbf3a95e75cf2019fc1f25cdb4fb377f5c7f5` |
 
 ## 2. Initial weights chain (`ckpt_012000.pth`)
 
@@ -51,3 +51,10 @@ source 980 boxes, hashes, configs). This file summarizes.
   (S3 paths and per-file SHA256 hashes in `TRAINING_DATA_RELEASE.md` and
   `evidence/public_training_data_hashes.json`; fetch script `training/fetch_public_training_data.py`).
 - Upstream Villa code used to build/run the U-Net: MIT (see `vendor/villa/LICENSE` and `THIRD_PARTY_NOTICES.md`).
+
+
+## 5. v3 multi-segment fine-tune data (added 2026-12-20)
+
+- v3 candidate (`b9892477a4dbd791280139a84dafbd7c49f4085d0ac5adf74fbf1f998ddeac10`) initializes from v2 dice1 ckpt250 and is fine-tuned 500 steps (SGD lr5e-5 momentum0.9 wd1e-4, batch1, custom BCE+Dice, random y/x flips, seed42) on **867 extra public PHercParis4 patches** from 7 segments (public S3, bucket license CC BY-NC 4.0).
+- Exact segment UUID, patch index and `Patch.bbox` coordinates for all 867 patches: `training/extra867_train_patches.json`; sanitized script `training/finetune_extra867.py`; local cache-building steps and CT chunk downloads documented in `training/CLOUD_MULTI_SEGMENT_PLAN.md`.
+- Training data remain non-GP13 (PHercParis4) and exclude PHerc0172/PHerc1447/PHerc0306B/PHerc0800/R67/R68. Extra-segment exploratory diagnostics are training-contaminated for v3 and must not be used as model metrics; w00 dev/R67/R68 remain dev diagnostics.

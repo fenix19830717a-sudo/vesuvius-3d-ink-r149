@@ -62,3 +62,9 @@ Does not prove: any ink-detection quality, readability, held-out performance, pa
 - Model: v2 dice1 ckpt250, full checkpoint SHA256 `af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812`; public reconstructed model-only SHA256 `a4f5e92c566bb731631030eeb8d2d25668f89c62f4c797bd2e4a6d62644f4753`; same `deploy_model_config.json`, FP32 deterministic batch1 V100, same real PHerc0125 reserved single crop `80×128×128` (origin `[15000,4000,4000]`).
 - Result: 1 tile, 48/48 sparse chunks, `reader_missing_chunks=0`, `elapsed_s=0.402`, peak GPU 9777.17 MiB, `complete=true`; deterministic and complete. Evidence: `evidence/reserved_region_smoke/v2_dice1_crop_manifest.json` (engineering only; no labels/training/read-text claim).
 - Earlier sections in this file document the historical D1 ckpt250 (`154ee733…`) smoke and public-repo parity at that time.
+
+
+## v3 candidate real reserved crop smoke (2026-12-20)
+
+- Model: v3 multi-segment candidate full SHA256 `b9892477a4dbd791280139a84dafbd7c49f4085d0ac5adf74fbf1f998ddeac10`, public reconstructed model-only SHA256 `acbf3b435d5676c07a89d02fd482a3f5fbd014c07c630deefa70c825dbd5f67f`; same config/FP32 batch1 V100, PHerc0125 reserved single crop `80×128×128` origin `[15000,4000,4000]`.
+- Result: 48/48 sparse chunks, `reader_missing_chunks=0`, `elapsed_s=0.731`, peak GPU 9777.17 MiB, `complete=true`. Evidence `evidence/reserved_region_smoke/v3_crop_manifest.json` (engineering only).

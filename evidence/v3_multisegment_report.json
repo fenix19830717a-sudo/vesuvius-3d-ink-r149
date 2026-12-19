@@ -1,0 +1,205 @@
+{
+  "schema": "r149_v3_multisegment_report_v1",
+  "decision": "promote v3 = v2 dice1 ckpt250 fine-tuned 500 steps lr5e-5 on 867 extra public PHercParis4 patches (seed42) as current candidate; v2 remains in history",
+  "v3": {
+    "full_checkpoint": "/tmp/extra867_ft_s42_500.pth",
+    "full_checkpoint_sha256": "b9892477a4dbd791280139a84dafbd7c49f4085d0ac5adf74fbf1f998ddeac10",
+    "model_only_sha256": "acbf3b435d5676c07a89d02fd482a3f5fbd014c07c630deefa70c825dbd5f67f",
+    "training": "training/extra867_train_patches.json + training/finetune_extra867.py; 867 public extra patches; 500 steps SGD lr5e-5 momentum.9 wd1e-4; custom BCE+Dice; random y/x flips; seed42; initialized from v2 full checkpoint af3a1ef2...",
+    "dev": {
+      "n": 6821934,
+      "n_pos": 2500537,
+      "n_neg": 4321397,
+      "prevalence": 0.3665437103319968,
+      "auroc": 0.9565432536813121,
+      "auprc": 0.932015226606383,
+      "balanced_acc": 0.8800112404397675,
+      "tpr": 0.9240803075499383,
+      "tnr": 0.8359421733295969,
+      "tp": 2310697,
+      "fp": 708959,
+      "tn": 3612438,
+      "fn": 189840,
+      "logits_mean": -0.25016623735427856,
+      "logits_std": 3.7286956310272217
+    },
+    "r67": {
+      "n": 84139,
+      "n_pos": 41746,
+      "n_neg": 42393,
+      "prevalence": 0.49615517179904683,
+      "auroc": 0.5513778973807051,
+      "auprc": 0.5274631082815107,
+      "balanced_acc": 0.5324388580263764,
+      "tpr": 0.3251329468691611,
+      "tnr": 0.7397447691835917,
+      "tp": 13573,
+      "fp": 11033,
+      "tn": 31360,
+      "fn": 28173,
+      "logits_mean": -1.7800401449203491,
+      "logits_std": 2.997593641281128
+    },
+    "r68": {
+      "n": 40981,
+      "n_pos": 6614,
+      "n_neg": 34367,
+      "prevalence": 0.16139186452258364,
+      "auroc": 0.828419858048895,
+      "auprc": 0.4798195513186007,
+      "balanced_acc": 0.7135968236418948,
+      "tpr": 0.6525551859691563,
+      "tnr": 0.7746384613146332,
+      "tp": 4316,
+      "fp": 7745,
+      "tn": 26622,
+      "fn": 2298,
+      "logits_mean": -1.8765803575515747,
+      "logits_std": 3.2640531063079834
+    }
+  },
+  "seed43_replication": {
+    "dev": {
+      "n": 6821934,
+      "n_pos": 2500537,
+      "n_neg": 4321397,
+      "prevalence": 0.3665437103319968,
+      "auroc": 0.9559888968836789,
+      "auprc": 0.9311960222779982,
+      "balanced_acc": 0.8783976584445977,
+      "tpr": 0.9253748294866263,
+      "tnr": 0.8314204874025691,
+      "tp": 2313934,
+      "fp": 728499,
+      "tn": 3592898,
+      "fn": 186603,
+      "logits_mean": -0.20441915094852448,
+      "logits_std": 3.7092671394348145
+    },
+    "r67": {
+      "n": 84139,
+      "n_pos": 41746,
+      "n_neg": 42393,
+      "prevalence": 0.49615517179904683,
+      "auroc": 0.5481256586758225,
+      "auprc": 0.5266563385249029,
+      "balanced_acc": 0.5304669996784124,
+      "tpr": 0.32484549417908304,
+      "tnr": 0.7360885051777416,
+      "tp": 13561,
+      "fp": 11188,
+      "tn": 31205,
+      "fn": 28185,
+      "logits_mean": -1.7539187669754028,
+      "logits_std": 3.0062859058380127
+    },
+    "r68": {
+      "n": 40981,
+      "n_pos": 6614,
+      "n_neg": 34367,
+      "prevalence": 0.16139186452258364,
+      "auroc": 0.8301316542918521,
+      "auprc": 0.4862897113753818,
+      "balanced_acc": 0.7182781605257376,
+      "tpr": 0.6693377683701239,
+      "tnr": 0.7672185526813513,
+      "tp": 4427,
+      "fp": 8000,
+      "tn": 26367,
+      "fn": 2187,
+      "logits_mean": -1.7802194356918335,
+      "logits_std": 3.250598192214966
+    }
+  },
+  "soup_seed42_43": {
+    "dev": {
+      "n": 6821934,
+      "n_pos": 2500537,
+      "n_neg": 4321397,
+      "prevalence": 0.3665437103319968,
+      "auroc": 0.9562889305482852,
+      "auprc": 0.9316397405664346,
+      "balanced_acc": 0.8792106525760598,
+      "tpr": 0.9247369664995959,
+      "tnr": 0.8336843386525237,
+      "tp": 2312339,
+      "fp": 718716,
+      "tn": 3602681,
+      "fn": 188198,
+      "logits_mean": -0.22719411551952362,
+      "logits_std": 3.7190096378326416
+    },
+    "r67": {
+      "n": 84139,
+      "n_pos": 41746,
+      "n_neg": 42393,
+      "prevalence": 0.49615517179904683,
+      "auroc": 0.5497352753046615,
+      "auprc": 0.5270511631018484,
+      "balanced_acc": 0.5317680395885092,
+      "tpr": 0.3253245819958798,
+      "tnr": 0.7382114971811384,
+      "tp": 13581,
+      "fp": 11098,
+      "tn": 31295,
+      "fn": 28165,
+      "logits_mean": -1.766941785812378,
+      "logits_std": 3.001873016357422
+    },
+    "r68": {
+      "n": 40981,
+      "n_pos": 6614,
+      "n_neg": 34367,
+      "prevalence": 0.16139186452258364,
+      "auroc": 0.8293248315605466,
+      "auprc": 0.4831337530034541,
+      "balanced_acc": 0.7158313706770114,
+      "tpr": 0.660719685515573,
+      "tnr": 0.7709430558384497,
+      "tp": 4370,
+      "fp": 7872,
+      "tn": 26495,
+      "fn": 2244,
+      "logits_mean": -1.828267216682434,
+      "logits_std": 3.2574539184570312
+    }
+  },
+  "v2_base": {
+    "dev": {
+      "auroc": 0.957,
+      "auprc": 0.933,
+      "balanced_acc": 0.8819
+    },
+    "r67": {
+      "auroc": 0.5468,
+      "auprc": 0.5222,
+      "balanced_acc": 0.5265
+    },
+    "r68": {
+      "auroc": 0.8225,
+      "auprc": 0.45,
+      "balanced_acc": 0.7071
+    }
+  },
+  "reserved_crop_smoke": {
+    "complete": true,
+    "blocks": 48,
+    "runtime": {
+      "tiles_forwarded": 1,
+      "blocks_written": 48,
+      "elapsed_s": 0.731,
+      "reader_missing_chunks": 0,
+      "peak_gpu_mib": 9777.17,
+      "fsync_chunks": false,
+      "fsync_meta": false,
+      "lru_tiles": 512,
+      "amp": false,
+      "block_order": "y_x_z"
+    }
+  },
+  "caveats": [
+    "dev AUPRC/BA slight drop ~-.001 to -.002; cross-scroll R67/R68 improve both seeds",
+    "extra-segment diagnostics training-contaminated; R67/R68/w00 dev remain dev diagnostics only",
+    "not official/Gold/read-text"
+  ]
+}

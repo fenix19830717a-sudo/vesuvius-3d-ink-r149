@@ -64,3 +64,10 @@ From mesh `crop_bbox` over every discovered patch (native level2 chunks 128³, 2
 
 - Local vc_reader cache holds 1,479 PHercParis4 level-2 chunks; union missing is 15.63 GiB, so local proxy download is not recommended. A cloud instance with fast S3 bandwidth can mirror these chunks (or stream via vc_reader with a ≥20 GiB cache) and cache them before multi-segment training.
 - Full details: `evidence/extra_segment_ct_chunk_requirements.json`. Planning only; no multi-segment training run executed yet.
+
+
+## v3 candidate training recipe (executed locally on 867 cached extra patches, 2026-12-20)
+
+- Initialize from v2 dice1 ckpt250 (`af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812`), fine-tune 500 steps (SGD lr5e-5 momentum0.9 wd1e-4, batch1, custom BCE+Dice, random y/x flips, seed42) on 867 fully locally-covered extra public PHercParis4 patches (7 segments, segment-balanced); coordinates `training/extra867_train_patches.json`, script `training/finetune_extra867.py`.
+- Diagnostics: dev .9565/.9320/.8800; R67 .5514/.5275; R68 .8284/.4798 (v2 .9570/.9330/.8819; .5468/.5222; .8225/.4500); seed43 replication dev .9560/.9312/.8784, R67 .5481/.5267, R68 .8301/.4863. Candidate promoted as v3 (full SHA `b9892477a4dbd791280139a84dafbd7c49f4085d0ac5adf74fbf1f998ddeac10`, model-only `acbf3b435d5676c07a89d02fd482a3f5fbd014c07c630deefa70c825dbd5f67f`); extra diagnostics training-contaminated.
+- Cloud scaling: download remaining ~7,431 missing extra CT chunks (from 8,854 union vs 1,423 local available) to cover all 14,298 patches and train longer with w00-balanced sampling; see chunk table above.

@@ -5,11 +5,11 @@ This public repository mirrors the frozen R149 stage submission package (local p
 single-channel 3D U-Net inference script (`candidate_infer.py`), model config, training-data
 coordinate manifest (791 train / 114 dev / 75 buffer patches of PHercParis4 w00 level2), DEV-only
 evaluation evidence, upstream Villa model code (`vendor/villa`, MIT), and tests. The candidate weight
-(`weights/candidate_model.pth`, SHA256 `af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812`,
+(`weights/candidate_model.pth`, SHA256 `b9892477a4dbd791280139a84dafbd7c49f4085d0ac5adf74fbf1f998ddeac10`,
 778 MiB full training checkpoint; model-only extract 389 MB) is stored as 130 base64 parts under `weights/parts/`
-(model-only extract, 389 MB FP32, SHA256 `a4f5e92c566bb731631030eeb8d2d25668f89c62f4c797bd2e4a6d62644f4753`); reconstruct with
+(model-only extract, 389 MB FP32, SHA256 `acbf3b435d5676c07a89d02fd482a3f5fbd014c07c630deefa70c825dbd5f67f`); reconstruct with
 `python3 weights/reconstruct_weights.py` then pass `--weights weights/candidate_model_model_only.pt`. The full
-training checkpoint SHA256 `af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812` is in the local
+training checkpoint SHA256 `b9892477a4dbd791280139a84dafbd7c49f4085d0ac5adf74fbf1f998ddeac10` is in the local
 frozen stage package. No official attainment/read-text claim; DEV diagnostics only.
 
 # Vesuvius 3D Ink — Stage Candidate Package (R149, 2026-12-19)
@@ -28,7 +28,7 @@ exact training-data coordinates, licenses/notices, and reproducible dev/cross-sc
   791 spatially-selected PHercParis4 w00 patches (x-center outside [6244, 7256) level2 voxels;
   dev holdout = 114 patches x-center [6500, 7000); buffer 75 patches excluded).
 - Selected candidate: `weights/candidate_model.pth` = training step 250
-  (SHA256 `af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812`, 778 MiB).
+  (SHA256 `b9892477a4dbd791280139a84dafbd7c49f4085d0ac5adf74fbf1f998ddeac10`, 778 MiB).
   Rationale: best cross-scroll dev AUROC on both R67 and R68 among checkpoints 250/500/1000 while
   still strongly improving the w00 spatial dev holdout (see `WRITEUP.md`). Checkpoints 500/750/1000
   are available in `../train_ext/run_1k/` for audit; 1000 has slightly higher w00-dev AUROC but
@@ -92,6 +92,7 @@ The wrapper reconstructs `weights/candidate_model_model_only.pt` from `weights/p
 ## Additional diagnostics and engineering documentation
 
 - `training/CLOUD_MULTI_SEGMENT_PLAN.md` — cloud GPU multi-segment data inventory (6 converted extra segments, 10,985 patches, segment7 5.6B pixels), admission gates, split/disk plan (planning only, no run).
+- `evidence/v3_multisegment_report.json` + `training/extra867_train_patches.json` — current v3 candidate (multi-segment fine-tune from 867 extra public PHercParis4 patches) and seed43 replication; extra diagnostics training-contaminated.
 - `training/GPU_RUN3_DICE_REPORT.md` — v2 candidate: `weight_dice=1.0` ablation, seed42/seed43 replication, cross-scroll metrics, real reserved-crop smoke.
 - `training/GPU_RUN2_REPORT.md` — GPU run2 ablations (later source, lower LR, no-aug, soups): all rejected under cross-scroll gate; D1 ckpt250 retained.
 - `evidence/extra_public_segments_manifest.json` — source URLs, mesh hashes and patch counts for the 7 extra public PHercParis4 segments.

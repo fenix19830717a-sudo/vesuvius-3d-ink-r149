@@ -48,7 +48,7 @@ Candidate settings: single crop `80×128×128` native voxels, stride `40×64×64
 
 ## Command templates
 
-Use the same weights and settings for every volume (no per-scroll tuning). The public weight is the model-only extract (`weights/reconstruct_weights.py` → `weights/candidate_model_model_only.pt`, SHA256 `e3e053c84b9778520d57dc7167b687bee840615db2d1e1deefd7a7e31f2c4929`); the full checkpoint SHA256 is `154ee733…`.
+Use the same weights and settings for every volume (no per-scroll tuning). The current public weight is the v2 dice1 model-only extract (`weights/reconstruct_weights.py` → `weights/candidate_model_model_only.pt`, SHA256 `a4f5e92c566bb731631030eeb8d2d25668f89c62f4c797bd2e4a6d62644f4753`); the full checkpoint SHA256 is `af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812` (historical D1 full SHA `154ee733…` is retained in evidence).
 
 ```bash
 # Whole volume (sparse global native-grid code.zarr/0; block-aligned ROI blocks only)

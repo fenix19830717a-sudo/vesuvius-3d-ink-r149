@@ -1,0 +1,7 @@
+PASS mock streaming run {'tiles_forwarded': 3, 'blocks_written': 48, 'elapsed_s': 1.434, 'reader_missing_chunks': 0, 'peak_gpu_mib': 0.0}
+PASS resume complete
+PASS corrupt chunk detected + repair restored bytes
+PASS missing chunk + parameter mismatch
+PASS z-range sparse ROI
+PASS >2.5mm crop rejection
+ALL PASS

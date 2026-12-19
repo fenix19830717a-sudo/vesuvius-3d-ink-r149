@@ -1,2 +1,76 @@
-# vesuvius-3d-ink-r149
-Vesuvius 3D Ink R149 stage candidate (pure-CT 3D U-Net, streaming inference, DEV evidence; no official attainment claim)
+# Vesuvius 3D Ink — R149 Stage Candidate (PUBLIC MIRROR)
+
+This public repository mirrors the frozen R149 stage submission package (local package SHA256SUMS
+`8bbd149a246ead48537ca4cb1dc26a81bed856117563a6e7ce537bb62a8ea2eb`). It contains the pure-CT
+single-channel 3D U-Net inference script (`candidate_infer.py`), model config, training-data
+coordinate manifest (791 train / 114 dev / 75 buffer patches of PHercParis4 w00 level2), DEV-only
+evaluation evidence, upstream Villa model code (`vendor/villa`, MIT), and tests. The candidate weight
+(`weights/candidate_model.pth`, SHA256 `154ee73351b3d44bb4b7b58329dbbf3a95e75cf2019fc1f25cdb4fb377f5c7f5`,
+778 MiB full training checkpoint; model-only extract 389 MB) is not yet stored in this repository;
+see `weights/HOSTING_NOTE.md`. No official attainment/read-text claim; DEV diagnostics only.
+
+# Vesuvius 3D Ink — Stage Candidate Package (R149, 2026-12-19)
+
+**Status: STAGE / ENGINEERING + DEV CANDIDATE — NOT an official attainment or read-text claim.**
+This package is a staged deliverable for the 3D Ink Detection Prize (deadline 2027-01-10 23:59 PT).
+It contains a pure-CT single-channel 3D U-Net candidate, a compliant streaming inference script,
+exact training-data coordinates, licenses/notices, and reproducible dev/cross-scroll diagnostics.
+
+## What is new vs the fixed official baseline
+
+- The fixed `gambiarra` baseline (`weights/model.safetensors`, 4.8 um, 2.4 um parent contract) is **not used** here.
+- Candidate starts from project-local `runs/ink_full3d/ckpt_012000.pth` (trained from random init on
+  PHercParis4 w00 only, dual-channel `full_3d_single_wrap`), first conv sliced to pure CT channel
+  (`ckpt_012000_adapted.pth`), then fine-tuned 1000 steps (FP32, batch 1, seed 42, SGD lr 1e-3) on
+  791 spatially-selected PHercParis4 w00 patches (x-center outside [6244, 7256) level2 voxels;
+  dev holdout = 114 patches x-center [6500, 7000); buffer 75 patches excluded).
+- Selected candidate: `weights/candidate_model.pth` = training step 250
+  (SHA256 `154ee73351b3d44bb4b7b58329dbbf3a95e75cf2019fc1f25cdb4fb377f5c7f5`, 778 MiB).
+  Rationale: best cross-scroll dev AUROC on both R67 and R68 among checkpoints 250/500/1000 while
+  still strongly improving the w00 spatial dev holdout (see `WRITEUP.md`). Checkpoints 500/750/1000
+  are available in `../train_ext/run_1k/` for audit; 1000 has slightly higher w00-dev AUROC but
+  slightly lower cross-scroll AUROC.
+
+## Contents
+
+| Path | Purpose |
+|---|---|
+| `candidate_infer.py` | Streaming inference script: native crop 80x128x128 (<=1.23 mm/side at 8-9.6um), robust_mad per crop, separable Hann overlap blend, sparse native-grid `code.zarr/0` with global native shape + `--z-range`/`--origin --shape`, resume/repair, `.stream-meta` hashes. No vc_reader/accelerate dependency; needs torch+numpy and `vendor/villa`. |
+| `deploy_model_config.json` | Minimal `InkConfig` for `make_model` (in_channels=1, full_3d, robust_mad). |
+| `weights/candidate_model.pth` | Selected candidate weights (checkpoint dict with `model` state; `candidate_infer.py` extracts `model`). |
+| `vendor/villa/` | Upstream Villa source snapshot (MIT) needed to build the Vesuvius U-Net architecture; includes `vendor/villa/LICENSE`. |
+| `TRAINING_DATA_MANIFEST.md` + `evidence/training_data_manifest.json` | Exact training regions/coordinates, split hashes, source checkpoint chain, exclusions. |
+| `evidence/` | Training logs/configs/split, dev evaluations, R67/R68 cross-scroll dev diagnostics, V100 real-fixture candidate inference output/manifest, GPU snapshots. |
+| `tests/test_candidate_infer.py` | Self-contained CPU mock test (streaming, sparse chunks, resume, corrupt detection, repair, param mismatch, >2.5mm rejection). |
+| `WRITEUP.md`, `RUN_INSTRUCTIONS.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md` | Method write-up, run instructions, licenses/notices. |
+
+## Quick verification (CPU, no GPU)
+
+```bash
+cd submission_stage_20261219
+PYTHONPATH="$PWD/vendor/villa/vesuvius/src" <VESUVIUS_ROOT>/.venv/bin/python -B tests/test_candidate_infer.py
+sha256sum -c SHA256SUMS
+```
+
+Real model (GPU) fixture test command is in `RUN_INSTRUCTIONS.md`; V100 result for the same
+checkpoint and fixture is recorded in `evidence/candidate_infer_real_fixture_manifest.json`
+(3 tiles, 48 blocks, complete=true, 2.19 s after load, global shape 128^3 sparse native chunks).
+
+## Hard limitations / open items (read before submission)
+
+- **No official attainment / no read-text evidence.** Cross-scroll R67/R68 results are dev diagnostics
+  on 2D surface labels mapped to 3D points, not gold/papyrology evidence. R68 provenance gate failed;
+  R67 is non-blind mixed-label dev. AUROC, AUPRC, balanced accuracy and macro AUROC all improve in
+  paired dev analysis (see WRITEUP.md), but per-crop CIs cross zero on cross-scroll diagnostics.
+- **Depth-shift negative control rose** from 0.661 to 0.713 AUROC alongside real AUROC 0.909->0.957;
+  label/random controls stay ~0.5. The gap (real minus depth-shift) is slightly narrower
+  (0.248 -> 0.244) — must be disclosed; not a clean "control unchanged" pass.
+- **w00 spatial dev is same-scroll** and the pretrained `ckpt_012000` was originally trained on all
+  980 w00 patches (including the spatial holdout region) before our fine-tune; therefore dev
+  improvement is not a clean held-out-scroll result. Cross-scroll R67/R68 are the better stress test.
+- Does not yet contain: full GP13 reserved-volume runs, papirogy/letter scoring, D2 geometry-aux arm,
+  multi-GPU/full-volume throughput proof, License for source `ckpt_012000`/data beyond challenge
+  open-data terms (see `TRAINING_DATA_MANIFEST.md`), weights hosting >100 MB (GitHub LFS/external
+  release needed).
+- Actual Google Form submission, public GitHub release, and official emails remain user actions;
+  no form was submitted and no official email was sent by this work.

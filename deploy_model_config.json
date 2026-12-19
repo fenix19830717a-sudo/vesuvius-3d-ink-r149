@@ -1,0 +1,78 @@
+{
+  "out_dir": "./infer_out",
+  "seed": 42,
+  "mode": "full_3d",
+  "model_type": "vesuvius_unet",
+  "model_config": {
+    "autoconfigure": true
+  },
+  "targets": {
+    "ink": {
+      "out_channels": 1,
+      "activation": "none"
+    }
+  },
+  "patch_size": [
+    80,
+    128,
+    128
+  ],
+  "patch_overlap": 0.5,
+  "patch_min_labeled_coverage": 0.05,
+  "full_3d": {
+    "label_projection_half_thickness": 8,
+    "background_projection_half_thickness": 8
+  },
+  "batch_size": 1,
+  "num_iterations": 1,
+  "learning_rate": 0.001,
+  "warmup_steps": 50,
+  "mixed_precision": "no",
+  "dataloader_workers": 0,
+  "pin_memory": false,
+  "volume_cache_dir": "<VESUVIUS_ROOT>/volume_cache",
+  "volume_cache_max_gb": 10,
+  "val_every": 100,
+  "val_steps": 16,
+  "save_every": 250,
+  "in_channels": 1,
+  "checkpoint": null,
+  "weights_only": false,
+  "patch_cache_filename": null,
+  "loss": {
+    "terms": [
+      {
+        "name": "LabelSmoothedDCAndBCELoss",
+        "metric_name": "base",
+        "weight": 1.0,
+        "weight_dice": 0.25,
+        "weight_ce": 1.0,
+        "dice_label_smoothing": 0.0,
+        "bce_label_smoothing": 0.0
+      }
+    ]
+  },
+  "optimizer": "sgd",
+  "optimizer_momentum": 0.9,
+  "optimizer_nesterov": false,
+  "weight_decay": 0.0001,
+  "scheduler": {
+    "name": "diffusers_cosine_warmup"
+  },
+  "ema": {
+    "enabled": false
+  },
+  "log_every": 10,
+  "verify_finite_gradients_steps": 1000,
+  "max_amp_overflow_events": 0,
+  "datasets": [
+    {
+      "segments_path": "./data_placeholder",
+      "segments": [
+        "w00_20231016151002"
+      ],
+      "volume_path": "s3://placeholder/volume.zarr/",
+      "volume_scale": "2"
+    }
+  ]
+}

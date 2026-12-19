@@ -1,0 +1,18 @@
+{
+  "schema": "r149_train_ext_spatial_split_v1",
+  "source": "<VESUVIUS_ROOT>/runs/ink_full3d/flat_ink_patches_dm-labeled_pf-labeled-default-v7-po-0.5-mlc-0.05-pfs-_ps-80x128x128_labels-auto.json",
+  "source_sha256": "8f7f67d8925cc52a1707a2702439af514dd9e8b2070d2a672c6aa6df0ca9aaa7",
+  "patch_cache_file": "../train_ext/patches_spatial_split.json",
+  "patch_cache_sha256": "9d482a1042ce89c9ba0bf92af4f672cca5c09edff4aa4571f66725e6e65e8d10",
+  "segment": "w00_20231016151002",
+  "axis": "x_center",
+  "dev_center_range": [
+    6500.0,
+    7000.0
+  ],
+  "buffer": 256.0,
+  "train_patches": 791,
+  "dev_patches": 114,
+  "excluded_buffer_patches": 75,
+  "x_interval_intersections": 0
+}

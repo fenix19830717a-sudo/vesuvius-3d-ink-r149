@@ -42,5 +42,6 @@ Converted extra segments total 14,298 patches (plus w00 980). All 7 extra public
 
 - Code: public repo `fenix19830717a-sudo/vesuvius-3d-ink-r149` (see `RUN_INSTRUCTIONS.md`, `OFFICIAL_EVALUATION_RUNBOOK.md`, `TRAINING_DATA_RELEASE.md`, `training/fetch_public_training_data.py`).
 - Local configs/runner: `train_ext/pure_ct_finetune*.json`, `train_ext/run_train.py`, `train_ext/train_true_freeze.py`, `train_ext/GPU_EXPERIMENT_RUN2.md`.
+- Provenance/source manifest: `evidence/extra_public_segments_manifest.json` (segment UUIDs, S3 URLs, mesh hashes, patch counts).
 - Extra segment results: `train_ext/extra_segment_eval/*`, public `EXTRA_SEGMENT_DIAGNOSTIC.md`, `evidence/extra_segment_*_results.json`.
 - Form submitted 2026-12-19 (local 0600 record); current candidate D1 ckpt250 unchanged.

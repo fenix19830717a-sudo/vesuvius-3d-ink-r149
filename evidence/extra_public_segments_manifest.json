@@ -1,0 +1,251 @@
+{
+  "schema": "r149_extra_public_paris4_segments_v1",
+  "source_bucket": "s3://vesuvius-challenge-open-data",
+  "scroll": "PHercParis4",
+  "note": "Public S3 open data; labels are 2D Zarr v3 and were converted locally to 65-plane pyramids with vesuvius.tifxyz_label_transfer.make_label_zarrs.write_label_zarr; no redistribution asserted; all extra segments are same-scroll (PHercParis4) exploratory/planning data, not independent cross-scroll holdouts.",
+  "segments": {
+    "20231016151002": {
+      "segment": "20231016151002",
+      "s3_segment_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20231016151002/",
+      "mesh_rel": "mesh/20231016151002-on-20260411134726-2.4um.tifxyz/",
+      "labels_rel": "ink-labels/2.4um-volume-20260411134726/20260918/",
+      "patches_discovered": 980,
+      "status": "training reference w00 (train791/dev114/buffer75); not an extra segment",
+      "local_mesh_files_hashes": {
+        "x.tif": {
+          "bytes": 66674124,
+          "sha256": "7a7bf1443fcba0f6d3f5b44f8199edc655f3d7be92647842578255ec112cc834"
+        },
+        "y.tif": {
+          "bytes": 66674124,
+          "sha256": "55b391e8263a0de226daa22220f1dbf53ef508cb95b5dee691cf0de04089d169"
+        },
+        "z.tif": {
+          "bytes": 66674124,
+          "sha256": "ef8120285a642997ea3f188c23c11fb9617ad26c41265171ca3ab62e1c91b176"
+        },
+        "meta.json": {
+          "bytes": 554,
+          "sha256": "d4fedf76375dfc2af0d5a31dbdb385c4ce5834bee9c32a8b8360c2e373c6a8f1"
+        }
+      }
+    },
+    "20231031143852": {
+      "segment": "20231031143852",
+      "s3_segment_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20231031143852/",
+      "mesh_rel": "mesh/20231031143852-on-20260411134726-2.4um.tifxyz/",
+      "labels_rel": "ink-labels/2.4um-volume-20260411134726/20260918/",
+      "patches_discovered": 748,
+      "status": "exploratory diagnostic 12 patches; not training",
+      "local_mesh_files_hashes": {
+        "x.tif": {
+          "bytes": 15046170,
+          "sha256": "43e871d776061a57a94cdf7a6acee5e87064506ec79cfe21ff8b6a6b64f81423"
+        },
+        "y.tif": {
+          "bytes": 15046170,
+          "sha256": "345499be68ae080f78c4ba309aa44f536fbf7184918d87dcdeed94fce2e51d56"
+        },
+        "z.tif": {
+          "bytes": 15046170,
+          "sha256": "f5b08436542b041068fb0e166036d7cd833bc67134d37d2b26f7704e82ec349c"
+        },
+        "meta.json": {
+          "bytes": 414,
+          "sha256": "07146605aa833faa61bdcccce24f0350827eea0d6b1f1b0ab256be2e8eee6dfc"
+        }
+      },
+      "label_level0_shape_2d_if_v3": [
+        34180,
+        44020
+      ],
+      "label_level0_meta_kind": "v3 zarr.json"
+    },
+    "20231106155351": {
+      "segment": "20231106155351",
+      "s3_segment_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20231106155351/",
+      "mesh_rel": "mesh/20231106155351-on-20260411134726-2.4um.tifxyz/",
+      "labels_rel": "ink-labels/2.4um-volume-20260411134726/20260918/",
+      "patches_discovered": 1307,
+      "status": "exploratory diagnostic 8 patches; not training",
+      "local_mesh_files_hashes": {
+        "x.tif": {
+          "bytes": 17575454,
+          "sha256": "be668d0d753fe2edebea69e024e68de9a08ca45c472855e2dfa3edca48241e72"
+        },
+        "y.tif": {
+          "bytes": 17575454,
+          "sha256": "1d9cff107db5860caa1331f29ac07a0f85b2d1b72bc68df770e7548e491635c7"
+        },
+        "z.tif": {
+          "bytes": 17575454,
+          "sha256": "86bcc301b607e5a61b1a9d0b54b4043eaf31f616933117994d8369e6551313c0"
+        },
+        "meta.json": {
+          "bytes": 410,
+          "sha256": "85b4e74cde37bb26ca6d7ab26cd83d5b511bc21a458eec0e2ef3f41e727e48fc"
+        }
+      },
+      "label_level0_shape_2d_if_v3": [
+        34300,
+        51240
+      ],
+      "label_level0_meta_kind": "v3 zarr.json"
+    },
+    "20230702185753": {
+      "segment": "20230702185753",
+      "s3_segment_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20230702185753/",
+      "mesh_rel": "mesh/20230702185753-on-20260411134726-2.4um.tifxyz/",
+      "labels_rel": "ink-labels/2.4um-volume-20260411134726/20260918/",
+      "patches_discovered": 1504,
+      "status": "exploratory diagnostic 6 patches; not training",
+      "local_mesh_files_hashes": {
+        "x.tif": {
+          "bytes": 18418534,
+          "sha256": "4b39233839ab7e818ebd7bf12a4592655c705b9ed94771dc8590bf047b98ddca"
+        },
+        "y.tif": {
+          "bytes": 18418534,
+          "sha256": "ee5c6e63339bc6698473381267dd0b04599c09897f14a2ea6d34b4e991c01d22"
+        },
+        "z.tif": {
+          "bytes": 18418534,
+          "sha256": "a889c461f669567e85e7ab55936f0e5783eed28e019cf52303378c39997e6c27"
+        },
+        "meta.json": {
+          "bytes": 409,
+          "sha256": "105c2716274077c3c832765ae6c0885cf679b2cbdef9f89a49875b1ee12fb84f"
+        }
+      },
+      "label_level0_shape_2d_if_v3": [
+        50600,
+        36400
+      ],
+      "label_level0_meta_kind": "v3 zarr.json"
+    },
+    "20231210121321": {
+      "segment": "20231210121321",
+      "s3_segment_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20231210121321/",
+      "mesh_rel": "mesh/20231210121321-on-20260411134726-2.4um.tifxyz/",
+      "labels_rel": "ink-labels/2.4um-volume-20260411134726/20260918/",
+      "patches_discovered": 2219,
+      "status": "exploratory diagnostic 6 patches; not training",
+      "local_mesh_files_hashes": {
+        "x.tif": {
+          "bytes": 20389934,
+          "sha256": "c7934b4529a3f275dfa0f380ad7f412d3be92ad14262b552146aefd364433f9c"
+        },
+        "y.tif": {
+          "bytes": 20389934,
+          "sha256": "1fa70795c102d90a569361521d1db97c971cb95ba623f73da122551d98a4f920"
+        },
+        "z.tif": {
+          "bytes": 20389934,
+          "sha256": "7e051db621b8db6cccacf695fc81aaffa0f35b33d8dc778abda80205391b0f76"
+        },
+        "meta.json": {
+          "bytes": 409,
+          "sha256": "05a781e471aa4ce3ef066f01f0716a9ff08a8fd30ae8d1689aa7497c90450cde"
+        }
+      },
+      "label_level0_shape_2d_if_v3": [
+        51000,
+        39980
+      ],
+      "label_level0_meta_kind": "v3 zarr.json"
+    },
+    "20230929220926": {
+      "segment": "20230929220926",
+      "s3_segment_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20230929220926/",
+      "mesh_rel": "mesh/20230929220926-on-20260411134726-2.4um.tifxyz/",
+      "labels_rel": "ink-labels/2.4um-volume-20260411134726/20260918/",
+      "patches_discovered": 944,
+      "status": "exploratory diagnostic 6 patches; not training",
+      "local_mesh_files_hashes": {
+        "x.tif": {
+          "bytes": 24316774,
+          "sha256": "d3d8a0c9bd01f053e0811353368c24b9bcea622c5bd7f3930d77fee7dd417bb0"
+        },
+        "y.tif": {
+          "bytes": 24316774,
+          "sha256": "acb72c471efc7c66fd6709e2d121ac7776ac6e8b6adb2ad2326a4429a8db59b6"
+        },
+        "z.tif": {
+          "bytes": 24316774,
+          "sha256": "bfd68e771edd4660728ea6323d060a57efb1c4ca0254e5efa71b7ebcc872fcc8"
+        },
+        "meta.json": {
+          "bytes": 410,
+          "sha256": "5af018c7da1ce401d26012fa97327c24394e32197230ffada03d5eb8fa4cbdeb"
+        }
+      },
+      "label_level0_shape_2d_if_v3": [
+        32080,
+        75800
+      ],
+      "label_level0_meta_kind": "v3 zarr.json"
+    },
+    "20231012184424": {
+      "segment": "20231012184424",
+      "s3_segment_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20231012184424/",
+      "mesh_rel": "mesh/20231012184424-on-20260411134726-2.4um.tifxyz/",
+      "labels_rel": "ink-labels/2.4um-volume-20260411134726/20260918/",
+      "patches_discovered": 4263,
+      "status": "exploratory diagnostic 6 patches; not training",
+      "local_mesh_files_hashes": {
+        "x.tif": {
+          "bytes": 38465894,
+          "sha256": "09f1cef1d7c017c864e409efcc4da54e8237b96ef920a2bd5771780a209c8695"
+        },
+        "y.tif": {
+          "bytes": 38465894,
+          "sha256": "cfd98c9f9c8bfaa1c1f4263f2ce81c0231713e7d01aba0c61990ece33a3f699a"
+        },
+        "z.tif": {
+          "bytes": 38465894,
+          "sha256": "ef2e424df7c81e7192d781cdb67ff74bdab2b7551c6f650831585ef5f2497de3"
+        },
+        "meta.json": {
+          "bytes": 413,
+          "sha256": "d932e84fc880ee131075a6ce2e2b97fbf1d8cec8935baec22e4a84b3e0c3b266"
+        }
+      },
+      "label_level0_shape_2d_if_v3": [
+        50800,
+        75720
+      ],
+      "label_level0_meta_kind": "v3 zarr.json"
+    },
+    "20231007101619": {
+      "segment": "20231007101619",
+      "s3_segment_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20231007101619/",
+      "mesh_rel": "mesh/20231007101619-on-20260411134726-2.4um.tifxyz/",
+      "labels_rel": "ink-labels/2.4um-volume-20260411134726/20260918/",
+      "patches_discovered": 3313,
+      "status": "converted locally; patches discovered; no model evaluation run",
+      "local_mesh_files_hashes": {
+        "x.tif": {
+          "bytes": 56276190,
+          "sha256": "377cfc0ac4422bc74dbb1859afcf6e585f628e26a95af0e6cf69c0b7f50c32a7"
+        },
+        "y.tif": {
+          "bytes": 56276190,
+          "sha256": "3718128e1c36a609f9ce08bf047d5746e24f2b770085a8002133d102912e59b9"
+        },
+        "z.tif": {
+          "bytes": 56276190,
+          "sha256": "404462eac9235158328ff470827a9af92daaa13606d9b34978f35321bd9f4ee7"
+        },
+        "meta.json": {
+          "bytes": 408,
+          "sha256": "6e5227156180aac4d7c371cad7bef45ea47d9e28b73e5099b2f4b65f99c32083"
+        }
+      },
+      "label_level0_shape_2d_if_v3": [
+        52040,
+        108140
+      ],
+      "label_level0_meta_kind": "v3 zarr.json"
+    }
+  }
+}

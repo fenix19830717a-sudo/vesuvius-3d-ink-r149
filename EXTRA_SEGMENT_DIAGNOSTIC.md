@@ -78,3 +78,17 @@
 
 - Paired per-patch: candidate wins 5/6 AUROC (diff +0.0578, 95% CI [+0.0149,+0.1139]), 5/6 AUPRC (+0.0206, CI [-0.0027,+0.0465]), 5/6 BA (+0.0704, CI [+0.0218,+0.1291]). Depth-shift control rises for both; real-minus-depth gap +0.1235 (candidate) vs +0.0879 (baseline). Exploratory same-scroll, 6 patches, locally converted public 2D labels; not official/Gold/read-text.
 - Evidence: `evidence/extra_segment_20230929220926_results.json`.
+
+
+## Sixth extra segment: PHercParis4 `20231012184424` (6 patches, exploratory only)
+
+- Provenance: public S3 `PHercParis4/segments/20231012184424/ink-labels/2.4um-volume-20260411134726/20260918/{inklabels,supervision}.zarr/` (2D Zarr v3 level0 `50800×75720`) and 2.4 µm mesh; converted locally to 65-plane pyramid via `write_label_zarr` (supervision conversion rerun with longer timeout after initial partial write); not redistributed and not used in training. `InkDataset` discovered 4263 patches; fixed exploratory subset indices `[0,700,1400,2100,2800,3500]` (6 patches) read through the stock `full_3d` pipeline. Evaluated on CPU (16 threads).
+- Results (pooled on supervision>0 voxels):
+
+| Model | AUROC | AUPRC | Balanced Acc | Macro AUROC | Depth-shift control AUROC |
+|---|---:|---:|---:|---:|---:|
+| Candidate D1 ckpt250 | **0.7594** | **0.8098** | **0.6885** | **0.7682** | 0.7088 |
+| Baseline ckpt_012000_adapted | 0.6865 | 0.7315 | 0.6305 | 0.6869 | 0.6525 |
+
+- Paired per-patch: candidate wins 5/6 AUROC (+0.0813, 95% CI [+0.0347,+0.1113]), 5/6 AUPRC (+0.0384, CI [-0.0039,+0.0736]), 5/6 BA (+0.0599, CI [+0.0195,+0.1040]). Depth-shift control rises for both; real-minus-depth gap +0.0506 (candidate) vs +0.0340 (baseline). Exploratory same-scroll, 6 patches, locally converted public 2D labels; not official/Gold/read-text.
+- Evidence: `evidence/extra_segment_20231012184424_results.json`.

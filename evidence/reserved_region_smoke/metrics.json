@@ -1,0 +1,73 @@
+{
+  "manifest_sha256": "7ce0580368c0aa9be1c6ff65f5e62786d20182a3b3474f947277456dc31486e3",
+  "output_chunks": 48,
+  "expected_chunks": 48,
+  "verify_complete": true,
+  "missing_blocks": 0,
+  "bad_blocks": 0,
+  "output_shape": [
+    80,
+    128,
+    128
+  ],
+  "coverage_fraction": 1.0,
+  "code_min": 44,
+  "code_max": 195,
+  "code_mean": 111.4155,
+  "decoded_logit_min": -8.4,
+  "decoded_logit_max": 6.7,
+  "decoded_logit_mean": -1.6584,
+  "z_slices_logit_summary": {
+    "0": {
+      "mean_logit": -1.7622,
+      "max_logit": 2.4,
+      "frac_gt0": 0.2087,
+      "frac_gt1": 0.0817
+    },
+    "19": {
+      "mean_logit": -1.9325,
+      "max_logit": 5.4,
+      "frac_gt0": 0.2678,
+      "frac_gt1": 0.1748
+    },
+    "39": {
+      "mean_logit": -1.4966,
+      "max_logit": 6.7,
+      "frac_gt0": 0.3278,
+      "frac_gt1": 0.2164
+    },
+    "59": {
+      "mean_logit": -1.4894,
+      "max_logit": 4.6,
+      "frac_gt0": 0.3148,
+      "frac_gt1": 0.2141
+    },
+    "79": {
+      "mean_logit": -1.1298,
+      "max_logit": 2.6,
+      "frac_gt0": 0.3026,
+      "frac_gt1": 0.1177
+    }
+  },
+  "output_chunk_tree_sha256": "76101c5322ec1288dbcd38065431e9db69b2347c1224afd7e9120db102cc183d",
+  "repeat_run_changed_codes": 0,
+  "repeat_run_max_abs": 0,
+  "runtime": {
+    "tiles_forwarded": 1,
+    "blocks_written": 48,
+    "elapsed_s": 0.377,
+    "reader_missing_chunks": 0,
+    "peak_gpu_mib": 9777.17,
+    "fsync_chunks": false,
+    "fsync_meta": false,
+    "lru_tiles": 32,
+    "block_order": "y_x_z"
+  },
+  "claims": {
+    "training_performed": false,
+    "labels_used": false,
+    "read_text_claim": "NOT_DONE",
+    "real_heldout_verified": false,
+    "official_attainment_claim": "NOT_DONE"
+  }
+}

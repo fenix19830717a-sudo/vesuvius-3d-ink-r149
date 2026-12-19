@@ -1,0 +1,85 @@
+{
+  "probe": "single forward, random zeros input, candidate weights, FP32, batch1, V100 32GB, cudnn disabled deterministic",
+  "model_load_s": 4.84,
+  "results": [
+    {
+      "shape": [
+        80,
+        128,
+        128
+      ],
+      "ok": true,
+      "out_shape": [
+        1,
+        1,
+        80,
+        128,
+        128
+      ],
+      "s": 0.272,
+      "peak_mib": 9777.2
+    },
+    {
+      "shape": [
+        80,
+        160,
+        160
+      ],
+      "ok": true,
+      "out_shape": [
+        1,
+        1,
+        80,
+        160,
+        160
+      ],
+      "s": 0.566,
+      "peak_mib": 15052.3
+    },
+    {
+      "shape": [
+        80,
+        192,
+        192
+      ],
+      "ok": true,
+      "out_shape": [
+        1,
+        1,
+        80,
+        192,
+        192
+      ],
+      "s": 1.45,
+      "peak_mib": 21501.3
+    },
+    {
+      "shape": [
+        80,
+        256,
+        256
+      ],
+      "ok": false,
+      "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 16.88 GiB. GPU 0 has a total capacity of 31.73 GiB of which 12.74 GiB is free. Including non-PyTorch memory, this process has 18.98 GiB memory in use. Of the allo"
+    },
+    {
+      "shape": [
+        128,
+        192,
+        192
+      ],
+      "ok": false,
+      "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 15.19 GiB. GPU 0 has a total capacity of 31.73 GiB of which 14.56 GiB is free. Including non-PyTorch memory, this process has 17.17 GiB memory in use. Of the allo"
+    },
+    {
+      "shape": [
+        128,
+        256,
+        256
+      ],
+      "ok": false,
+      "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 27.00 GiB. GPU 0 has a total capacity of 31.73 GiB of which 1.86 GiB is free. Including non-PyTorch memory, this process has 29.87 GiB memory in use. Of the alloc"
+    }
+  ],
+  "note": "engineering probe only; no quality evaluation; not used by candidate inference settings"
+}

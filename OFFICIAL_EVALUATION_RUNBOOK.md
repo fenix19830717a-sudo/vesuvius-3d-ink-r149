@@ -78,3 +78,19 @@ python candidate_infer_v2.py \
 - Training data for this candidate is limited to PHercParis4 w00 level2 patches listed in `TRAINING_DATA_MANIFEST.md` (no GP13 reserved regions, no PHerc0172, no PHerc1447/PHerc0306B).
 - The 13 GP13 paths above are listed for evaluation-run planning only; none was used for training. `PHerc1447` is a GP13 member and remains excluded from all training/derivative use.
 - No inference run modifies model weights or creates training data.
+
+
+## Inference crop-size probe (V100 32GB, FP32 batch 1, deterministic)
+
+A quick forward-only probe (random input, candidate weights, cuDNN disabled, same architecture) tested whether larger contract-allowed crops could reduce tile count. Model load 4.84 s; peak memory includes loaded weights.
+
+| Crop (z,y,x) | Forward s | Peak GPU MiB | Result |
+|---|---:|---:|---|
+| 80×128×128 (current) | 0.272 | 9,777 | fits; baseline |
+| 80×160×160 | 0.566 | 15,052 | fits; slower per effective stride volume |
+| 80×192×192 | 1.450 | 21,501 | fits; slower per effective stride volume |
+| 80×256×256 | — | — | OOM at FP32 batch 1 on 32 GB |
+| 128×192×192 | — | — | OOM |
+| 128×256×256 | — | — | OOM |
+
+Takeaway: simply increasing crop size on this architecture/V100 is not a free speedup (per-tile cost grows superlinearly; 256³ FP32 OOMs). The current `80×128×128`/`40×64×64` crop is efficient per output voxel for this model. Full-reserved-zone feasibility would require batching/sharding across GPUs and/or a re-trained architecture with larger receptive/crop settings validated under the contract, not an unvalidated runtime crop change. Raw probe: `evidence/crop_size_probe.json`. No quality claim; candidate settings unchanged.

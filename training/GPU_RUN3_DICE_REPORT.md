@@ -64,3 +64,11 @@ Same 48 cached extra public PHercParis4 patches, lr=5e-5 (vs 1e-4), seed42:
 - ft100: dev .9567/.9327/.8809; R67 .5473/.5233; R68 .8262/.4606.
 - ft200: dev .9564/.9321/.8800; R67 .5481/.5249; R68 .8290/.4683.
 Finite steps/LR smoothly trade small dev change for cross-scroll gains; still 48 patches/custom script/extra diagnostics contaminated, so **not promoted**; v2 dice1 retained. Evidence `evidence/multisegment_cached_pilot_lr5e5.json`.
+
+
+## Mixed cached pilot: 50/50 w00 + extra (preserves dev, smaller cross gain)
+
+From v2 dice1 ckpt250, 200 steps lr1e-4 custom BCE+Dice, sampling 50% from 100 cached w00 train patches and 50% from 48 cached extra public segment patches:
+- ft100: dev .9569/.9328/.8815; R67 .5455/.5220; R68 .8266/.4570.
+- ft200: dev .9565/.9325/.8804; R67 .5467/.5241; R68 .8263/.4599.
+Balancing w00 keeps dev nearly unchanged while still giving R68 gains; extra-only gave larger R68 gain with slightly larger dev drop. Neither promoted (pilot, 48 extra patches, custom script). Evidence `evidence/mixed_cached_pilot.json`.

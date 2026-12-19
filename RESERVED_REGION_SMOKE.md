@@ -27,3 +27,13 @@
 Proves: the candidate inference path runs end-to-end on a real public GP13 volume in the reserved highest-z region from a single contract-sized crop, produces a complete sparse native-grid `code.zarr/0`, and is deterministic across repeated runs.
 
 Does not prove: any ink-detection quality, readability, held-out performance, papyrology validity, or official attainment. Output statistics are recorded only as engineering telemetry. Any future evaluation of reserved-region quality requires a separate pre-registered protocol and must respect the no-training/no-derivative boundary.
+
+
+## Additional cross-pitch smoke: PHerc0268 (8.640 µm, GP13)
+
+- Volume: **PHerc0268**, public S3 `PHerc0268/volumes/20251110183117-8.640um-1.2m-116keV-masked.zarr/0`; live shape `[14833, 12145, 12145]`, chunks `[128,128,128]`, dtype `u1`, compressor `null`.
+- Reserved zone: highest z third starts at `z >= 9889` (`(2*14833+2)//3`). Crop global origin `[11904, 6000, 6000]`, shape `[80, 128, 128]` is entirely inside the reserved z range; physical extent at 8.640 µm = `0.691 x 1.106 x 1.106 mm <= 2.5 mm/edge`.
+- Downloaded 4 remote chunks (`93/46/46`, `93/46/47`, `93/47/46`, `93/47/47`, 8 MiB total); local input Zarr contained only the single crop.
+- Same weights/config/settings as PHerc0125 (no per-scroll tuning), FP32 deterministic batch 1 V100: 1 tile, 48/48 blocks, `reader_missing_chunks=0`, `elapsed_s=0.39`, peak GPU 9777.17 MiB, `complete=true`, missing 0, bad 0; repeated run `changed=0`, `max_abs=0`.
+- Code stats (telemetry only): min/max/mean `44/230/112.1138`; decoded logit `-8.4/10.2/-1.5886`; output chunk tree SHA256 `5868495bac7d23e7fa0d5127e3f217f9a91d3de66cb91585b7aa145cc356e7d3`.
+- Evidence: `evidence/reserved_region_smoke/ph0268/{source.json,metrics.json,manifest.json}`. No labels, training, derivative model, or read-text claim.

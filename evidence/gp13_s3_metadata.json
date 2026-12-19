@@ -1,0 +1,570 @@
+{
+  "source": "https://vesuvius-challenge-open-data.s3.amazonaws.com/ (public open data, metadata only; read 2026-12-19)",
+  "volumes": {
+    "PHerc0125": {
+      "chosen_path": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/",
+      "prefixes": [
+        "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/",
+        "PHerc0125/volumes/20261202110721-9.362um-1.2m-113keV-vctomo-pag1000-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc0125/volumes/20261202110721-9.362um-1.2m-113keV-vctomo-pag1000-masked.zarr/"
+      ],
+      "shape": [
+        20840,
+        8387,
+        8387
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "|u1",
+      "compressor": null,
+      "zarr_format": 2
+    },
+    "PHerc0191": {
+      "chosen_path": "PHerc0191/volumes/20250821151635-9.362um-1.2m-113keV-masked.zarr/",
+      "prefixes": [
+        "PHerc0191/volumes/20250821151635-9.362um-1.2m-113keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc0191/volumes/20250821151635-9.362um-1.2m-113keV-masked.zarr/"
+      ],
+      "shape": [
+        18977,
+        8387,
+        8387
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "|u1",
+      "compressor": null,
+      "zarr_format": 2
+    },
+    "PHerc0211": {
+      "chosen_path": "PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr/",
+      "prefixes": [
+        "PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr/"
+      ],
+      "shape": [
+        19416,
+        7948,
+        7948
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "|u1",
+      "compressor": null,
+      "zarr_format": 2
+    },
+    "PHerc0257": {
+      "chosen_path": "PHerc0257/volumes/20250821151750-9.362um-1.2m-113keV-masked.zarr/",
+      "prefixes": [
+        "PHerc0257/volumes/20250821151750-9.362um-1.2m-113keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc0257/volumes/20250821151750-9.362um-1.2m-113keV-masked.zarr/"
+      ],
+      "shape": [
+        18872,
+        8388,
+        8388
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "|u1",
+      "compressor": null,
+      "zarr_format": 2
+    },
+    "PHerc0268": {
+      "chosen_path": "PHerc0268/volumes/20251110183117-8.640um-1.2m-116keV-masked.zarr/",
+      "prefixes": [
+        "PHerc0268/volumes/20251110183117-8.640um-1.2m-116keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc0268/volumes/20251110183117-8.640um-1.2m-116keV-masked.zarr/"
+      ],
+      "shape": [
+        14833,
+        12145,
+        12145
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "|u1",
+      "compressor": null,
+      "zarr_format": 2
+    },
+    "PHerc0358": {
+      "chosen_path": "PHerc0358/volumes/20250821151737-9.362um-1.2m-113keV-masked.zarr/",
+      "prefixes": [
+        "PHerc0358/volumes/20250821151737-9.362um-1.2m-113keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc0358/volumes/20250821151737-9.362um-1.2m-113keV-masked.zarr/"
+      ],
+      "shape": [
+        14744,
+        7783,
+        7783
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "|u1",
+      "compressor": null,
+      "zarr_format": 2
+    },
+    "PHerc0800": {
+      "chosen_path": "PHerc0800/volumes/20250521135224-8.640um-1.2m-116keV-masked.zarr/",
+      "prefixes": [
+        "PHerc0800/volumes/20250521135224-8.640um-1.2m-116keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc0800/volumes/20250521135224-8.640um-1.2m-116keV-masked.zarr/"
+      ],
+      "shape": [
+        24298,
+        9867,
+        9867
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "|u1",
+      "compressor": null,
+      "zarr_format": 2
+    },
+    "PHerc0813": {
+      "chosen_path": "PHerc0813/volumes/20250821151723-9.362um-1.2m-113keV-masked.zarr/",
+      "prefixes": [
+        "PHerc0813/volumes/20250821151723-9.362um-1.2m-113keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc0813/volumes/20250821151723-9.362um-1.2m-113keV-masked.zarr/"
+      ],
+      "shape": [
+        16993,
+        7947,
+        7947
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "|u1",
+      "compressor": null,
+      "zarr_format": 2
+    },
+    "PHerc0826": {
+      "chosen_path": "PHerc0826/volumes/20250821151701-9.362um-1.2m-113keV-masked.zarr/",
+      "prefixes": [
+        "PHerc0826/volumes/20250821151701-9.362um-1.2m-113keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc0826/volumes/20250821151701-9.362um-1.2m-113keV-masked.zarr/"
+      ],
+      "shape": [
+        16920,
+        8169,
+        8169
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "|u1",
+      "compressor": null,
+      "zarr_format": 2
+    },
+    "PHerc1203": {
+      "chosen_path": "PHerc1203/volumes/20250820131727-9.362um-1.2m-113keV-masked.zarr/",
+      "prefixes": [
+        "PHerc1203/volumes/20250820131727-9.362um-1.2m-113keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc1203/volumes/20250820131727-9.362um-1.2m-113keV-masked.zarr/",
+        "PHerc1203/volumes/20260319130212-2.403um-0.2m-77keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc1203/volumes/20260319130212-2.403um-0.2m-77keV-masked.zarr/"
+      ],
+      "shape": [
+        18977,
+        6844,
+        6844
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "|u1",
+      "compressor": null,
+      "zarr_format": 2
+    },
+    "PHerc1218": {
+      "chosen_path": "PHerc1218/volumes/20250521120456-8.640um-1.2m-116keV-masked.zarr/",
+      "prefixes": [
+        "PHerc1218/volumes/20250521120456-8.640um-1.2m-116keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc1218/volumes/20250521120456-8.640um-1.2m-116keV-masked.zarr/"
+      ],
+      "shape": [
+        23247,
+        7593,
+        7593
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "|u1",
+      "compressor": null,
+      "zarr_format": 2
+    },
+    "PHerc1447": {
+      "chosen_path": "PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr/",
+      "prefixes": [
+        "PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr/"
+      ],
+      "shape": [
+        24297,
+        8343,
+        8343
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "|u1",
+      "compressor": null,
+      "zarr_format": 2
+    },
+    "PHerc1545": {
+      "chosen_path": "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/",
+      "prefixes": [
+        "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr/",
+        "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/"
+      ],
+      "shape": [
+        20961,
+        7506,
+        7506
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "|u1",
+      "compressor": null,
+      "zarr_format": 2
+    }
+  },
+  "computed": [
+    {
+      "volume": "PHerc0125",
+      "path": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/",
+      "shape": [
+        20840,
+        8387,
+        8387
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "pitch_um": 9.362,
+      "reserved_z_start": 13894,
+      "reserved_z_count": 6946,
+      "full_tiles": 8923720,
+      "reserved_tiles": 2986014,
+      "full_est_gpu_h_at_3p82": 648.9,
+      "reserved_est_gpu_h_at_3p82": 217.13,
+      "full_dense_chunks": 45098188,
+      "full_dense_GiB_at_32cube": 1376.29
+    },
+    {
+      "volume": "PHerc0191",
+      "path": "PHerc0191/volumes/20250821151635-9.362um-1.2m-113keV-masked.zarr/",
+      "shape": [
+        18977,
+        8387,
+        8387
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "pitch_um": 9.362,
+      "reserved_z_start": 12652,
+      "reserved_z_count": 6325,
+      "full_tiles": 8134314,
+      "reserved_tiles": 2728599,
+      "full_est_gpu_h_at_3p82": 591.5,
+      "reserved_est_gpu_h_at_3p82": 198.41,
+      "full_dense_chunks": 41086386,
+      "full_dense_GiB_at_32cube": 1253.86
+    },
+    {
+      "volume": "PHerc0211",
+      "path": "PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr/",
+      "shape": [
+        19416,
+        7948,
+        7948
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "pitch_um": 9.362,
+      "reserved_z_start": 12944,
+      "reserved_z_count": 6472,
+      "full_tiles": 7457360,
+      "reserved_tiles": 2506288,
+      "full_est_gpu_h_at_3p82": 542.27,
+      "reserved_est_gpu_h_at_3p82": 182.25,
+      "full_dense_chunks": 37634607,
+      "full_dense_GiB_at_32cube": 1148.52
+    },
+    {
+      "volume": "PHerc0257",
+      "path": "PHerc0257/volumes/20250821151750-9.362um-1.2m-113keV-masked.zarr/",
+      "shape": [
+        18872,
+        8388,
+        8388
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "pitch_um": 9.362,
+      "reserved_z_start": 12582,
+      "reserved_z_count": 6290,
+      "full_tiles": 8082831,
+      "reserved_tiles": 2711438,
+      "full_est_gpu_h_at_3p82": 587.76,
+      "reserved_est_gpu_h_at_3p82": 197.17,
+      "full_dense_chunks": 40809710,
+      "full_dense_GiB_at_32cube": 1245.41
+    },
+    {
+      "volume": "PHerc0268",
+      "path": "PHerc0268/volumes/20251110183117-8.640um-1.2m-116keV-masked.zarr/",
+      "shape": [
+        14833,
+        12145,
+        12145
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "pitch_um": 8.64,
+      "reserved_z_start": 9889,
+      "reserved_z_count": 4944,
+      "full_tiles": 13216770,
+      "reserved_tiles": 4429404,
+      "full_est_gpu_h_at_3p82": 961.08,
+      "reserved_est_gpu_h_at_3p82": 322.09,
+      "full_dense_chunks": 67001600,
+      "full_dense_GiB_at_32cube": 2044.73
+    },
+    {
+      "volume": "PHerc0358",
+      "path": "PHerc0358/volumes/20250821151737-9.362um-1.2m-113keV-masked.zarr/",
+      "shape": [
+        14744,
+        7783,
+        7783
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "pitch_um": 9.362,
+      "reserved_z_start": 9830,
+      "reserved_z_count": 4914,
+      "full_tiles": 5387888,
+      "reserved_tiles": 1815484,
+      "full_est_gpu_h_at_3p82": 391.79,
+      "reserved_est_gpu_h_at_3p82": 132.02,
+      "full_dense_chunks": 27446096,
+      "full_dense_GiB_at_32cube": 837.59
+    },
+    {
+      "volume": "PHerc0800",
+      "path": "PHerc0800/volumes/20250521135224-8.640um-1.2m-116keV-masked.zarr/",
+      "shape": [
+        24298,
+        9867,
+        9867
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "pitch_um": 8.64,
+      "reserved_z_start": 16199,
+      "reserved_z_count": 8099,
+      "full_tiles": 14395612,
+      "reserved_tiles": 4838064,
+      "full_est_gpu_h_at_3p82": 1046.8,
+      "reserved_est_gpu_h_at_3p82": 351.81,
+      "full_dense_chunks": 72565560,
+      "full_dense_GiB_at_32cube": 2214.53
+    },
+    {
+      "volume": "PHerc0813",
+      "path": "PHerc0813/volumes/20250821151723-9.362um-1.2m-113keV-masked.zarr/",
+      "shape": [
+        16993,
+        7947,
+        7947
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "pitch_um": 9.362,
+      "reserved_z_start": 11329,
+      "reserved_z_count": 5664,
+      "full_tiles": 6519424,
+      "reserved_tiles": 2183392,
+      "full_est_gpu_h_at_3p82": 474.07,
+      "reserved_est_gpu_h_at_3p82": 158.77,
+      "full_dense_chunks": 32984532,
+      "full_dense_GiB_at_32cube": 1006.61
+    },
+    {
+      "volume": "PHerc0826",
+      "path": "PHerc0826/volumes/20250821151701-9.362um-1.2m-113keV-masked.zarr/",
+      "shape": [
+        16920,
+        8169,
+        8169
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "pitch_um": 9.362,
+      "reserved_z_start": 11280,
+      "reserved_z_count": 5640,
+      "full_tiles": 6806438,
+      "reserved_tiles": 2274189,
+      "full_est_gpu_h_at_3p82": 494.94,
+      "reserved_est_gpu_h_at_3p82": 165.37,
+      "full_dense_chunks": 34668544,
+      "full_dense_GiB_at_32cube": 1058.0
+    },
+    {
+      "volume": "PHerc1203",
+      "path": "PHerc1203/volumes/20250820131727-9.362um-1.2m-113keV-masked.zarr/",
+      "shape": [
+        18977,
+        6844,
+        6844
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "pitch_um": 9.362,
+      "reserved_z_start": 12652,
+      "reserved_z_count": 6325,
+      "full_tiles": 5325864,
+      "reserved_tiles": 1786524,
+      "full_est_gpu_h_at_3p82": 387.28,
+      "reserved_est_gpu_h_at_3p82": 129.91,
+      "full_dense_chunks": 27202824,
+      "full_dense_GiB_at_32cube": 830.16
+    },
+    {
+      "volume": "PHerc1218",
+      "path": "PHerc1218/volumes/20250521120456-8.640um-1.2m-116keV-masked.zarr/",
+      "shape": [
+        23247,
+        7593,
+        7593
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "pitch_um": 8.64,
+      "reserved_z_start": 15498,
+      "reserved_z_count": 7749,
+      "full_tiles": 8089844,
+      "reserved_tiles": 2715180,
+      "full_est_gpu_h_at_3p82": 588.27,
+      "reserved_est_gpu_h_at_3p82": 197.44,
+      "full_dense_chunks": 41180188,
+      "full_dense_GiB_at_32cube": 1256.72
+    },
+    {
+      "volume": "PHerc1447",
+      "path": "PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr/",
+      "shape": [
+        24297,
+        8343,
+        8343
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "pitch_um": 8.64,
+      "reserved_z_start": 16198,
+      "reserved_z_count": 8099,
+      "full_tiles": 10258300,
+      "reserved_tiles": 3447600,
+      "full_est_gpu_h_at_3p82": 745.95,
+      "reserved_est_gpu_h_at_3p82": 250.7,
+      "full_dense_chunks": 51771960,
+      "full_dense_GiB_at_32cube": 1579.95
+    },
+    {
+      "volume": "PHerc1545",
+      "path": "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/",
+      "shape": [
+        20961,
+        7506,
+        7506
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "pitch_um": 9.362,
+      "reserved_z_start": 13974,
+      "reserved_z_count": 6987,
+      "full_tiles": 7173036,
+      "reserved_tiles": 2409264,
+      "full_est_gpu_h_at_3p82": 521.6,
+      "reserved_est_gpu_h_at_3p82": 175.19,
+      "full_dense_chunks": 36227600,
+      "full_dense_GiB_at_32cube": 1105.58
+    }
+  ]
+}

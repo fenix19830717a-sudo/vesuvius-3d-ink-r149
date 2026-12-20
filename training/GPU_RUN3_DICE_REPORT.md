@@ -128,3 +128,7 @@ First uncontaminated cross-segment generalization control: fine-tune v2 dice1 ck
 - Multi-segment fine-tune gives a small consistent positive gain, monotonic baseline→ft250→ft500 (+.003 AUROC / +.004 AP pooled).
 - Supports full 14,298-patch cloud training; incremental, not transformative.
 - Evidence `evidence/segfold_holdout_evidence.json`; doc `SEGFOLD_HOLDOUT.md`.
+
+## Clean segment-level hold-out — second fold (cross-check, replicates)
+
+Held-out segment `20231012184424` (287 patches / 282 eval), train on the other 6 segments (771 patches), same protocol (v2 dice1 ckpt250, lr5e-5, 500 steps, seed42). Pooled AUROC/AP/BA: baseline .7590/.7130/.6924 → ft250 .7614/.7161/.6955 → ft500 .7641/.7193/.6984 (Δ +.0051/+.0063/+.0060). Replicates fold1's positive, monotonic cross-segment gain on a second independent held-out segment.

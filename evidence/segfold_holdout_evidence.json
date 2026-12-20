@@ -1,24 +1,44 @@
 {
-  "schema": "r149_segfold_holdout_v1",
+  "schema": "r149_segfold_holdout_v2",
   "date": "2026-12-20",
-  "design": "Clean segment-level hold-out within PHercParis4 (no training/validation leakage): fine-tune from v2 dice1 ckpt250 on 6 extra public segments (656 cached patches), evaluate on held-out segment 20230702185753 (402 patches) that was excluded from training. SGD lr5e-5 momentum0.9 weight_decay1e-4, batch1, custom BCE+Dice, random y/x flips, seed42, 500 steps. Metrics: voxel-level AUROC / average precision / balanced accuracy within supervision mask; reported as per-patch mean and pooled (subsampled to 5M voxels).",
-  "held_out_segment": "20230702185753",
-  "train_segments": ["20231012184424", "20231210121321", "20231031143852", "20231007101619", "20231106155351", "20230929220926"],
-  "train_patches": 656,
-  "test_patches": 402,
-  "n_patches_eval": 396,
-  "metrics_auc_ap_ba": {
-    "pooled": {
-      "v2_baseline": [0.870521, 0.839538, 0.795430],
-      "ft250": [0.872469, 0.841832, 0.797064],
-      "ft500": [0.873585, 0.843216, 0.797779]
+  "design": "Clean segment-level hold-out within PHercParis4 (no training/validation leakage): fine-tune from v2 dice1 ckpt250 on 6 extra public segments, evaluate on a held-out segment excluded from training. SGD lr5e-5 momentum0.9 weight_decay1e-4, batch1, custom BCE+Dice, random y/x flips, seed42, 500 steps. Metrics: voxel-level AUROC / average precision / balanced accuracy within supervision mask; reported as per-patch mean and pooled (subsampled to 5M voxels). Two independent folds with different held-out segments.",
+  "folds": [
+    {
+      "held_out_segment": "20230702185753",
+      "train_segments": ["20231012184424", "20231210121321", "20231031143852", "20231007101619", "20231106155351", "20230929220926"],
+      "train_patches": 656,
+      "test_patches": 402,
+      "n_patches_eval": 396,
+      "pooled_auc_ap_ba": {
+        "v2_baseline": [0.870521, 0.839538, 0.795430],
+        "ft250": [0.872469, 0.841832, 0.797064],
+        "ft500": [0.873585, 0.843216, 0.797779]
+      },
+      "per_patch_mean_auc_ap_ba": {
+        "v2_baseline": [0.857078, 0.776472, 0.766550],
+        "ft250": [0.859062, 0.778496, 0.768040],
+        "ft500": [0.860298, 0.779580, 0.768703]
+      },
+      "delta_pooled_ft500_vs_baseline": [0.003064, 0.003678, 0.002349]
     },
-    "per_patch_mean": {
-      "v2_baseline": [0.857078, 0.776472, 0.766550],
-      "ft250": [0.859062, 0.778496, 0.768040],
-      "ft500": [0.860298, 0.779580, 0.768703]
+    {
+      "held_out_segment": "20231012184424",
+      "train_segments": ["20230702185753", "20231210121321", "20231031143852", "20231007101619", "20231106155351", "20230929220926"],
+      "train_patches": 771,
+      "test_patches": 287,
+      "n_patches_eval": 282,
+      "pooled_auc_ap_ba": {
+        "v2_baseline": [0.758971, 0.713025, 0.692409],
+        "ft250": [0.761446, 0.716120, 0.695492],
+        "ft500": [0.764068, 0.719341, 0.698399]
+      },
+      "per_patch_mean_auc_ap_ba": {
+        "v2_baseline": [0.745674, 0.643262, 0.668962],
+        "ft250": [0.747663, 0.645681, 0.671975],
+        "ft500": [0.749955, 0.648315, 0.674633]
+      },
+      "delta_pooled_ft500_vs_baseline": [0.005097, 0.006316, 0.005990]
     }
-  },
-  "deltas_pooled_ft500_vs_baseline": [0.003064, 0.003678, 0.002349],
-  "note": "Clean, uncontaminated cross-segment generalization result. (1) v2 baseline transfers well to an unseen PHercParis4 segment (pooled AUROC .87, AP .84) — the model is not memorized to w00. (2) Multi-segment fine-tuning yields small but consistent positive gains, monotonic baseline->ft250->ft500 on every metric. Consistent with R67/R68 cross-scroll direction; supports full 14,298-patch cloud training but is incremental, not transformative. No reserved/PHerc0172/PHerc1447/PHerc0306B data used. Internal diagnostic only — not an official attainment or read-text claim."
+  ],
+  "note": "Replicated clean, uncontaminated cross-segment generalization across two independent held-out segments. (1) v2 baseline transfers to unseen PHercParis4 segments (pooled AUROC .87 and .76 on the two folds) — the model is not memorized to w00. (2) Multi-segment fine-tuning gives small but consistent positive gains, monotonic baseline->ft250->ft500 on every metric in both folds (ft500 pooled deltas fold1 +.0031/+.0037/+.0023; fold2 +.0051/+.0063/+.0060). Consistent with R67/R68 cross-scroll direction; supports full 14,298-patch cloud training but is incremental, not transformative. No reserved/PHerc0172/PHerc1447/PHerc0306B data used. Internal diagnostic only — not an official attainment or read-text claim."
 }

@@ -9,7 +9,7 @@ Repository: `fenix19830717a-sudo/vesuvius-3d-ink-r149` · latest main commit rec
 |---|---|---|
 | Single 3D crop ≤ 2.5 mm/edge input, crop-only voxels | Implemented | `candidate_infer.py`, `candidate_infer_v2.py`: fixed `80×128×128` crop (≤1.23 mm at 8–9.6 µm); tests reject >2.5 mm; real reserved crop smoke shows reader contained only crop |
 | No segmentation/mesh/external info/second channel; same-crop post-processing only | Implemented | Pure CT single-channel U-Net + per-crop robust MAD + separable Hann blending of overlapping adjacent crops only; no mesh/seg loaded |
-| Same weights and settings for every evaluation scroll; no per-scroll tuning | Implemented | Fixed `deploy_model_config.json`, fixed v2 weights SHA `b9892477a4dbd791280139a84dafbd7c49f4085d0ac5adf74fbf1f998ddeac10` (model-only reconstruct SHA `acbf3b435d5676c07a89d02fd482a3f5fbd014c07c630deefa70c825dbd5f67f`); smoke runs on PHerc0125 (9.362 µm) and PHerc0268 (8.640 µm) use identical settings |
+| Same weights and settings for every evaluation scroll; no per-scroll tuning | Implemented | Fixed `deploy_model_config.json`, fixed v4 weights SHA `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56` (model-only reconstruct SHA `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833`); smoke runs on PHerc0125 (9.362 µm) and PHerc0268 (8.640 µm) use identical settings |
 | Code, weights, and training data openly released under open license by deadline | Staged public | Code MIT (`LICENSE`); weights/docs CC BY-NC 4.0 (allowed by 3D Ink rule); weights in 130 base64 parts + `weights/reconstruct_weights.py`; training data public S3 paths + per-file SHA256 hashes + `training/fetch_public_training_data.py` + `TRAINING_DATA_RELEASE.md`; labels 26/26 files verified byte-identical to training backup |
 | Script runs inference on whole volume or z-range (z-ROI) | Implemented, not full-volume benchmarked | `candidate_infer_v2.py` supports `--origin/--shape` and `--z-range`, sparse native-grid `code.zarr/0`; wrapper `run_official_inference.sh`; `OFFICIAL_EVALUATION_RUNBOOK.md` has 13-volume live metadata, reserved-z starts, commands, cost estimates |
 | Instructions for running | Present | `RUN_INSTRUCTIONS.md` (v1 + v2/wrapper), `OFFICIAL_EVALUATION_RUNBOOK.md`, `README.md` |
@@ -22,7 +22,7 @@ Repository: `fenix19830717a-sudo/vesuvius-3d-ink-r149` · latest main commit rec
 
 ## 2. Engineering verification summary
 
-- Current v3 candidate (multi-segment fine-tune, `weight_dice=1.0`) diagnostics: dev .9570/.9330/.8819; R67 .5468/.5222/.5265; R68 .8225/.4500/.7071; seed43 replication cross-scroll improvements; 7 extra same-scroll segments 5/7 higher; real PHerc0125 reserved-crop smoke 48/48 complete. See `training/GPU_RUN3_DICE_REPORT.md`.
+- Current v4 candidate (full 14,298-patch + w00-balanced fine-tune from v3) diagnostics: dev .95698/.93280/.88028; R67 .55470/.52975/.53078; R68 .83048/.49332/.71304; seed43 replication dev .95657/.93185, R67 .55357/.53036, R68 .83508/.49630; paired R68 AUROC significantly improved in both seeds; real PHerc0125 reserved-crop smoke 48/48 complete. See `training/GPU_RUN3_DICE_REPORT.md` and `SEGFOLD_HOLDOUT.md`.
 
 - Frozen stage package (local, not in this public mirror): 1178 files, `SHA256SUMS` `8bbd149a246ead48537ca4cb1dc26a81bed856117563a6e7ce537bb62a8ea2eb`; 23/23 checks PASS.
 - CPU mock suites: v1 `tests/test_candidate_infer.py` PASS; v2 `tests/test_candidate_infer_v2.py` 9/9 PASS (default lru512, LRU parity, z-range, resume, corrupt/missing repair, parameter mismatch, >2.5 mm, CPU --amp rejection).
@@ -41,7 +41,7 @@ Repository: `fenix19830717a-sudo/vesuvius-3d-ink-r149` · latest main commit rec
 ## 4. User handoff steps
 
 1. Review `RUN_INSTRUCTIONS.md`, `OFFICIAL_EVALUATION_RUNBOOK.md`, `TRAINING_DATA_RELEASE.md`, `WRITEUP.md`, and `COMPLIANCE_MATRIX.md`.
-2. Verify weights rebuild: `python3 weights/reconstruct_weights.py` → SHA256 `acbf3b435d5676c07a89d02fd482a3f5fbd014c07c630deefa70c825dbd5f67f`.
+2. Verify weights rebuild: `python3 weights/reconstruct_weights.py` → SHA256 `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833`.
 3. Verify training data: `python3 training/fetch_public_training_data.py --out <dir>` (26 files, 718,700 bytes, hashes checked).
 4. Run tests: `python3 -B tests/test_candidate_infer_v2.py` (and v1 test).
 5. Official Google Form was submitted on 2026-12-19 using the user-authorized account with this repository link; clarification email was sent to team@scrollprize.org on 2026-12-19.

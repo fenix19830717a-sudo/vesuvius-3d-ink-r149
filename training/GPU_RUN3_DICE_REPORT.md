@@ -132,3 +132,11 @@ First uncontaminated cross-segment generalization control: fine-tune v2 dice1 ck
 ## Clean segment-level hold-out — second fold (cross-check, replicates)
 
 Held-out segment `20231012184424` (287 patches / 282 eval), train on the other 6 segments (771 patches), same protocol (v2 dice1 ckpt250, lr5e-5, 500 steps, seed42). Pooled AUROC/AP/BA: baseline .7590/.7130/.6924 → ft250 .7614/.7161/.6955 → ft500 .7641/.7193/.6984 (Δ +.0051/+.0063/+.0060). Replicates fold1's positive, monotonic cross-segment gain on a second independent held-out segment.
+
+## v4 candidate (full 14,298-patch + w00-balanced fine-tune, PROMOTED, 2026-12-21)
+
+T3 full-data training: v3 fine-tuned 1000 steps (SGD lr5e-5, batch1, BCE+Dice, y/x flips) on all 14,298 extra public PHercParis4 patches (7 segments) + 300 cached w00 train patches (50/50 balanced sampling), seed42 and seed43.
+- seed42 ft1000: dev .95698/.93280/.88028; R67 .55470/.52975/.53078; R68 .83048/.49332/.71304.
+- seed43 ft1000: dev .95657/.93185; R67 .55357/.53036; R68 .83508/.49630.
+- Paired vs v3 (seed42/seed43): R68 AUROC +.0112/+.0192 (both CI exclude 0, significant); dev ~equal; R67 ~flat (ns). w00-balancing recovered dev; full data did NOT break the R67 ceiling (~.551).
+- **Promoted v4 = fullms_v4_s42_1000** (full SHA `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56`, model-only `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833`). Reserved-region smoke PHerc0125 48/48 blocks complete. R67 remains an unresolved bottleneck (data/step invariant).

@@ -1,4 +1,4 @@
-> **2026-12-20 update**: public `weights/parts/` now serve the v3 multi-segment candidate (full SHA `b9892477a4dbd791280139a84dafbd7c49f4085d0ac5adf74fbf1f998ddeac10`, model-only `acbf3b435d5676c07a89d02fd482a3f5fbd014c07c630deefa70c825dbd5f67f`); historical v2 dice1 full `af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812`; frozen local stage package remains D1 historical evidence (`154ee73351b3d44bb4b7b58329dbbf3a95e75cf2019fc1f25cdb4fb377f5c7f5`). See `training/GPU_RUN3_DICE_REPORT.md`.
+> **2026-12-20 update**: public `weights/parts/` now serve the v4 full-data candidate (full SHA `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56`, model-only `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833`); historical v2 dice1 full `af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812`; frozen local stage package remains D1 historical evidence (`154ee73351b3d44bb4b7b58329dbbf3a95e75cf2019fc1f25cdb4fb377f5c7f5`). See `training/GPU_RUN3_DICE_REPORT.md`.
 
 # Submission Stage Status (2026-12-19)
 

@@ -1,0 +1,18 @@
+{
+  "schema": "r149_v4_fullms_report_v1",
+  "date": "2026-12-21",
+  "candidate": "v4 = v3 fine-tuned 1000 steps (SGD lr5e-5 momentum0.9 wd1e-4, batch1, custom BCE+Dice, random y/x flips, seed42) on all 14,298 extra public PHercParis4 patches (7 segments) + 300 cached w00 train patches (50/50 balanced sampling)",
+  "full_checkpoint_sha256": "6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56",
+  "model_only_sha256": "4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833",
+  "metrics_pooled_auc_ap_ba": {
+    "v3_baseline": {"dev": [0.95654, 0.93202, 0.88001], "r67": [0.55138, 0.52746, 0.53244], "r68": [0.82842, 0.47982, 0.71360]},
+    "v4_seed42_ft1000": {"dev": [0.95698, 0.93280, 0.88028], "r67": [0.55470, 0.52975, 0.53078], "r68": [0.83048, 0.49332, 0.71304]},
+    "v4_seed43_ft1000": {"dev": [0.95657, 0.93185, 0.88094], "r67": [0.55357, 0.53036, 0.52994], "r68": [0.83508, 0.49630, 0.71567]}
+  },
+  "paired_bootstrap_vs_v3": {
+    "seed42": {"dev_auroc": [0.0005, -0.0002, 0.0012], "r67_auroc": [0.0022, -0.0047, 0.0092], "r68_auroc": [0.0112, 0.0065, 0.0173], "r68_auprc": [0.0141, 0.0039, 0.0306]},
+    "seed43": {"dev_auroc": [0.0002, -0.0008, 0.0012], "r67_auroc": [-0.0024, -0.0147, 0.0098], "r68_auroc": [0.0192, 0.0112, 0.0273], "r68_auprc": [0.0257, 0.0053, 0.0588]}
+  },
+  "note": "v4 = full-data candidate (all 14,298 extra patches + w00-balancing). R68 AUROC significantly improved vs v3 in both seeds (paired bootstrap CI excludes 0); dev recovered via w00-balancing (not significantly different); R67 unchanged (~.551), an unresolved bottleneck invariant to data quantity and steps. Reserved-region smoke PHerc0125 48/48 blocks complete. No official attainment or read-text claim.",
+  "reserved_smoke": {"scroll": "PHerc0125", "blocks_written": 48, "reader_missing_chunks": 0, "elapsed_s": 0.415, "peak_gpu_mib": 9777.17}
+}

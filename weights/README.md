@@ -1,14 +1,14 @@
 # Model Weights (public mirror)
 
-- **Current v3 candidate (2026-12-20)**: full checkpoint `extra867_ft_s42_500.pth`, SHA256 `b9892477a4dbd791280139a84dafbd7c49f4085d0ac5adf74fbf1f998ddeac10` (v2 dice1 ckpt250 fine-tuned 500 steps on 867 extra public PHercParis4 patches; see `training/extra867_train_patches.json`, `training/finetune_extra867.py`, `evidence/v3_multisegment_report.json`).
-- Public mirror stores the inference-identical **model-only** state dict (`{'model': state_dict}`; 407,914,115 bytes; SHA256 `acbf3b435d5676c07a89d02fd482a3f5fbd014c07c630deefa70c825dbd5f67f`) as 130 base64 parts in `weights/parts/candidate_model_model_only.pt.b64.part000..129` plus `weights/parts/manifest.json`.
+- **Current v4 candidate (2026-12-20)**: full checkpoint `extra867_ft_s42_500.pth`, SHA256 `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56` (v2 dice1 ckpt250 fine-tuned 500 steps on 867 extra public PHercParis4 patches; see `training/extra867_train_patches.json`, `training/finetune_extra867.py`, `evidence/v3_multisegment_report.json`).
+- Public mirror stores the inference-identical **model-only** state dict (`{'model': state_dict}`; 407,914,115 bytes; SHA256 `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833`) as 130 base64 parts in `weights/parts/candidate_model_model_only.pt.b64.part000..129` plus `weights/parts/manifest.json`.
 - Reconstruct:
 
 ```bash
 cd weights
 python3 reconstruct_weights.py candidate_model_model_only.pt
 sha256sum candidate_model_model_only.pt
-# acbf3b435d5676c07a89d02fd482a3f5fbd014c07c630deefa70c825dbd5f67f
+# 4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833
 ```
 
 Then from repo root: `bash run_official_inference.sh ...` (reconstructs weights if absent) or

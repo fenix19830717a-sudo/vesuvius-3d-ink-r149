@@ -48,7 +48,7 @@ Candidate settings: single crop `80×128×128` native voxels, stride `40×64×64
 
 ## Command templates
 
-Use the same weights and settings for every volume (no per-scroll tuning). The current public weight is the v3 multi-segment model-only extract (`weights/reconstruct_weights.py` → `weights/candidate_model_model_only.pt`, SHA256 `acbf3b435d5676c07a89d02fd482a3f5fbd014c07c630deefa70c825dbd5f67f`); the full checkpoint SHA256 is `b9892477a4dbd791280139a84dafbd7c49f4085d0ac5adf74fbf1f998ddeac10` (historical D1 full SHA `154ee733…` is retained in evidence).
+Use the same weights and settings for every volume (no per-scroll tuning). The current public weight is the v3 multi-segment model-only extract (`weights/reconstruct_weights.py` → `weights/candidate_model_model_only.pt`, SHA256 `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833`); the full checkpoint SHA256 is `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56` (historical D1 full SHA `154ee733…` is retained in evidence).
 
 ```bash
 # Whole volume (sparse global native-grid code.zarr/0; block-aligned ROI blocks only)

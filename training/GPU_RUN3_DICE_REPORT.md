@@ -113,3 +113,18 @@ Downloaded another 100 missing CT chunks (~200 MiB; total ~400 MiB over two expa
 - ft250: dev .95681/.93256/.88080; R67 .5467/.5236; R68 .8270/.4672.
 - ft500: dev .95650/.93200/.87982; R67 .5481/.5248; R68 .8301/.4801.
 No improvement over v3 (867 ft500: dev .9565/.9320/.8800; R67 .5514/.5275; R68 .8284/.4798); **v3 retained**, extra expansion recorded as negative/neutral. Evidence `evidence/multisegment_cached1058_pilot.json`.
+
+## Clean segment-level hold-out (2026-12-20, positive small, uncontaminated)
+
+First uncontaminated cross-segment generalization control: fine-tune v2 dice1 ckpt250 on 6 extra public segments (656 cached patches), evaluate on held-out segment 20230702185753 (402 patches, excluded from training). SGD lr5e-5, batch1, BCE+Dice, y/x flips, seed42, 500 steps. Voxel-level AUROC/AP/BA within supervision mask.
+
+| pooled AUROC/AP/BA | v2 baseline | ft250 | ft500 |
+|---|---|---|---|
+| AUROC | .8705 | .8725 | .8736 |
+| AP | .8395 | .8418 | .8432 |
+| BA | .7954 | .7971 | .7978 |
+
+- v2 generalizes well to unseen segments (AUROC .87 — not memorized to w00).
+- Multi-segment fine-tune gives a small consistent positive gain, monotonic baseline→ft250→ft500 (+.003 AUROC / +.004 AP pooled).
+- Supports full 14,298-patch cloud training; incremental, not transformative.
+- Evidence `evidence/segfold_holdout_evidence.json`; doc `SEGFOLD_HOLDOUT.md`.

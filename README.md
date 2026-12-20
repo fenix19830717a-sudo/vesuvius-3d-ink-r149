@@ -97,6 +97,7 @@ The wrapper reconstructs `weights/candidate_model_model_only.pt` from `weights/p
 - `training/GPU_RUN2_REPORT.md` — GPU run2 ablations (later source, lower LR, no-aug, soups): all rejected under cross-scroll gate; D1 ckpt250 retained.
 - `evidence/extra_public_segments_manifest.json` — source URLs, mesh hashes and patch counts for the 7 extra public PHercParis4 segments.
 - `EXTRA_SEGMENT_DIAGNOSTIC.md` — exploratory 12-patch diagnostic on a second public PHercParis4 labeled segment (not used in training; not Gold/official).
+- `SEGFOLD_HOLDOUT.md` + `evidence/segfold_holdout_evidence.json` — clean segment-level hold-out (2026-12-20): uncontaminated cross-segment generalization control supporting multi-segment training.
 - `DELIVERY_READINESS.md` — requirement-by-requirement delivery checklist, verification summary, known limitations, and user handoff steps.
 
 - `RESERVED_REGION_SMOKE.md` — real GP13 PHerc0125 reserved-highest-z single-crop inference smoke (engineering only; no labels/training/read-text claim).

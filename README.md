@@ -92,7 +92,7 @@ The wrapper reconstructs `weights/candidate_model_model_only.pt` from `weights/p
 ## Additional diagnostics and engineering documentation
 
 - `training/CLOUD_MULTI_SEGMENT_PLAN.md` — cloud GPU multi-segment data inventory (6 converted extra segments, 10,985 patches, segment7 5.6B pixels), admission gates, split/disk plan (planning only, no run).
-- `evidence/v3_multisegment_report.json` + `training/extra867_train_patches.json` — current v3 candidate (multi-segment fine-tune from 867 extra public PHercParis4 patches) and seed43 replication; extra diagnostics training-contaminated.
+- `evidence/v3_multisegment_report.json` + `training/extra867_train_patches.json` — current v4 candidate (multi-segment fine-tune from 867 extra public PHercParis4 patches) and seed43 replication; extra diagnostics training-contaminated.
 - `training/GPU_RUN3_DICE_REPORT.md` — v2 candidate: `weight_dice=1.0` ablation, seed42/seed43 replication, cross-scroll metrics, real reserved-crop smoke.
 - `training/GPU_RUN2_REPORT.md` — GPU run2 ablations (later source, lower LR, no-aug, soups): all rejected under cross-scroll gate; D1 ckpt250 retained.
 - `evidence/extra_public_segments_manifest.json` — source URLs, mesh hashes and patch counts for the 7 extra public PHercParis4 segments.

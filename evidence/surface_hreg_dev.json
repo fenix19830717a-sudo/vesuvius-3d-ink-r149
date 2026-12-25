@@ -73,5 +73,11 @@
  "verdict": {
   "r67": "pass self-gate",
   "r68": "fail self-gate; cross-scroll domain shift, budget-insensitive"
+ },
+ "provenance": {
+  "training_pool_scrolls": 13,
+  "eval_scrolls_present_in_training_pool": false,
+  "verified_from": "stage8_atlas_expanded/manifest.json per_scroll (0 crop matches for the two eval scrolls)",
+  "note": "both evaluation scrolls are unseen; R67 is an unseen-scroll result"
  }
 }

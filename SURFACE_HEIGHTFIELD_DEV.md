@@ -49,8 +49,9 @@ below is on unseen scrolls. Numbers are on 30 dev crops per scroll, EMA weights,
 | baseline (inherited head, ckpt step5000 EMA) | — | 0.3532 | 8.25 | 0.2219 | 11.37 | fail |
 | `hreg_run2` | 5,000 steps, pool 400, lr 5e-4, 567 s | **0.7875** | **2.836** | 0.4511 | 6.762 | **pass** |
 | `hreg_run4` | 9,000 steps, pool 900, sizes {80,128}, lr 6e-4, 1,058 s | **0.8295** | **2.458** | 0.4362 | 6.269 | **pass** |
+| `hreg_run5_aug` | 5,000 steps, pool 900, sizes {80,128}, lr 6e-4, + intensity/contrast jitter & noise, 553 s | 0.7869 | 2.802 | 0.4106 | 6.306 | pass (R67 only) |
 
-Aggregate (both scrolls) `within-3`: 0.2981 baseline -> 0.6193 run2 -> 0.6329 run4.
+Aggregate (both scrolls) `within-3`: 0.2981 baseline -> 0.6193 run2 -> 0.6329 run4 -> 0.5987 run5 (aug).
 Per-column `height_within_3` for run4: 0.677 (R67) / 0.294 (R68).
 
 R67 improvement versus the inherited head: `within-3` x2.35, `MAE` / 3.36.
@@ -72,6 +73,21 @@ total absence of generalisation and not a compute ceiling. Spending more steps o
 mixture does not help (run2 -> run4 moved the wrong way). The next experiment is
 leave-one-scroll-out training with explicit domain augmentation; it is not done, and the
 R67 result must not be quoted as if it held on R68.
+
+An axis-controlled check rules out a decoding/axis bug as the explanation: splitting the
+evaluation crops by height_axis gives R67 y-axis 0.849 within-3 (n=29) against R68 y-axis
+0.421 (n=14) and R68 z-axis 0.456 (n=15). On the same height axis the two scrolls differ by
+about 0.43 within-3, so the gap follows the scroll, not the parameterisation. R68 is also
+nearly flat across axes (0.42-0.46), which is what a scroll-level appearance shift looks like.
+
+**Intensity/contrast augmentation does not close the gap.** A 5,000-step run with random
+gain/shift jitter and additive noise (run5) reached R67 0.7869 / 2.802 (gate pass) but R68
+0.4106 / 6.306 and aggregate 0.5987 — worse than run4 on every metric, including R67. So the
+residual R68 gap is not simple global intensity or contrast: photometric augmentation with
+the same architecture and budget moves the result the wrong way, and the earlier budget
+increase did too. What is left to test is structural (sheet topology / fibre texture) or
+label-quality difference between the two scrolls, and per-scroll normalisation ablations —
+none of that is done here.
 
 ## Reproduction
 

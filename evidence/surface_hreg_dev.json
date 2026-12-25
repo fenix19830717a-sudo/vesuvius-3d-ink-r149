@@ -125,5 +125,30 @@
    "mae": 5.92
   }
  },
- "run4_per_axis_note": "same-axis within-3 0.849 (R67) vs 0.421 (R68): gap follows the scroll, not height_axis"
+ "run4_per_axis_note": "same-axis within-3 0.849 (R67) vs 0.421 (R68): gap follows the scroll, not height_axis",
+ "third_scroll_w00": {
+  "date": "2026-12-26",
+  "scroll": "PHerc. Paris 4 w00",
+  "source_volume": "20260411134726-2.400um-0.2m-78keV-masked.zarr/2 (9.36 um level-2 grid)",
+  "crops": 8,
+  "crop_size": [
+   80,
+   128,
+   128
+  ],
+  "gt": "released mesh height field, valid pixels with |h-40|<=40 voxel",
+  "decode_ceiling_within_3": 1.0,
+  "run4_ckpt": "hreg_run4/atlas_surface_hreg_s20261226_09000.pt",
+  "run4": {
+   "within_3": 0.1512,
+   "within_1": 0.0539,
+   "height_mae_vox": 19.93,
+   "mean_normal_distance_vox": 13.87
+  },
+  "reading": "third scroll confirms cross-scroll collapse (0.83 r67 -> 0.44 r68 -> 0.15 w00); decode ceiling 1.0 rules out harness error",
+  "ink_windows": {
+   "n": 5,
+   "note": "5x 256x256 level-2 windows, gradient 2.1-3.8, no letter-like strokes"
+  }
+ }
 }

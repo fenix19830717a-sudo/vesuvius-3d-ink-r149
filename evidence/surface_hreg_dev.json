@@ -68,16 +68,62 @@
     "height_within_3": 0.294
    },
    "aggregate_within_3": 0.6329
+  },
+  "hreg_run5_aug": {
+   "steps": 5000,
+   "pool": 900,
+   "lr": 0.0006,
+   "seconds": 553,
+   "sizes": [
+    80,
+    128
+   ],
+   "aug": "gain/shift jitter + gaussian noise",
+   "r67": {
+    "within_3": 0.7869,
+    "mae": 2.8019,
+    "height_within_3": 0.6106
+   },
+   "r68": {
+    "within_3": 0.4106,
+    "mae": 6.3063,
+    "height_within_3": 0.2768
+   },
+   "aggregate_within_3": 0.5987
   }
  },
  "verdict": {
   "r67": "pass self-gate",
-  "r68": "fail self-gate; cross-scroll domain shift, budget-insensitive"
+  "r68": "fail self-gate; cross-scroll domain shift, budget-insensitive",
+  "run5": "negative: photometric augmentation does not transfer to R68 and costs R67"
  },
  "provenance": {
   "training_pool_scrolls": 13,
   "eval_scrolls_present_in_training_pool": false,
   "verified_from": "stage8_atlas_expanded/manifest.json per_scroll (0 crop matches for the two eval scrolls)",
   "note": "both evaluation scrolls are unseen; R67 is an unseen-scroll result"
- }
+ },
+ "run4_per_axis": {
+  "r67_y": {
+   "n": 29,
+   "within_3": 0.849,
+   "mae": 2.34
+  },
+  "r67_z": {
+   "n": 1,
+   "within_3": 0.276,
+   "mae": 7.46
+  },
+  "r68_y": {
+   "n": 14,
+   "within_3": 0.421,
+   "mae": 6.4
+  },
+  "r68_z": {
+   "n": 15,
+   "within_3": 0.456,
+   "mae": 5.92
+  }
+ },
+ "run4_per_axis_note": "same-axis within-3 0.849 (R67) vs 0.421 (R68): gap follows the scroll, not height_axis"
 }

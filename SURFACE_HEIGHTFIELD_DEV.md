@@ -117,3 +117,29 @@ few crops (13 at S=128), which is why the accepted runs mix 80 and 128.
   from it (manifest-verified), and two further held-out scrolls were excluded from training.
 - The R149 ink candidate weights and the public inference contract are unaffected by this
   experiment.
+
+## Third scroll (w00, École 2.4 µm source) — added 2026-12-26
+
+To test whether the two evaluation scrolls were a lucky sample, a third scroll was built
+from the public volume `20260411134726-2.400um-0.2m-78keV-masked` (PHerc. Paris 4, w00):
+8 crops of 128x128 at the 9.36 µm level-2 grid, 80-slice slabs centred on the mesh surface,
+GT height field from the released mesh (valid pixels only, |h-40| <= 40 voxel filter).
+Decode-ceiling control on the same crops (GT height field pushed through the official decode
+path) returns within-3 = **1.0000**, so the crop geometry and the decode path are correct and
+the numbers below measure the model, not the harness.
+
+| scroll | volume | crops | within-3 | height MAE (vox) | within-1 |
+|---|---|---|---|---|---|
+| PHerc. 0500P2 (r67) | 20250820143440 9.36 µm | 30 | 0.8295 | 2.46 | 0.4027 |
+| PHerc. 0841B (r68) | 20250820143440 9.36 µm | 30 | 0.4362 | 6.27 | 0.1718 |
+| w00 (Paris 4) | 20260411134726 2.40 µm -> 9.36 µm | 8 | **0.1512** | **19.93** | 0.0539 |
+
+Reading: the height-field head is correct on one scroll and collapses on the next two.
+Cross-scroll spread (0.83 -> 0.44 -> 0.15) is larger than the gain of any training change we
+measured (photometric augmentation: -0.04 aggregate; 2x budget: -0.015 on the weak scroll).
+On this evidence the surface branch is **not scroll-robust** and cannot support a claim of
+measurable reading impact; it stays DEV-only, as stated below.
+
+Auxiliary observation on the same scroll: five 256x256 level-2 windows around a surface
+point (centre / N / S / W / E) all show low-frequency blobs with gradient 2.1-3.8 and no
+letter-like strokes, i.e. the local ink model produces no glyphs on this scan domain either.

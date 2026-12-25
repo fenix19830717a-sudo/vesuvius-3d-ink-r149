@@ -1,0 +1,77 @@
+{
+ "doc": "surface height-field regression, DEV evidence",
+ "date": "2026-12-26",
+ "gate": {
+  "within_3_min": 0.65,
+  "height_mae_max_vox": 3.0
+ },
+ "label_reconstruction_ceiling": {
+  "r67": {
+   "within_3": 1.0,
+   "mae": 0.25
+  },
+  "r68": {
+   "within_3": 1.0,
+   "mae": 0.25
+  }
+ },
+ "inherited_head_baseline": {
+  "r67": {
+   "within_3": 0.3532,
+   "mae": 8.25
+  },
+  "r68": {
+   "within_3": 0.2219,
+   "mae": 11.37
+  },
+  "aggregate_within_3": 0.2981
+ },
+ "runs": {
+  "hreg_run2": {
+   "steps": 5000,
+   "pool": 400,
+   "lr": 0.0005,
+   "seconds": 567,
+   "sizes": [
+    80,
+    128
+   ],
+   "r67": {
+    "within_3": 0.7875,
+    "mae": 2.8364,
+    "height_within_3": 0.6022
+   },
+   "r68": {
+    "within_3": 0.4511,
+    "mae": 6.7623,
+    "height_within_3": 0.2799
+   },
+   "aggregate_within_3": 0.6193
+  },
+  "hreg_run4": {
+   "steps": 9000,
+   "pool": 900,
+   "lr": 0.0006,
+   "seconds": 1058,
+   "sizes": [
+    80,
+    128
+   ],
+   "r67": {
+    "within_3": 0.8295,
+    "mae": 2.4578,
+    "height_within_3": 0.677
+   },
+   "r68": {
+    "within_3": 0.4362,
+    "mae": 6.2689,
+    "height_within_3": 0.294
+   },
+   "aggregate_within_3": 0.6329
+  }
+ },
+ "verdict": {
+  "r67": "pass self-gate",
+  "r68": "fail self-gate; cross-scroll domain shift, budget-insensitive"
+ }
+}

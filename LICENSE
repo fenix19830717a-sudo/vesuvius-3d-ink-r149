@@ -1,4 +1,4 @@
-MIT License (code: candidate_infer.py, tests in this package)
+MIT License
 
 Copyright (c) 2026 YG
 
@@ -21,18 +21,28 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-CANDIDATE WEIGHTS, DOCUMENTATION AND DATA DESCRIPTIONS: CC BY-NC 4.0
+SCOPE OF THIS LICENSE
 ================================================================================
-The candidate model weights (`weights/candidate_model.pth`), documentation
-and data descriptions in this package are made available under the Creative
-Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0):
-https://creativecommons.org/licenses/by-nc/4.0/
 
-Official 3D Ink Detection Prize terms (local snapshot
-villa/scrollprize.org/docs/34_prizes.md, footnote to terms) explicitly allow
-non-commercial licenses such as CC BY-NC 4.0 for the 3D Ink Detection Prize.
-Confirm license scope with the submitters/legal before public release.
+This MIT license applies to everything authored in this repository: the
+inference code (candidate_infer.py, candidate_infer_v2.py, tests/,
+run_official_inference.sh), the candidate model weights distributed as base64
+parts under weights/ (rebuild with weights/reconstruct_weights.py), the
+documentation in this package, and the machine-readable evidence under
+evidence/ and training/.
 
-The PHercParis4 CT scan is Vesuvius Challenge open data and is not
-redistributed in this package; label files are not redistributed. Only
-coordinates and hashes are listed in the training data manifest.
+Third-party components keep their own licenses and are listed in
+THIRD_PARTY_NOTICES.md; the vendored ScrollPrize Villa snapshot and the DINOVOL
+code under vendor/ remain MIT as published upstream, and no upstream weights
+are redistributed here.
+
+TRAINING DATA. The model was trained on the Vesuvius Challenge open data
+(PHerc. Paris 4 / PHercParis4 CT series and public label files). Those
+volumes and labels are NOT redistributed in this repository: only coordinates,
+hashes and download scripts appear in TRAINING_DATA_MANIFEST.md,
+TRAINING_DATA_RELEASE.md and training/. They remain subject to the terms under
+which the Vesuvius Challenge publishes them.
+
+Nothing in this repository is an official attainment claim for the Vesuvius
+Challenge 3D Ink Detection Prize or any Progress Prize; see
+SUBMISSION_STAGE_STATUS.md for the exact evidence that is and is not claimed.

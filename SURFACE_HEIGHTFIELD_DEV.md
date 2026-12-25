@@ -38,8 +38,10 @@ features only (`val_mask_dice` 0.061). Two controls confirm the ceiling:
 
 Replacing the voxel-classification head with a direct regression target (predict the height
 along `height_axis` per cell, decode to a point) removes the representation ceiling.
-Training pool: public labelled crops, with the held-out scrolls excluded exactly as declared
-in `TRAINING_DATA_MANIFEST.md`. Numbers are on 30 dev crops per scroll, EMA weights, gate =
+Training pool: public labelled crops, with two further held-out scrolls excluded per
+`TRAINING_DATA_MANIFEST.md`. The pool is a 13-scroll public surface dataset and
+**contains neither evaluation scroll** (checked against the pool manifest), so every number
+below is on unseen scrolls. Numbers are on 30 dev crops per scroll, EMA weights, gate =
 `within-3 >= 0.65` and `height MAE <= 3.0 vox`.
 
 | Run | Steps / budget | R67 within-3 | R67 MAE | R68 within-3 | R68 MAE | R67 gate |
@@ -59,10 +61,17 @@ Going run2 -> run4 (pool 400 -> 900, steps 5,000 -> 9,000) moved R67 up (+0.042 
 -0.378 MAE) but R68 **down** (-0.015 within-3, -0.493 MAE). R68 sits at ~0.44 within-3
 under both budgets, far below the 0.65 gate.
 
-Interpretation: the bottleneck on the second scroll is cross-scroll domain shift, not
-capacity or optimisation budget. Spending more steps on the same mixture is a dead end.
-The next experiment is leave-one-scroll-out training with explicit domain augmentation,
-and it is not done yet — nothing in this document should be read as a cross-scroll result.
+A provenance check matters here: the training
+pool is a 13-scroll public surface dataset, and **neither evaluation scroll appears in it**
+(verified against the pool manifest - 0 crop matches for the two evaluation scrolls). So R67
+is an unseen-scroll result, not a same-scroll fit: the model does transfer to one scroll it
+has never seen.
+
+Interpretation of R68: the failure is therefore **scroll-dependent domain shift**, not a
+total absence of generalisation and not a compute ceiling. Spending more steps on the same
+mixture does not help (run2 -> run4 moved the wrong way). The next experiment is
+leave-one-scroll-out training with explicit domain augmentation; it is not done, and the
+R67 result must not be quoted as if it held on R68.
 
 ## Reproduction
 
@@ -88,7 +97,7 @@ few crops (13 at S=128), which is why the accepted runs mix 80 and 128.
 
 - DEV evidence on public labelled crops; no reserved-region reading, no letter detection,
   no whole-volume run, no official evaluation.
-- Training excluded the two scrolls held out by the training-data manifest; the pool is
-  the public label release only.
+- Training used a 13-scroll public surface dataset; the two evaluation scrolls are absent
+  from it (manifest-verified), and two further held-out scrolls were excluded from training.
 - The R149 ink candidate weights and the public inference contract are unaffected by this
   experiment.

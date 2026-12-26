@@ -143,3 +143,60 @@ measurable reading impact; it stays DEV-only, as stated below.
 Auxiliary observation on the same scroll: five 256x256 level-2 windows around a surface
 point (centre / N / S / W / E) all show low-frequency blobs with gradient 2.1-3.8 and no
 letter-like strokes, i.e. the local ink model produces no glyphs on this scan domain either.
+
+## Cross-scroll hypothesis elimination (runs 5-7) — added 2026-12-26
+
+Four candidate explanations for the cross-scroll collapse were tested and closed. All runs use
+the same architecture, loss and evaluation script; only the named factor changes.
+
+| run | change under test | r67 (w3 / MAE) | r68 (w3 / MAE) | w00 (w3 / MAE) |
+|---|---|---|---|---|
+| run4 | baseline, per-crop median/MAD, 9000 steps | 0.8295 / 2.458 | 0.4362 / 6.269 | 0.1512 / 19.739 |
+| run5 | photometric augmentation (mul +/-25%, add +/-0.25, noise 0.05) | 0.7869 / 2.802 | 0.4106 / 6.306 | not run |
+| run6 | w00 mixed into the 13-scroll pool at 30%, 6000 steps | 0.8340 / 2.599 | 0.4328 / 7.142 | 0.2759 (in-domain) / 19.007 |
+| run7 | per-crop p1/p99 normalisation, init from run4 EMA, 5000 steps, 799 s | 0.8377 / 2.324 | 0.4322 / 6.203 | 0.1542 / 20.137 |
+| run7_scratch | same normalisation, random init, 853 s | 0.8017 / 2.642 | 0.4399 / 6.121 | 0.1287 / 18.976 |
+
+Closed hypotheses and why:
+
+1. **Data volume** — doubling the step budget moved the weak scroll by -0.015; mixing the target
+   scroll in raises only the in-domain number (0.1512 -> 0.2759 on w00 itself) and moves r68 by
+   -0.003. Not a budget problem.
+2. **Photometric/contrast augmentation** — run5 loses 0.04 on r67 and does not help r68.
+3. **Label misalignment** — an offset sweep re-measured contrast within +/-24 voxels of the label:
+   every scroll has a strong intensity ridge 5-15 voxels away (atlas 54.0 at 0.0, r67 57.3 at +10.0,
+   r68 71.4 at -4.5, w00 41.8 at +8.5). A +/-6-voxel probe had reported near-zero contrast, which
+   was a measurement artefact. Feeding a constant offset to the model (same weights) peaks at the
+   zero offset for every scroll, so the problem is not a global geometric shift either.
+4. **Input intensity distribution / normalisation** — run7 aligns the marginal distribution of the
+   three scans (raw p1-p99 span 148 / 154 / 124, normalised std 0.252 / 0.259 / 0.275, clip share
+   ~2.1%), which moves w00's normalised mean by 0.10, and buys +0.003 within-3. The measured gap is
+   0.28 (r67->r68) and 0.69 (r67->w00), two orders of magnitude larger.
+
+The run7 experiment is sensitive, so this is not a null result from a dead knob: a normalisation
+**mismatch** costs a lot (run4 weights + crop normalisation at inference: r67 0.8295 -> 0.6321,
+r68 0.4362 -> 0.3803; run7 weights + median/MAD: r67 0.8377 -> 0.7611), while exchanging one
+per-crop statistic for another with matching training is neutral (+/-0.005). The requirement is
+that train and inference use the same function, not that a particular statistic is used.
+
+Note on the baseline: `train_atlas_surface.py:330 normalize_image_uint8` is already per-crop
+(median/MAD), so run7 compares two crop-local normalisations, not a global constant against a
+crop-local one.
+
+Remaining candidates, none of which we have evidence for yet: fibre texture / material structure
+differences between scans, the w00 resampling chain (2.4 µm -> 9.36 µm), GT quality on the weaker
+scrolls, and effective receptive field relative to fibre and stroke scale.
+
+Reproduce:
+
+```bash
+python train_surface_hreg_cropnorm.py --steps 5000 --init hreg_run4/atlas_surface_hreg_s20261226_09000.pt \
+  --sizes 80,128 --pool 900 --lr 6e-4 --out hreg_run7
+python eval_hreg_cropnorm.py --ckpt hreg_run7/atlas_surface_hreg_cropnorm_s20261226_05000.pt \
+  --norm crop --gt-dir <eval npz dir> --out hreg_run7_eval_r68.json
+```
+
+Compliance note: `norm_crop(v)` reads only its argument, with p1/p99 as fixed constants applied
+per crop, so it uses crop-internal voxels only and is not a per-scroll parameter choice. It is the
+crop-local version of the official parent-256 p1/p99 clip-scale normalisation implemented at
+`canonical.py:399 official_normalize(raw, lo, hi)`.

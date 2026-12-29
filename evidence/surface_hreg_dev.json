@@ -1,6 +1,6 @@
 {
  "doc": "surface height-field regression, DEV evidence",
- "date": "2026-12-26",
+ "date": "2026-12-30",
  "gate": {
   "within_3_min": 0.65,
   "height_mae_max_vox": 3.0
@@ -138,6 +138,65 @@
    },
    "aggregate_within_3": 0.5644,
    "verdict": "negative"
+  },
+  "hreg_run9_lowfreq_5000": {
+   "steps": 5000,
+   "pool": 900,
+   "lr": 0.0006,
+   "seconds": 860,
+   "sizes": [
+    80,
+    128
+   ],
+   "config": "HRegLF = base + lf_scale * lowfreq_branch (lf_scale init 0)",
+   "eval_tta": true,
+   "eval_norm": "mad",
+   "r67": {
+    "within_3_mean": 0.8013,
+    "height_within_3_mean": 0.6749,
+    "height_mae_pooled": 2.4635
+   },
+   "r68": {
+    "within_3_mean": 0.4406,
+    "height_within_3_mean": 0.3227,
+    "height_mae_pooled": 5.7925
+   },
+   "aggregate_within_3": 0.6209,
+   "lf_scale": {
+    "ema": -0.0095,
+    "model": -0.0109
+   },
+   "verdict": "null (not budget-matched against run4; see hreg_run9b_lowfreq_9000)"
+  },
+  "hreg_run9b_lowfreq_9000": {
+   "steps": 9000,
+   "pool": 900,
+   "lr": 0.0006,
+   "seconds": 1027,
+   "sizes": [
+    80,
+    128
+   ],
+   "config": "HRegLF = base + lf_scale * lowfreq_branch, same budget as run4",
+   "eval_tta": true,
+   "eval_norm": "mad",
+   "r67": {
+    "within_3_mean": 0.8263,
+    "height_within_3_mean": 0.7096,
+    "height_mae_pooled": 2.3304
+   },
+   "r68": {
+    "within_3_mean": 0.4114,
+    "height_within_3_mean": 0.2784,
+    "height_mae_pooled": 6.2621
+   },
+   "aggregate_within_3": 0.6189,
+   "lf_scale": {
+    "ema": 0.01596,
+    "model": 0.01642
+   },
+   "control": "run4 step9000 + 4x flip TTA = r67 0.8274/0.7073/2.3307, r68 0.4238/0.2999/6.1703",
+   "verdict": "null: within noise of run4 (r68 slightly lower); explicit low-frequency branch is not adopted by the optimizer (|lf_scale| <= 0.02)"
   }
  },
  "verdict": {
@@ -145,7 +204,8 @@
   "r68": "fail self-gate; cross-scroll domain shift, budget-insensitive",
   "run5": "negative: photometric augmentation does not transfer to R68 and costs R67",
   "run8": "negative: per-crop supervision normalization + tolerance hinge loss drops r67 height_within_3 to 0.5847 (from 0.6770) and does not help r68 (0.2860)",
-  "stop_loss": "reached on 2026-12-30: four loss/normalization hypotheses closed, oracle calibration ceiling on r68 is 0.3862, relief-amplitude OOD rejected => surface loss search stopped; pivot to ink-inference reproducibility + full-coverage verification"
+  "stop_loss": "reached on 2026-12-30: four loss/normalization hypotheses closed, oracle calibration ceiling on r68 is 0.3862, relief-amplitude OOD rejected => surface loss search stopped; pivot to ink-inference reproducibility + full-coverage verification",
+  "run9_lowfreq_null": "explicit low-frequency branch: closed negative at matched budget (9 hypotheses closed)"
  },
  "provenance": {
   "training_pool_scrolls": 13,
@@ -496,8 +556,25 @@
    },
    "verdict": "NOT A DISCRIMINATOR: the e-folding-lag table covers only the minority of axis estimates that decay within 48 voxels (pool 60/1200, r67 12/60, r68 2/60), so tabulated lags are biased short and cannot compare scrolls. The counts themselves are the finding: relief is dominated by structure with a correlation length longer than 48 voxels (~115 um) in essentially every scroll, which is consistent with diag16 s 2x relief flattening."
   },
-  "hypotheses_closed_count": 8,
-  "next_direction": "explicit low-frequency modelling (detrended residual target or a low-resolution/global-pooling branch), NOT tested and NOT started under the stop-loss rule; recorded as the next opening"
+  "hypotheses_closed_count": 9,
+  "next_direction": "explicit low-frequency modelling (detrended residual target or a low-resolution/global-pooling branch), NOT tested and NOT started under the stop-loss rule; recorded as the next opening",
+  "lowfreq_branch_scale": {
+   "script": "train_surface_hreg_lowfreq.py / eval_hreg_lf.py",
+   "what": "learnable scalar multiplying an explicit low-frequency trend branch (height-axis mean -> 2D trunk -> bilinear upsample), initialized to 0 so step 0 is bit-identical to run4",
+   "measured": {
+    "step5000": {
+     "ema": -0.0095,
+     "model": -0.0109,
+     "c3_weight_norm": 0.6224
+    },
+    "step9000": {
+     "ema": 0.01596,
+     "model": 0.01642
+    }
+   },
+   "reading": "the optimizer drives the branch gain to ~0; the trend component is already covered by the z-stem + U-Net receptive field, so the extra branch is redundant capacity",
+   "note": "run9 (5000 steps) improved r68 height_within_3 to 0.3227 and MAE to 5.7925, but that comparison is not budget-matched; the matched 9000-step run9b reproduces run4 within noise"
+  }
  },
  "stop_loss": {
   "rule": "stop surface loss/weighting search if no approach reaches r68 height_within_3 >= 0.35 while holding r67, by 2026-12-31",
@@ -512,11 +589,13 @@
    "per-crop supervision normalization + tolerance hinge loss (run8)",
    "relief amplitude out-of-distribution (diag17)",
    "multi-valued column loss (diag12)",
-   "per-scroll transductive input normalization (diag18, negative)"
+   "per-scroll transductive input normalization (diag18, negative)",
+   "explicit low-frequency branch (run9b, null at matched 9000-step budget; lf_scale ~ 0)"
   ],
   "decision": "STOP surface loss search; pivot to formal ink-inference reproducibility and full-coverage verification; keep these diagnostics as the honest boundary record for the reading-path intermediate",
   "weight_freeze_target": "2027-01-09",
   "spatial_structure_note": "diag19 is recorded as non-discriminating, not as a closed hypothesis; it points at low-frequency relief as the structural candidate",
-  "stop_loss_date": "2026-12-30"
+  "stop_loss_date": "2026-12-30",
+  "run9_note": "run9 at 5000 steps reached r68 height_within_3 0.3227 / MAE 5.7925, but at the matched 9000-step budget run9b gives 0.2784 / 6.2621 vs run4 0.2999 / 6.1703, so the improvement is an LR-schedule/optimization-trajectory effect, not a mechanism"
  }
 }

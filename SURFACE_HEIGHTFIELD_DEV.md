@@ -400,3 +400,39 @@ unset LD_LIBRARY_PATH CUDA_HOME; export USE_CUDNN=0 OMP_NUM_THREADS=8
 1. **分支在推理侧也基本惰性**：把 `lf_scale` 置零只改变 ≤0.005 的 within-3、≤0.03 vox 的 MAE —— 与噪声同量级。
 2. 因此 run9（5000 步）相对 run4（9000 步）在 r68 上的 +0.023 改善**与这条分支无关**，来自主干网络的训练轨迹（时长/日程/初始化 RNG 共同变化，单 seed，不能拆开归因）。**不再写「归因于 LR 日程」这种因果表述**，只写「不可拆分的训练轨迹差异」。
 3. 第 9 条假设的结论不变（同预算 9000 步与 run4 等价，分支可关掉），但表述收紧为「**操作层面闭合，不构成架构不可能性的证明**」。
+
+## 8. 2026-12-30 第五次更新：指标复现审计 —— 第二套实现逐 crop 对齐（PASS）
+
+外审第 3 条要求「独立重算六项指标并公布差异」。做法：把模型的输出落成**高度场 dump**（`dump_pred_hh.py`），再用一套**从指标定义重写**的实现（`verify_metrics.py`）重算，最后逐 crop 与 `hreg_run4_eval_9000.json` 对比。
+
+### 8.1 两套实现的差异（为什么算独立）
+
+| 指标 | 原实现（`eval_atlas_surface.py`） | 重写实现 |
+|---|---|---|
+| 点到预测表面的距离 | `scipy.spatial.cKDTree` 最近邻查询 | 反向 mask 上跑精确 3D **EDT**（`distance_transform_edt`），在 GT 点处取样 |
+| 预测高度 | 从栅格化后的 mask 逐列求均值 | 直接读量化高度场，并断言「每列恰好 1 个体素」 |
+| dice/precision/recall | 布尔运算 | 混淆计数后按定义计算 |
+
+### 8.2 结果（60 crop 全覆盖）
+
+| 卷 | within_3（点）我的/参考 | height within-3 我的/参考 | height MAE 我的/参考 | cells |
+|---|---|---|---|---|
+| R67 (30 crop) | 0.829532 / 0.829532 | 0.677022 / 0.677022 | 2.457771 / 2.457771 | 76,274 |
+| R68 (30 crop) | 0.436225 / 0.436225 | 0.294024 / 0.294024 | 6.268874 / 6.268874 | 28,016 |
+
+- 逐 crop 比对：**60/60 一致**，容差 1e-9；五项聚合量的 `max |diff|` 全部 **0.0**（浮点恒等）。
+- 结论：**报告数字不是度量代码的产物**；剩余不确定性在评测支撑（稀疏 GT 点集），不在算术。
+
+### 8.3 顺带暴露的一处口径问题（已写进证据）
+
+`mask_metrics` 的 dice 宏平均是 **R67 0.055 / R68 0.010** —— 因为预测是**稠密高度场**（每个平面列一个体素），而 GT 是**稀疏点集**（R67 24.6% / R68 9.0% 列有标注）。这个 dice 不度量分割质量，不能引用为性能数字。原先 json 里留着该字段但正文未引用，此处正式标注。
+
+### 8.4 复现命令
+
+```bash
+cd outputs/round150-20261226/sB_surface
+python dump_pred_hh.py --ckpt hreg_run4/atlas_surface_hreg_s20261226_09000.pt --norm mad --out /tmp/run4_hh_dump.npz
+python verify_metrics.py --dump /tmp/run4_hh_dump.npz --ref hreg_run4_eval_9000.json --out /tmp/metric_replication.json
+```
+
+证据：`evidence/metric_replication.json`（60 crop 的 per-crop 数值 + 差异上限 + 方法说明）。

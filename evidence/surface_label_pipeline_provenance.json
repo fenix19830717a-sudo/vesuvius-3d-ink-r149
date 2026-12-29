@@ -1,0 +1,107 @@
+{
+ "kind": "surface_label_pipeline_provenance",
+ "date": "2026-12-30",
+ "scope": "DEV diagnostics on the 60-crop external surface eval (r67=PHerc. 0500P2, r68=PHerc. 0841B). Not an official competition metric and not an ink-detection result.",
+ "headline": [
+  "training labels are dense (height_valid ~= 1.0 of all columns), external eval labels are sparse point samples (16.8% of columns on average, 9.0% on r68 vs 24.6% on r67); the height builder itself drops almost nothing (height_valid | surface = 0.9998)",
+  "no multi-valued columns anywhere: per-column height spread is 0.03-0.26 voxels mean and 0.0% of columns exceed 6 voxels, so the single-valued height field is not discarding folded branches in these labels",
+  "photometric augmentation, inverse-slope weighting and per-crop input normalization all reduce the aggregate metric; only 4x flip TTA improves both scrolls"
+ ],
+ "eval_vs_train_label_density": {
+  "train_pool": {
+   "crops": 2487,
+   "scrolls": 27,
+   "valid_frac_p1": 0.795,
+   "valid_frac_median": 1,
+   "frac_valid_lt_0_12": 0,
+   "source": "outputs/3dink_train_20261224/stage8_atlas_expanded + stage8_atlas_data manifests"
+  },
+  "external_eval": {
+   "cols_with_surface_mean": 0.1679,
+   "r67_valid_frac_mean": 0.246,
+   "r68_valid_frac_mean": 0.0898,
+   "frac_height_valid_given_surface": 0.9998,
+   "frac_mask_at_slab_edge": 0
+  },
+  "reading": "eval NPZ carry an explicitly sparse GT point set (gt_points_zyx; ~934 points/crop on r68 vs ~2542 on r67). height_valid is the point-column set, so the metric denominator differs per scroll by ~2.7x and is not comparable to training-label support."
+ },
+ "multi_value_check": {
+  "r67": {
+   "spread_mean_vox": 0.0282,
+   "spread_p90_vox": 0.0794,
+   "frac_gt6": 0
+  },
+  "r68": {
+   "spread_mean_vox": 0.2562,
+   "spread_p90_vox": 0.6896,
+   "frac_gt6": 0
+  },
+  "conclusion": "no column carries two branches more than 6 voxels apart; the single-valued representation is not the failure mode of these labels"
+ },
+ "correlations_run4_step9000_ema": {
+  "pooled": {
+   "valid_frac_vs_height_within_3": 0.8341,
+   "h_std_vs_height_within_3": -0.791,
+   "spread_p90_vs_height_within_3": -0.8112,
+   "img_mad_vs_height_within_3": 0.045,
+   "img_gmag_vs_height_within_3": -0.102
+  },
+  "within_scroll_demeaned": {
+   "valid_frac_vs_height_within_3": 0.3753,
+   "h_std_vs_height_within_3": -0.5859
+  },
+  "reading": "geometry statistics dominate and survive scroll demeaning; image texture statistics do not"
+ },
+ "negative_results": [
+  {
+   "run": "hreg_run5_aug",
+   "change": "photometric augmentation (x0.75-1.25 gain, +-0.25 bias, 0.05 gaussian)",
+   "r67_height_within_3": 0.7869,
+   "r67_mae": 2.802,
+   "r68_height_within_3": 0.4106,
+   "r68_mae": 6.306,
+   "aggregate_within_3": 0.5987,
+   "baseline_aggregate": 0.6329
+  },
+  {
+   "run": "hreg_run6_slope",
+   "change": "inverse local slope loss weighting, slope_s0=0.05",
+   "r67_height_within_3": 0.6346,
+   "r67_mae": 2.696,
+   "r68_height_within_3": 0.2786,
+   "r68_mae": 6.292,
+   "aggregate_within_3": 0.6081,
+   "baseline_aggregate": 0.6329
+  },
+  {
+   "run": "eval_norm_crop",
+   "change": "per-crop p1/p99 input normalization applied to the run4 checkpoint at eval time",
+   "r67_height_within_3": 0.4727,
+   "r68_height_within_3": 0.2544,
+   "aggregate_within_3": 0.5062
+  }
+ ],
+ "positive_results": [
+  {
+   "run": "hreg_run4_eval_tta",
+   "change": "4x flip TTA on the two plane axes, run4 step9000 EMA, mad normalization",
+   "r67_height_within_3": 0.7073,
+   "r67_mae": 2.3307,
+   "r68_height_within_3": 0.2999,
+   "r68_mae": 6.1703,
+   "validity": "same code path and same GT as the baseline row, so directly comparable"
+  }
+ ],
+ "baseline": {
+  "run": "hreg_run4",
+  "step": 9000,
+  "state": "ema",
+  "r67_height_within_3": 0.677,
+  "r67_mae": 2.4578,
+  "r68_height_within_3": 0.294,
+  "r68_mae": 6.2689,
+  "aggregate_within_3": 0.6329,
+  "gate": "FAIL (needs height_within_3 >= 0.65 AND mae <= 3.0 vox on both scrolls)"
+ },
+ "self_gate": "FAIL. Best measured configuration is still 0.30 on r68."
+}

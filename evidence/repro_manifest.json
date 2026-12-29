@@ -1,0 +1,41 @@
+{
+ "kind": "repro_manifest",
+ "date": "2026-12-30",
+ "purpose": "pin everything needed to re-run and re-check the released artifact on a clean machine",
+ "artifact": "release/vesuvius_3d_ink (MIT, SPDX-verified)",
+ "weights": {
+  "file": "weights/model.safetensors",
+  "bytes": 98016588,
+  "sha256": "a3986efb473364251af075bbcfa1a982a21a08106d7a5d48b9e954dfeca1a433"
+ },
+ "environment_used": {
+  "python": "3.14.10",
+  "torch": "2.10.0+cu129",
+  "cuda_runtime": "12.9",
+  "numpy": "2.5.5",
+  "gpu": "Tesla V100-PCIE-32GB (32768 MiB)",
+  "driver": "580.178.04",
+  "os": "Linux 6.x, headless"
+ },
+ "tests": {
+  "command": "cd release/vesuvius_3d_ink && PYTHONDONTWRITEBYTECODE=1 python tests/test_release_infer_cpu.py tests/test_release_portability_cpu.py",
+  "note": "the two files are plain unittest scripts, not pytest (pytest is not installed in the release venv)",
+  "result": {
+   "test_release_infer_cpu": "Ran 6 tests, OK",
+   "test_release_portability_cpu": "Ran 3 tests, OK"
+  }
+ },
+ "determinism": {
+  "evidence": "evidence/infer_determinism.json",
+  "npz_sha256": "2c155d403c7dcf83e7630a04c5e2c48fd104841e0684cb5dbde0348d06d0d09a",
+  "note": "two independent runs, byte-identical payload"
+ },
+ "hygiene_finding": "A stray vendor/**/__pycache__ makes tests/test_release_portability_cpu.py fail (it asserts no __pycache__ or .git inside vendor). Running the tests with PYTHONDONTWRITEBYTECODE=1 after deleting those directories makes all 9 tests pass; the vendored manifest itself is unaffected because it never lists pycache entries.",
+ "reproduce": [
+  "python -m venv .venv && .venv/bin/pip install -r requirements.lock.txt",
+  "PYTHONDONTWRITEBYTECODE=1 python tests/test_release_infer_cpu.py",
+  "PYTHONDONTWRITEBYTECODE=1 python tests/test_release_portability_cpu.py",
+  "python inference.py --infer --zarr <VOLUME.zarr> --native-spacing-um <UM> --origin Z Y X --shape NZ NY NX --device cuda:0 --output out.npz"
+ ],
+ "limits": "These tests and the determinism check prove the execution path, coverage arithmetic and packaging hygiene. They say nothing about ink-detection accuracy on real scrolls."
+}

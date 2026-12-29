@@ -235,7 +235,17 @@
    "ink_side": "untested here; needs official ink labels mapped into crop coordinates plus spacing-modulated sampling (external reviewers: 12-48 h single-V100 budget)",
    "my_read": "partially correct: right that a full thermodynamic inversion is out of budget, wrong to treat it as irrelevant to ink quality"
   },
-  "physics_prior_ink_gate": "hypothesis 12 closed (infeasible): label-substitute band prior needs a sheet estimate accurate to 2 vox, measured error is 11-26 vox"
+  "physics_prior_ink_gate": "hypothesis 12 closed (infeasible): label-substitute band prior needs a sheet estimate accurate to 2 vox, measured error is 11-26 vox",
+  "physics_prior_ink": {
+   "closed": [
+    "zero-shot band substitution (12a)",
+    "registration fix recovers AUROC (12c)"
+   ],
+   "open": [
+    "dedicated sheet-height head in the ink window contract, judged at within-5 >= 0.70 (12b)"
+   ],
+   "note": "frozen release weights give ink AUROC 0.158-0.837 across five unseen scrolls; that spread is a reportable fact, not a performance claim"
+  }
  },
  "provenance": {
   "training_pool_scrolls": 13,
@@ -656,48 +666,66 @@
    "reading": "observed circular concentration equals the shuffled-d control (R67 R 0.193 vs 0.192), so concentration comes from integer-quantised residuals, not from d; degenerate lattice hypothesis, no support"
   },
   "physics_prior_ink_gate": {
-   "date": "2026-12-30",
-   "question": "can a CT-only sheet estimate place the +-2 vox supervision band closely enough to substitute for labels in unlabelled columns?",
+   "updated": "2026-12-30 rev2",
+   "scope_fix": "v1 closed the general mechanism; v2 closes only the zero-shot substitution path (12a) and the registration-fix sub-strategy (12c); 12b (dedicated sheet head) stays open",
    "label_mapping": {
-    "already_exists": true,
-    "where": "outputs/3dink_train_20261224/stage2_multiscroll_data/scripts/build_npz_native.py (label_canvas_ratio=s9/s2, projection along mesh normals)",
+    "where": "stage2_multiscroll_data/scripts/build_npz_native.py",
     "half_thickness_vox": 2.0,
-    "note_lines": "45, 341-345",
-    "patch_fields": [
-     "image(80,128,128,uint8)",
-     "inklabels",
-     "supervision_mask",
-     "validation_mask",
-     "meta"
-    ]
+    "approx_um": 19,
+    "note": "official 2D ink/supervision/validation canvases projected along mesh normals into 80x128x128 windows; the mapping already existed"
    },
-   "estimator": "run4 step9000 EMA surface height model applied to ink patches (scroll absent from training pool)",
-   "scroll": "PHerc0841B",
-   "patches": 8,
-   "rescale_note": "training target is hm/(S-1), so z = pred*(Z-1); comparing raw pred (0..1) with band centroids in voxels was an error in the first attempt",
-   "results": {
-    "nearest_sheet_mae_vox": 10.96,
-    "nearest_sheet_within2": 0.239,
-    "nearest_sheet_median_vox": 9.2,
-    "band_thickness_median_vox": 8.0,
-    "single_sheet_centroid_mae_vox": 25.72,
-    "pred_range_vox": [
-     19.3,
-     70.0
+   "tolerance_curve_5_unseen_scrolls": {
+    "model": "run4 step9000 EMA, zero-shot; none of the five scrolls is in its training pool",
+    "within2_range": [
+     0.167,
+     0.354
     ],
-    "band_range_vox": [
-     0.0,
-     79.0
-    ]
+    "within5_range": [
+     0.25,
+     0.467
+    ],
+    "within10_range": [
+     0.386,
+     0.618
+    ],
+    "within20_range": [
+     0.6,
+     0.841
+    ],
+    "note": "no scroll passes 50% at +-5 vox, so hard-band substitution (12a) is closed; usable line for 12b is within-5 >= 0.70"
    },
-   "gate_tolerance_vox": 2.0,
-   "verdict": "INFEASIBLE at current sheet-estimation accuracy: best-case (nearest sheet) 11 vox is 5.5x the band half-thickness, single-sheet centroid 26 vox is 13x. A band prior placed there is mis-placed supervision, not signal.",
-   "not_refuted": "the mechanism (sheet localisation reduces cross-layer ink false positives) is untouched; only the label-substitute path fails",
-   "reopen_precondition": "a sheet estimator reaching >=60% within-2 vox on ink windows",
-   "companion": {
-    "diag22_gradient_ridge_auc": 0.249,
-    "shuffled_control_auc": 0.424,
-    "note": "|grad| ridges are not the sheet surface"
+   "ink_auroc_cross_scroll_release_weights": {
+    "PHerc0139": 0.7112,
+    "PHerc0500P2": 0.7292,
+    "PHerc0814": 0.2554,
+    "PHerc0841B": null,
+    "PHerc1667": 0.3087
+   },
+   "ink_auroc_range": [
+    0.158,
+    0.837
+   ],
+   "figures": {
+    "dir": "outputs/round150-20261226/sB_ink_fig",
+    "n_png": 10,
+    "weights_sha256": "a3986efb473364251af075bbcfa1a982a21a08106d7a5d48b9e954dfeca1a433"
+   },
+   "control_subset_null": "right-sheet-restricted AUROC 0.615-0.942 is NOT citable: size-matched random-column null is 0.393-0.724",
+   "control_oracle_z_shift": {
+    "easy_scrolls_global_to_oracle": {
+     "0.837": 0.893,
+     "0.809": 0.882
+    },
+    "hard_scrolls_ceiling": [
+     0.322,
+     0.438,
+     0.579
+    ],
+    "median_offset_shift_hurts": {
+     "0.837": 0.581,
+     "0.809": 0.421
+    },
+    "reading": "the hard scrolls stay below usable even with a free +-12 vox shift, and shifting by the median offset makes the easy scrolls worse: the failure is not registration"
    }
   }
  },
@@ -731,5 +759,29 @@
    "why": "an external reviewer flagged that 0.4106 (run5 within-3) appeared to beat 0.2940 (run4 height_within-3); they are different metrics measured on the same weights"
   }
  ],
- "hypotheses_closed_count": 12
+ "hypotheses_closed_count": 12,
+ "hypotheses_ledger": {
+  "count_closed_items": 12,
+  "item_12": {
+   "id": 12,
+   "topic": "ink-side sheet prior",
+   "closed": [
+    {
+     "id": "12a",
+     "body": "zero-shot substitution of the sheet band by the run4 height head (five unseen scrolls, within-2 <= 0.354)"
+    },
+    {
+     "id": "12c",
+     "body": "a registration / sheet-identity fix recovers ink AUROC (oracle z-shift ceiling 0.32-0.58 on the two hard scrolls)"
+    }
+   ],
+   "open": [
+    {
+     "id": "12b",
+     "body": "dedicated sheet-height head trained in the ink window contract, judged at within-5 >= 0.70"
+    }
+   ]
+  },
+  "note": "12 was reported closed as a whole on 2026-12-30 rev1; rev2 splits it into 12a/12c (closed) and 12b (open) after the criticism that a zero-shot task-mismatched model cannot close the general mechanism"
+ }
 }

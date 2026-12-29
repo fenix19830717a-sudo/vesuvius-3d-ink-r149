@@ -1,0 +1,51 @@
+{
+ "kind": "surface_error_vs_label_geometry",
+ "date": "2026-12-30",
+ "model": "hreg_run4_eval_9000.json (step 5000 EMA, run4)",
+ "eval_set": "stage8_surface_external_eval (r67 PHerc. 0500P2, r68 PHerc. 0841B; holdout FORBIDDEN)",
+ "method": "join per-crop run4 metrics with per-crop image/label statistics; Pearson correlations over 60 crops",
+ "correlations": {
+  "img_mad": {
+   "corr_within3": 0.045,
+   "corr_mae": 0.034
+  },
+  "img_gmag": {
+   "corr_within3": -0.102,
+   "corr_mae": 0.183
+  },
+  "img_valid_frac": {
+   "corr_within3": 0.834,
+   "corr_mae": -0.784
+  },
+  "img_h_std": {
+   "corr_within3": -0.791,
+   "corr_mae": 0.82
+  },
+  "img_h_range": {
+   "corr_within3": -0.75,
+   "corr_mae": 0.769
+  }
+ },
+ "per_scroll": {
+  "r67": {
+   "n": 30,
+   "height_within3": 0.677,
+   "height_mae": 2.514,
+   "img_mad": 28.63,
+   "img_gmag": 19.34,
+   "valid_frac": 0.246,
+   "height_std": 4.12
+  },
+  "r68": {
+   "n": 30,
+   "height_within3": 0.294,
+   "height_mae": 6.143,
+   "img_mad": 30.57,
+   "img_gmag": 20.94,
+   "valid_frac": 0.09,
+   "height_std": 7.38
+  }
+ },
+ "conclusion": "Cross-scroll error tracks LABEL GEOMETRY, not texture: within-3 correlates +0.83 with label-valid fraction and -0.79 with height-field spread, while image MAD / gradient magnitude correlate ~0 (+0.05 / -0.10). Per-crop median/MAD normalization already removes global intensity/contrast shift, so photometric augmentation (run5) could not help. r68 has 3.6x sparser valid cells and 1.8x larger height spread, i.e. a near-vertical/folded surface where the single-valued height field is ill-posed.",
+ "next_direction": "Change the label representation (multi-valued column / surface-with-folds) or add scale/uncertainty prediction, instead of further photometric augmentation."
+}

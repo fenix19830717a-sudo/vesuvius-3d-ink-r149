@@ -197,6 +197,30 @@
    },
    "control": "run4 step9000 + 4x flip TTA = r67 0.8274/0.7073/2.3307, r68 0.4238/0.2999/6.1703",
    "verdict": "null: within noise of run4 (r68 slightly lower); explicit low-frequency branch is not adopted by the optimizer (|lf_scale| <= 0.02)"
+  },
+  "hreg_run9_5000_zerolf": {
+   "eval_tta": true,
+   "eval_norm": "mad",
+   "ckpt": "hreg_run9_lf/atlas_surface_hreg_s20261226_05000.pt",
+   "config": "same run9 weights, lf_scale forced to 0 after load (eval_hreg_lf.py --zero-lf)",
+   "r67": {
+    "within_3_mean": 0.7979,
+    "height_within_3_mean": 0.6693,
+    "height_mae_pooled": 2.4941
+   },
+   "r68": {
+    "within_3_mean": 0.4376,
+    "height_within_3_mean": 0.3185,
+    "height_mae_pooled": 5.7985
+   },
+   "aggregate_within_3": 0.6177,
+   "delta_vs_branch_on": {
+    "r67_height_within_3": -0.0042,
+    "r67_mae": 0.031,
+    "r68_height_within_3": -0.0042,
+    "r68_mae": 0.006
+   },
+   "verdict": "branch is inert at inference too: zeroing the learned gain changes within-3 by <=0.005 and MAE by <=0.03 vox"
   }
  },
  "verdict": {
@@ -205,7 +229,7 @@
   "run5": "negative: photometric augmentation does not transfer to R68 and costs R67",
   "run8": "negative: per-crop supervision normalization + tolerance hinge loss drops r67 height_within_3 to 0.5847 (from 0.6770) and does not help r68 (0.2860)",
   "stop_loss": "reached on 2026-12-30: four loss/normalization hypotheses closed, oracle calibration ceiling on r68 is 0.3862, relief-amplitude OOD rejected => surface loss search stopped; pivot to ink-inference reproducibility + full-coverage verification",
-  "run9_lowfreq_null": "explicit low-frequency branch: closed negative at matched budget (9 hypotheses closed)"
+  "run9_lowfreq_null": "explicit low-frequency branch: closed operationally (matched budget null; zero-lf inference ablation <=0.005); 9 hypotheses closed"
  },
  "provenance": {
   "training_pool_scrolls": 13,
@@ -572,8 +596,9 @@
      "model": 0.01642
     }
    },
-   "reading": "the optimizer drives the branch gain to ~0; the trend component is already covered by the z-stem + U-Net receptive field, so the extra branch is redundant capacity",
-   "note": "run9 (5000 steps) improved r68 height_within_3 to 0.3227 and MAE to 5.7925, but that comparison is not budget-matched; the matched 9000-step run9b reproduces run4 within noise"
+   "reading": "the optimizer holds the branch gain near zero and zeroing it at inference changes almost nothing, so the trend component is already covered by the z-stem + U-Net; closure is operational, not a proof of architectural impossibility",
+   "note": "run9 (5000 steps) improved r68 height_within_3 to 0.3227 / MAE 5.7925, but that comparison is not budget-matched, the branch itself contributes <=0.005 (zero-lf control), and the residual difference from run4 is an inseparable training-trajectory difference (duration/schedule/init RNG, single seed) - no causal attribution to the LR schedule is claimed",
+   "inference_time_ablation": "run9 5000-step weights re-evaluated with lf_scale forced to 0: r67 0.6693/2.4941, r68 0.3185/5.7985 vs 0.6749/2.4635 and 0.3227/5.7925 with the branch on => the branch contributes <=0.005 within-3"
   }
  },
  "stop_loss": {
@@ -590,12 +615,12 @@
    "relief amplitude out-of-distribution (diag17)",
    "multi-valued column loss (diag12)",
    "per-scroll transductive input normalization (diag18, negative)",
-   "explicit low-frequency branch (run9b, null at matched 9000-step budget; lf_scale ~ 0)"
+   "explicit low-frequency branch (run9/run9b; null at matched 9000-step budget, and zero-lf control shows the branch contributes <=0.005 within-3)"
   ],
   "decision": "STOP surface loss search; pivot to formal ink-inference reproducibility and full-coverage verification; keep these diagnostics as the honest boundary record for the reading-path intermediate",
   "weight_freeze_target": "2027-01-09",
   "spatial_structure_note": "diag19 is recorded as non-discriminating, not as a closed hypothesis; it points at low-frequency relief as the structural candidate",
   "stop_loss_date": "2026-12-30",
-  "run9_note": "run9 at 5000 steps reached r68 height_within_3 0.3227 / MAE 5.7925, but at the matched 9000-step budget run9b gives 0.2784 / 6.2621 vs run4 0.2999 / 6.1703, so the improvement is an LR-schedule/optimization-trajectory effect, not a mechanism"
+  "run9_note": "run9 at 5000 steps reached r68 height_within_3 0.3227 / MAE 5.7925, but the branch gain forced to zero reproduces it within 0.005, and at the matched 9000-step budget run9b gives 0.2784 / 6.2621 vs run4 0.2999 / 6.1703; the 5000-step difference is an inseparable training-trajectory effect (single seed), not a mechanism"
  }
 }

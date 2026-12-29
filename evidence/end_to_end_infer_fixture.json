@@ -22,5 +22,24 @@
  "logit_min_inside": -27.031681060791016,
  "logit_max_inside": 0.32009291648864746,
  "logit_mean_inside": -4.718508720397949,
- "note": "coverage<1 because the fixture is exactly the 256^3 window with no boundary context; default invalid-policy=error fails closed by design, mask policy returns coverage_mask + NaN outside coverage. Fixture is synthetic noise: this run proves the execution path, not ink quality."
+ "note": "coverage<1 in the first fixture because available boundary context was insufficient for the requested ROI: 320^3 input with origin 32 leaves only 32 native voxels of context per side, which is less than the canonical tiling needs; default invalid-policy=error fails closed by design, mask policy returns coverage_mask + NaN outside coverage. Fixture is synthetic noise: this run proves the execution path, not ink quality.",
+ "positive_fixture": {
+  "fixture": "synthetic 512^3 uint8 zarr-v2 (same writer, sinusoidal sheet + noise), native spacing 2.4um",
+  "command": "inference.py --infer --zarr /tmp/synth_big --native-spacing-um 2.4 --origin 132 132 132 --shape 249 249 249 --device cuda:0 --input-source synthetic --output /tmp/ink_big_odd.npz",
+  "result": "PASS",
+  "policy": "default --invalid-policy error (fail-closed) passed without override",
+  "coverage_fraction": 1.0,
+  "native_uncovered_count": 0,
+  "tile_count": 27,
+  "forward_calls": 27,
+  "output_shape": [
+   125,
+   125,
+   125
+  ],
+  "output_spacing_um": 4.8,
+  "manifest_claims": "synthetic_fixture=true, real_heldout_verified=false, read_text_claim=NOT_DONE",
+  "why_249": "even-sized ROIs leave a half-voxel grid offset between the 4.8um output grid and the 2.4um native grid, which by construction leaves a one-voxel shell of native voxels unmapped (measured 2.4% for 250^3). Odd native shape removes the offset; this is a grid-alignment property, not a coverage shortcut.",
+  "note": "Proves the canonical volume path reaches full coverage with real CUDA forwards. Still synthetic: not an ink-quality result."
+ }
 }

@@ -327,3 +327,58 @@ run4 step9000 EMA + 平面两轴 4 组翻转平均：
 | 7 | 起伏幅度分布外（OOD） | 否（r68 ≈ p19，81% 训练 crop 起伏更大） | diag17 |
 | 8 | 逐卷归一化（transductive） | 否（r68 0.2856/0.2883） | diag18 |
 | — | 空间波长超出感受野 | 未判定（diag19 样本偏短，不能比较）；但确认起伏由 >115 µm 超低频主导 | diag19 |
+
+## 7. 2026-12-30 第四次更新：显式低频分支（run9）—— 第 9 条假设闭合（空结果）
+
+### 7.1 假设与实现
+
+`diag19` 确认起伏由 >48 体素（≈115 µm）超低频主导，`diag16` 显示模型把 R68 起伏压平约 2×，因此最后一条可测假设是：把低频趋势显式交给一个分支，让主网络只承担局部结构。
+
+脚本 `train_surface_hreg_lowfreq.py`（在 `train_surface_hreg.py` 上打补丁，新增 `HRegLF`）：
+
+- `zz = x.mean(dim=3)`（沿 height 轴塌陷）→ `avg_pool2d(4)` → 3 层 2D conv → `interpolate` 回全分辨率；
+- 输出 = `base + lf_scale * h`，`lf_scale` 初始化为 **0**（step 0 与 run4 逐位一致），由梯度自行决定是否使用该分支。
+
+评测端 `eval_hreg_lf.py`（自包含 HReg / HRegLF 定义，指标代码与 `eval_hreg.py` 同源；`--tta all` = 4 组翻转平均）。
+
+### 7.2 结果（同一配方 `--sizes 80,128 --max-items 900 --lr 6e-4 --batch-size 2`、seed 20261226、TTA ×4、norm mad）
+
+| 运行 | steps | r67 point w3 | r67 h w3 | r67 MAE | r68 point w3 | r68 h w3 | r68 MAE | all point w3 |
+|---|---|---|---|---|---|---|---|---|
+| run4（无分支，基线） | 9000 | 0.8274 | 0.7073 | 2.331 | 0.4238 | 0.2999 | 6.170 | 0.6256 |
+| run9（低频分支） | 5000 | 0.8013 | 0.6749 | 2.464 | 0.4406 | 0.3227 | 5.792 | 0.6209 |
+| run9b（低频分支） | 9000 | 0.8263 | 0.7096 | 2.330 | 0.4114 | 0.2784 | 6.262 | 0.6189 |
+
+学到的趋势增益 `lf_scale`：5000 步 EMA **−0.0095** / model −0.0109；9000 步 EMA **+0.0160** / model +0.0164。
+
+### 7.3 结论（空结果，照实写）
+
+1. **训练后 `lf_scale` 仍 ≈ 0（|·| ≤ 0.02）**：优化器几乎完全关闭了显式趋势分支 —— 该分支在梯度下「可选但不被采用」。
+2. **同预算对照（9000 步）**：run9b 与 run4 四列指标都在噪声内（r67 point 0.8263 vs 0.8274；h 0.7096 vs 0.7073；r68 point 0.4114 vs 0.4238 略低；MAE 6.262 vs 6.170）。
+3. 由此，5000 步 run9 在 r68 上的改善（h w3 0.2999→0.3227、MAE 6.170→5.792）**归因于 5000 步 LR 日程 / 优化轨迹差异，不是低频分支机制**——跨预算比较不能作为机制证据。
+4. 「显式低频分支」作为**第 9 条假设闭合为否**：低频起伏已被主干（z-stem + U-Net）覆盖到同等程度，额外分支是冗余参数而非缺失容量。与 `diag19` 一致。
+5. 止损规则保持不变（r68 未达 0.35 且 run9b 未守住更低 MAE）；本轮不再开新训练。
+
+### 7.4 复现命令
+
+```bash
+cd /mnt/win/vesuvius/outputs/round150-20261226/sB_surface
+unset LD_LIBRARY_PATH CUDA_HOME; export USE_CUDNN=0 OMP_NUM_THREADS=8
+/mnt/win/vesuvius/.venv/bin/python -B train_surface_hreg_lowfreq.py \
+  --include-dirs /mnt/win/vesuvius/outputs/3dink_train_20261224/stage8_atlas_expanded \
+                 /mnt/win/vesuvius/outputs/3dink_train_20261224/stage8_atlas_data \
+  --out-dir hreg_run9b_lf --steps 9000 --lr 6e-4 --batch-size 2 \
+  --sizes 80,128 --max-items 900 --save-every 3000
+
+/mnt/win/vesuvius/.venv/bin/python -B eval_hreg_lf.py \
+  --ckpt hreg_run9b_lf/atlas_surface_hreg_s20261226_09000.pt \
+  --out hreg_run9b_eval_9000_tta.json --norm mad --tta all
+```
+
+### 7.5 假设清单（累计 9 条）
+
+| # | 假设 | 结果 | 证据 |
+|---|---|---|---|
+| 9 | 显式低频分支（可学习趋势增益） | 否（`lf_scale`≈0；同预算与 run4 无差异） | run9 / run9b / §7.2 |
+
+边界：仍是 DEV 证据（公开标注 crop 上训练与外部卷评测），无保留区读字、无字母检测、无全卷推理、无官方评测。

@@ -229,7 +229,12 @@
   "run5": "negative: photometric augmentation does not transfer to R68 and costs R67",
   "run8": "negative: per-crop supervision normalization + tolerance hinge loss drops r67 height_within_3 to 0.5847 (from 0.6770) and does not help r68 (0.2860)",
   "stop_loss": "reached on 2026-12-30: four loss/normalization hypotheses closed, oracle calibration ceiling on r68 is 0.3862, relief-amplitude OOD rejected => surface loss search stopped; pivot to ink-inference reproducibility + full-coverage verification",
-  "run9_lowfreq_null": "explicit low-frequency branch: closed operationally (matched budget null; zero-lf inference ablation <=0.005); 9 hypotheses closed"
+  "run9_lowfreq_null": "explicit low-frequency branch: closed operationally (matched budget null; zero-lf inference ablation <=0.005); 9 hypotheses closed",
+  "physics_prior_proxies": {
+   "surface_side": "no measurable support this season: d(x) is error-orthogonal and the lattice phase is indistinguishable from its shuffled control",
+   "ink_side": "untested here; needs official ink labels mapped into crop coordinates plus spacing-modulated sampling (external reviewers: 12-48 h single-V100 budget)",
+   "my_read": "partially correct: right that a full thermodynamic inversion is out of budget, wrong to treat it as irrelevant to ink quality"
+  }
  },
  "provenance": {
   "training_pool_scrolls": 13,
@@ -580,7 +585,7 @@
    },
    "verdict": "NOT A DISCRIMINATOR: the e-folding-lag table covers only the minority of axis estimates that decay within 48 voxels (pool 60/1200, r67 12/60, r68 2/60), so tabulated lags are biased short and cannot compare scrolls. The counts themselves are the finding: relief is dominated by structure with a correlation length longer than 48 voxels (~115 um) in essentially every scroll, which is consistent with diag16 s 2x relief flattening."
   },
-  "hypotheses_closed_count": 9,
+  "hypotheses_closed_count": 11,
   "next_direction": "explicit low-frequency modelling (detrended residual target or a low-resolution/global-pooling branch), NOT tested and NOT started under the stop-loss rule; recorded as the next opening",
   "lowfreq_branch_scale": {
    "script": "train_surface_hreg_lowfreq.py / eval_hreg_lf.py",
@@ -599,6 +604,55 @@
    "reading": "the optimizer holds the branch gain near zero and zeroing it at inference changes almost nothing, so the trend component is already covered by the z-stem + U-Net; closure is operational, not a proof of architectural impossibility",
    "note": "run9 (5000 steps) improved r68 height_within_3 to 0.3227 / MAE 5.7925, but that comparison is not budget-matched, the branch itself contributes <=0.005 (zero-lf control), and the residual difference from run4 is an inseparable training-trajectory difference (duration/schedule/init RNG, single seed) - no causal attribution to the LR schedule is claimed",
    "inference_time_ablation": "run9 5000-step weights re-evaluated with lf_scale forced to 0: r67 0.6693/2.4941, r68 0.3185/5.7985 vs 0.6749/2.4635 and 0.3227/5.7925 with the branch on => the branch contributes <=0.005 within-3"
+  },
+  "layer_spacing_proxy_run4_step9000_ema": {
+   "kind": "layer_spacing_proxy",
+   "signal": "first autocorrelation peak lag along height axis (voxels), stride 3 subsample",
+   "r67": {
+    "n_crop": 30,
+    "n_cells": 76274,
+    "spearman_mean": -0.010604915071599047,
+    "spearman_median": 0.023216731884780024,
+    "within3_pooled": 0.6838109971943257,
+    "d_median": 8.0,
+    "mean_err": 2.4577708986892857,
+    "auc_err_gt3_mean": 0.4952010587118627
+   },
+   "r68": {
+    "n_crop": 30,
+    "n_cells": 28016,
+    "spearman_mean": 0.02068824870863348,
+    "spearman_median": 0.039271948239285814,
+    "within3_pooled": 0.2883709308966305,
+    "d_median": 9.0,
+    "mean_err": 6.268873735607045,
+    "auc_err_gt3_mean": 0.497161388855073
+   },
+   "reading": "d(x) is ~orthogonal to per-cell error (AUC ~0.50 on both scrolls); using it to bound a height search has no measurable expected gain on this data"
+  },
+  "lattice_phase_proxy_run4_step9000_ema": {
+   "kind": "lattice_phase_test",
+   "question": "is (gt-pred) phase-locked to local layer spacing d, i.e. gt ~ pred + m*d?",
+   "r67": {
+    "n_crop": 30,
+    "n_cells": 313344,
+    "R_mean": 0.19343534131288811,
+    "R_shuffled_mean": 0.19195539361495742,
+    "rayleigh_Z_mean": 576.9859969221455,
+    "frac_abs_r_le3_pooled": 0.6676435603127273,
+    "d_median": 8.0
+   },
+   "r68": {
+    "n_crop": 30,
+    "n_cells": 313344,
+    "R_mean": 0.07780283179003208,
+    "R_shuffled_mean": 0.0699889480806788,
+    "rayleigh_Z_mean": 102.65535709595598,
+    "frac_abs_r_le3_pooled": 0.2937447102777767,
+    "d_median": 9.0
+   },
+   "negative_control": "d shuffled per cell, 50 permutations",
+   "reading": "observed circular concentration equals the shuffled-d control (R67 R 0.193 vs 0.192), so concentration comes from integer-quantised residuals, not from d; degenerate lattice hypothesis, no support"
   }
  },
  "stop_loss": {
@@ -622,5 +676,13 @@
   "spatial_structure_note": "diag19 is recorded as non-discriminating, not as a closed hypothesis; it points at low-frequency relief as the structural candidate",
   "stop_loss_date": "2026-12-30",
   "run9_note": "run9 at 5000 steps reached r68 height_within_3 0.3227 / MAE 5.7925, but the branch gain forced to zero reproduces it within 0.005, and at the matched 9000-step budget run9b gives 0.2784 / 6.2621 vs run4 0.2999 / 6.1703; the 5000-step difference is an inseparable training-trajectory effect (single seed), not a mechanism"
- }
+ },
+ "corrections": [
+  {
+   "date": "2026-12-30",
+   "what": "table in section 4.1 mixed metric conventions: run4 row reported height_within-3 while later rows reported within-3",
+   "fix": "tables now carry both columns explicitly (within-3 and height_within-3) for every run; conclusion direction unchanged",
+   "why": "an external reviewer flagged that 0.4106 (run5 within-3) appeared to beat 0.2940 (run4 height_within-3); they are different metrics measured on the same weights"
+  }
+ ]
 }

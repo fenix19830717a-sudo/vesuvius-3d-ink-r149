@@ -1,0 +1,26 @@
+{
+ "kind": "end_to_end_infer_fixture",
+ "date": "2026-12-30",
+ "device": "cuda:0 (Tesla V100-PCIE-32GB)",
+ "fixture": "synthetic 320^3 uint8 zarr-v2 (nested / separator, uncompressed), native spacing 2.4um",
+ "command": "inference.py --infer --zarr /tmp/synth_level0 --native-spacing-um 2.4 --origin 32 32 32 --shape 256 256 256 --device cuda:0 --invalid-policy mask --output /tmp/ink_synth.npz",
+ "result": "PASS",
+ "tile_count": 27,
+ "forward_calls": 27,
+ "coverage_fraction": 0.4487953186035156,
+ "logits_shape": [
+  128,
+  128,
+  128
+ ],
+ "mapped_native_logits_shape": [
+  256,
+  256,
+  256
+ ],
+ "finite_fraction_inside_coverage": 1.0,
+ "logit_min_inside": -27.031681060791016,
+ "logit_max_inside": 0.32009291648864746,
+ "logit_mean_inside": -4.718508720397949,
+ "note": "coverage<1 because the fixture is exactly the 256^3 window with no boundary context; default invalid-policy=error fails closed by design, mask policy returns coverage_mask + NaN outside coverage. Fixture is synthetic noise: this run proves the execution path, not ink quality."
+}

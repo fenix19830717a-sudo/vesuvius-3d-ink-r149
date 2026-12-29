@@ -727,6 +727,128 @@
     },
     "reading": "the hard scrolls stay below usable even with a free +-12 vox shift, and shifting by the median offset makes the easy scrolls worse: the failure is not registration"
    }
+  },
+  "mechanism_measurements_20261230": {
+   "question": "is the lamina visible in CT, can a non-learned detector place it, and can raw intensity separate ink?",
+   "root": "stage2_multiscroll_data (4 scrolls with >=200 ink voxels in first 3 patches)",
+   "lamina_contrast_diag27": {
+    "metric": "median over columns of (mean intensity at ink centroid band minus column median)/column std; percentile of that band inside its own column",
+    "PHerc.0139": {
+     "contrast_over_colstd": 0.491,
+     "frac_extreme_pct": 0.299,
+     "pct_median": 0.638
+    },
+    "PHerc.0500P2": {
+     "contrast_over_colstd": 0.576,
+     "frac_extreme_pct": 0.259,
+     "pct_median": 0.65
+    },
+    "PHerc.0814": {
+     "contrast_over_colstd": 0.077,
+     "frac_extreme_pct": 0.207,
+     "pct_median": 0.525
+    },
+    "PHerc.1667": {
+     "contrast_over_colstd": 1.442,
+     "frac_extreme_pct": 0.557,
+     "pct_median": 0.854
+    }
+   },
+   "hessian_sheetness_diag26": {
+    "method": "Frangi plate response, sigma 1.5/3.0, score=|l3|*exp(-(|l2|/|l3|)^2/2a^2), a=0.5; per column argmax z; no learning",
+    "PHerc.0139": {
+     "best_within5": 0.443,
+     "mae_range": [
+      15.6,
+      38.7
+     ]
+    },
+    "PHerc.0500P2": {
+     "best_within5": 0.208,
+     "mae_range": [
+      21.4,
+      25.3
+     ]
+    },
+    "PHerc.0814": {
+     "best_within5": 0.223,
+     "mae_range": [
+      29.6,
+      30.8
+     ]
+    },
+    "PHerc.1667": {
+     "best_within5": 0.458,
+     "mae_range": [
+      14.1,
+      18.5
+     ]
+    },
+    "verdict": "weaker than the zero-shot height head (0.250-0.467) and far below the 0.70 usability line; ranking follows lamina contrast, not ink performance"
+   },
+   "raw_intensity_ink_diag28": {
+    "metric": "AUC of normalised voxel intensity alone for ink vs non-ink inside supervision; d-prime",
+    "per_patch_auc_range": [
+     0.407,
+     0.618
+    ],
+    "per_patch_dprime_range": [
+     -0.321,
+     0.569
+    ],
+    "PHerc.0139": {
+     "raw": [
+      0.618,
+      0.5
+     ],
+     "model": [
+      0.837,
+      0.585
+     ]
+    },
+    "PHerc.0500P2": {
+     "raw": [
+      0.462,
+      0.407
+     ],
+     "model": [
+      0.809,
+      0.649
+     ]
+    },
+    "PHerc.0814": {
+     "raw": [
+      0.438,
+      0.525
+     ],
+     "model": [
+      0.158,
+      0.353
+     ]
+    },
+    "PHerc.1667": {
+     "raw": [
+      0.562,
+      0.582
+     ],
+     "model": [
+      0.437,
+      0.181
+     ]
+    }
+   },
+   "reading": [
+    "single-voxel intensity carries no ink information (AUC~0.5, d-prime~0); the model reaches 0.81-0.84 on 0139/0500P2 from mesoscale texture, so 3D context is necessary, not decorative",
+    "lamina ridge strength does not predict ink AUROC (1667 strongest ridge 1.442 yet model 0.309; 0814 weakest 0.077 yet 0.255), so locating the sheet first does not imply readability",
+    "on PHerc.0814 the model falls below chance (0.158) while raw intensity is 0.438: the failure is signed (domain shift), not a noise floor",
+    "consequence: hypothesis 12b is restated - the useful prior is resampling/unwarping along the sheet, not a hard height band that crops context away; this is why 12a failed on formulation, not merely on accuracy"
+   ],
+   "hypothesis_13": {
+    "statement": "local sheet-normal realignment resampling improves frozen-weight ink AUROC",
+    "test": "zero-training resampling + forward on the 4 scrolls x 2 patches",
+    "pre_registered_falsifier": "mean AUROC gain < 0.02 across scrolls, or any scroll drops > 0.05",
+    "budget_hours": "1-2"
+   }
   }
  },
  "stop_loss": {
@@ -782,6 +904,11 @@
     }
    ]
   },
-  "note": "12 was reported closed as a whole on 2026-12-30 rev1; rev2 splits it into 12a/12c (closed) and 12b (open) after the criticism that a zero-shot task-mismatched model cannot close the general mechanism"
+  "note": "12 was reported closed as a whole on 2026-12-30 rev1; rev2 splits it into 12a/12c (closed) and 12b (open) after the criticism that a zero-shot task-mismatched model cannot close the general mechanism",
+  "item_13": {
+   "status": "open",
+   "probe": "resample along sheet normal",
+   "falsifier": "mean gain <0.02 or any scroll -0.05"
+  }
  }
 }

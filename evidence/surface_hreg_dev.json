@@ -848,6 +848,34 @@
     "test": "zero-training resampling + forward on the 4 scrolls x 2 patches",
     "pre_registered_falsifier": "mean AUROC gain < 0.02 across scrolls, or any scroll drops > 0.05",
     "budget_hours": "1-2"
+   },
+   "h13_probes": {
+    "diag29_global_plane_unwarp": {
+     "delta_auroc": {
+      "PHerc.0139": 0.015,
+      "PHerc.0500P2": -0.216,
+      "PHerc.0814": -0.178,
+      "PHerc.1667": -0.078
+     },
+     "mean": -0.114,
+     "status": "INVALID probe - fitted slopes |a| 0.42-2.27 vox/vox (23-66 deg) mean the plane tracked multiple ink layers, not one lamina; does not test hypothesis 13"
+    },
+    "diag29b_singlelayer_plane": {
+     "result": "all 8 patches rejected (slope >0.35 or <200 single-layer columns)",
+     "n_single_columns_range": [
+      0,
+      405
+     ],
+     "median_plane_residual_vox": [
+      0.45,
+      1.45
+     ],
+     "reading": [
+      "the ink-bearing sheet is not a plane at the 80x128x128 window scale; global affine unwarp is not a valid implementation of hypothesis 13",
+      "several patches have zero single-layer columns: every ink column spans >3 vox in z, i.e. ink voxels cross two layers under the 2-vox half-thickness contract -> column-level layer ambiguity, consistent with 12c",
+      "next step is 12b (per-column height head trained on official surface fields in the 80-z window contract), evaluated on the single-layer column subset where geometry is well defined"
+     ]
+    }
    }
   }
  },

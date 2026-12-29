@@ -483,3 +483,38 @@ cd outputs/round150-20261226/sB_surface
 python diag20_layer_spacing.py   # 需 /tmp/run4_hh_dump.npz（run4 step9000 EMA 高度场 dump）
 python diag21_lattice_phase.py   # 同上；输出 /tmp/diag20.json、/tmp/diag21.json
 ```
+
+## 10. 墨迹侧物理先验可行性闸门（2026-12-30，判「不可行」）
+
+§9.3 留的唯一未否证段是「墨迹侧层距/纸面先验」。它只在**没有标签的列**才有意义——那里要用 CT 单通道估计纸面位置，再沿该位置放一条 ±2 vox 的薄带当监督。所以第一个问题不是「损失怎么写」，而是「CT 单通道能不能把纸面放准到 2 vox 以内」。这一节测的是后者，不是增益。
+
+### 10.1 方法
+
+- 标签映射**已存在，不需新建**：`stage2_multiscroll_data/scripts/build_npz_native.py` 把官方 2D ink / supervision / validation canvas 按 `label_canvas_ratio = s9/s2` 采样、沿 mesh 法向投影到 80x128x128 窗口，`HALF_THICKNESS = 2.0`（≈19 µm，行 45）；`label_method` 说明在行 341–345。产物 patch 字段：`image(80,128,128,uint8) / inklabels / supervision_mask / validation_mask / meta`。
+- 闸门脚本 `diag23c_sheet_band_refined.py`：把 run4 step9000 EMA（表面高度场模型，训练池不含 PHerc. 0841B）跑在这些 ink patch 上，预测高度按训练目标约定反归一化（训练目标 `t = hm/(S-1)`，故 `z = pred*(Z-1)`），逐列量三个量：(a) 到**最近** supervision 体素的距离（是否命中任意纸层）；(b) 带厚 ≤4 vox（单层列）上的**质心**误差（无偏目标）；(c) 全场质心误差（**混杂**，多层层叠时质心不是纸面，仅作对照）。
+
+### 10.2 结果（PHerc. 0841B，8 patch）
+
+| 量 | 值 |
+|---|---|
+| 到最近纸层体素 距离 MAE | **10.96 vox** |
+| 到最近纸层体素 within-2 | **23.9%** |
+| 距离中位数 | 9.2 vox |
+| supervision 带厚中位数 | 8.0 vox（多层层叠） |
+| 单层列（厚 ≤4）质心 MAE | **25.72 vox** |
+
+闸门容差 = `HALF_THICKNESS = 2.0` vox（带半厚）。实测最优口径（最近层）也是 **11 vox**，是容差的 5.5 倍；单层列质心口径 **26 vox**，13 倍。预测区间被压缩到 19–70 vox，而实际纸面铺满 0–79 vox，即模型在 80 厚 ink 窗口上没有跟住纸面起伏。
+
+### 10.3 裁决
+
+- **墨迹侧物理先验 = 不可行（在当前纸面估计精度上）**：先验薄带要放在纸面上，而 CT 单通道给的纸面位置本身就偏 11–26 vox；这样注入的是**错位监督**，不是信号。第 12 条假设闭合（累计 12 条）。
+- 这不否定「纸层定位能降跨层墨迹误检」这一机制；它否定的是**用当前模型在无标签列替代标签**这条路。要重启，前提是先有一个在 ink 窗口上 within-2 ≥ 60% 的纸面估计器——那是另一个课题，不在本季预算内。
+- 顺带记录一个此前未写的事实：`|grad|` 脊线检测器**不能当纸层**（`diag22`：AUC 0.249，低于打乱的 0.424）。
+- 本文档不构成性能声明。
+
+复现：
+
+```bash
+cd outputs/round150-20261226/sB_surface
+python diag23_sheet_band_refined.py --patches 8   # 输出 /tmp/diag23c.json；约 40 s（含 import torch）
+```

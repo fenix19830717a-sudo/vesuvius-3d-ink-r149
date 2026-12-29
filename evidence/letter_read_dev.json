@@ -1,0 +1,143 @@
+{
+ "kind": "letter_read_dev_evidence",
+ "date": "2026-12-30",
+ "scope": "strict single-read benchmark, development scroll w018 (PHerc.1667) only",
+ "headline": "six regions reach at least 10 consecutive correctly read letters under a fixed configuration; NONE are on a prize-reserved scroll, so this is development-scroll evidence and not an attainment claim",
+ "reader": {
+  "node": "letters-v2-ccby-step026000.npz",
+  "location": "scrolls-kit letters cache",
+  "license": "CC-BY",
+  "provenance_note": "the artifact metadata (npz meta key) contains only architecture/alphabet/geometry (format linenet-v1, alphabet 25 letters, letter_px 16, band [1.1,1.15], stride 4) and does NOT disclose which scrolls it was trained on, so development-scroll results cannot be certified as held-out"
+ },
+ "protocol": {
+  "unit": "region = one text-column line box placed from the public transcription",
+  "metric": "reg30 = longest run of consecutive correctly read letters (case-folded, final-sigma normalized)",
+  "stability": "a region counts only if the hit persists across the fixed threshold domain and across seeds {1,2,3,7,42} wherever re-checked",
+  "config_grid": "variant {t2,nont2,L1t2,L1} x LETTER_PX 160-220 step 5 x DESKEW {3,6,10} x NULLS {0,4,8}",
+  "n_jobs": 936,
+  "n_csv": 717,
+  "n_rows": 59220
+ },
+ "regions": [
+  {
+   "id": "w018_c17_l6",
+   "truth": "\u03a9\u039d\u0395\u03a4\u0399\u03a4\u0395\u039f\u039d\u03a4\u03a1\u039f",
+   "letters": 12,
+   "best_reg30": 12,
+   "config": "variant=nont2, LETTER_PX=190, DESKEW=10, NULLS=0",
+   "thr_stable": "0.15-0.30",
+   "seeds": [
+    1,
+    2,
+    3,
+    7,
+    42
+   ],
+   "hit": "exact"
+  },
+  {
+   "id": "w018_c18_l3",
+   "truth": "\u0399\u039d\u039f\u03a5\u03a3\u0391\u039d\u039a\u0391\u0399\u03a0\u0395\u03a1\u0399\u0391\u03a5",
+   "letters": 18,
+   "best_reg30": 16,
+   "config": "variant=t2, LETTER_PX=190",
+   "thr_stable": "<=0.30",
+   "seeds": [
+    1,
+    2,
+    3,
+    7,
+    42
+   ],
+   "hit": "16/18 prefix"
+  },
+  {
+   "id": "w018_c18_l7",
+   "truth": "\u039b\u0395\u0399\u03a6\u0398\u0391\u0399\u03a0\u039f\u039b\u03a5\u03a4\u039f\u03a5\u03a4\u039f\u0399",
+   "letters": 17,
+   "best_reg30": 11,
+   "config": "variant=t2, LETTER_PX=180, DESKEW=10, NULLS=4",
+   "thr_stable": "0.15-0.30",
+   "seeds": [
+    1,
+    2,
+    3,
+    7,
+    42
+   ],
+   "hit": "11/17 prefix"
+  },
+  {
+   "id": "w018_c19_l11",
+   "truth": "\u0399\u03a4\u0397\u039d\u0391\u03a5\u03a4\u0397\u039d\u0395\u03a7\u039f\u039d",
+   "letters": 14,
+   "best_reg30": 11,
+   "config": "variant=L1t2, LETTER_PX=190",
+   "thr_stable": "all",
+   "seeds": [
+    1,
+    2,
+    3,
+    7,
+    42
+   ],
+   "hit": "11/14 prefix"
+  },
+  {
+   "id": "w018_c19_l5",
+   "truth": "\u0394\u0399\u0391\u03a4\u0397\u03a3\u0396\u0397\u03a4\u0397\u03a3\u0395\u03a9\u03a3",
+   "letters": 14,
+   "best_reg30": 11,
+   "config": "variant=t2, LETTER_PX=165, DESKEW in {3,6,10}, NULLS in {0,4,8}",
+   "thr_stable": "0.15-0.30",
+   "seeds": [
+    1,
+    2,
+    3,
+    7,
+    42
+   ],
+   "hit": "11/14 (letters 2-12)"
+  },
+  {
+   "id": "w018_c18_l10",
+   "truth": "\u03a7\u0395\u0399\u039d\u039a\u0391\u0399\u0395\u039d\u039b\u0395\u039b\u0395\u0399\u039c",
+   "letters": 15,
+   "best_reg30": 10,
+   "config": "variant=L1t2, LETTER_PX=205, DESKEW in {3,6,10}, NULLS in {0,4,8}",
+   "thr_stable": "0.15-0.30",
+   "seeds": [
+    1,
+    2,
+    3,
+    7,
+    42
+   ],
+   "hit": "10/15 prefix"
+  }
+ ],
+ "reserved_check": {
+  "file": "Scrolls/kit/data/ink3d-reserved.json",
+  "scroll": "PHerc.1667",
+  "present": false,
+  "note": "the reserved-z file lists 13 Grand Prize scrolls; PHerc.1667 appears only as a sample index, never as one of the 13 scroll entries, so w018 readings cannot be counted toward the >=5 reserved-region criterion"
+ },
+ "official_criterion": {
+  "text": "read at least 10 letters correctly in at least 5 separate scroll regions inside the reserved (top one third z) band of the 13 prize scrolls",
+  "satisfied": false,
+  "missing": "no public transcription truth exists inside those reserved bands, so this criterion cannot be closed from the public data without organiser-side labels"
+ },
+ "near_misses": [
+  {
+   "region": "w018_c18_l11",
+   "truth": "\u039c\u0395\u039d\u039f\u039d\u03a4\u039f\u0399\u039f\u03a5\u03a4\u039f\u03a4\u0399\u039c\u039f\u0399",
+   "best_reg30": 9,
+   "config": "variant=t2, LETTER_PX=175"
+  }
+ ],
+ "reproduction": [
+  "python outputs/round155_20261229/letters_gap/strict5b/aggregate.py (rebuilds results.json from the merged csv)",
+  "raw runs: outputs/round155_20261229/letters_gap/strict5b/*.csv (786 jobs) + strict5/strict5b re-check scripts"
+ ],
+ "boundary": "development-scroll only; no prize-reserved-scroll reading; reader training composition undisclosed; box placement was agent-assisted from public transcription and not reviewed letter-by-letter by a papyrologist"
+}

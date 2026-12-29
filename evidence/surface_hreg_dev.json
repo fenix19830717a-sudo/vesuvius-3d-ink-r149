@@ -1,270 +1,415 @@
 {
-  "doc": "surface height-field regression, DEV evidence",
-  "date": "2026-12-26",
-  "gate": {
-    "within_3_min": 0.65,
-    "height_mae_max_vox": 3.0
+ "doc": "surface height-field regression, DEV evidence",
+ "date": "2026-12-26",
+ "gate": {
+  "within_3_min": 0.65,
+  "height_mae_max_vox": 3.0
+ },
+ "label_reconstruction_ceiling": {
+  "r67": {
+   "within_3": 1.0,
+   "mae": 0.25
   },
-  "label_reconstruction_ceiling": {
-    "r67": {
-      "within_3": 1.0,
-      "mae": 0.25
-    },
-    "r68": {
-      "within_3": 1.0,
-      "mae": 0.25
-    }
-  },
-  "inherited_head_baseline": {
-    "r67": {
-      "within_3": 0.3532,
-      "mae": 8.25
-    },
-    "r68": {
-      "within_3": 0.2219,
-      "mae": 11.37
-    },
-    "aggregate_within_3": 0.2981
-  },
-  "runs": {
-    "hreg_run2": {
-      "steps": 5000,
-      "pool": 400,
-      "lr": 0.0005,
-      "seconds": 567,
-      "sizes": [
-        80,
-        128
-      ],
-      "r67": {
-        "within_3": 0.7875,
-        "mae": 2.8364,
-        "height_within_3": 0.6022
-      },
-      "r68": {
-        "within_3": 0.4511,
-        "mae": 6.7623,
-        "height_within_3": 0.2799
-      },
-      "aggregate_within_3": 0.6193
-    },
-    "hreg_run4": {
-      "steps": 9000,
-      "pool": 900,
-      "lr": 0.0006,
-      "seconds": 1058,
-      "sizes": [
-        80,
-        128
-      ],
-      "r67": {
-        "within_3": 0.8295,
-        "mae": 2.4578,
-        "height_within_3": 0.677
-      },
-      "r68": {
-        "within_3": 0.4362,
-        "mae": 6.2689,
-        "height_within_3": 0.294
-      },
-      "aggregate_within_3": 0.6329
-    },
-    "hreg_run5_aug": {
-      "steps": 5000,
-      "pool": 900,
-      "lr": 0.0006,
-      "seconds": 553,
-      "sizes": [
-        80,
-        128
-      ],
-      "aug": "gain/shift jitter + gaussian noise",
-      "r67": {
-        "within_3": 0.7869,
-        "mae": 2.8019,
-        "height_within_3": 0.6106
-      },
-      "r68": {
-        "within_3": 0.4106,
-        "mae": 6.3063,
-        "height_within_3": 0.2768
-      },
-      "aggregate_within_3": 0.5987
-    }
-  },
-  "verdict": {
-    "r67": "pass self-gate",
-    "r68": "fail self-gate; cross-scroll domain shift, budget-insensitive",
-    "run5": "negative: photometric augmentation does not transfer to R68 and costs R67"
-  },
-  "provenance": {
-    "training_pool_scrolls": 13,
-    "eval_scrolls_present_in_training_pool": false,
-    "verified_from": "stage8_atlas_expanded/manifest.json per_scroll (0 crop matches for the two eval scrolls)",
-    "note": "both evaluation scrolls are unseen; R67 is an unseen-scroll result"
-  },
-  "run4_per_axis": {
-    "r67_y": {
-      "n": 29,
-      "within_3": 0.849,
-      "mae": 2.34
-    },
-    "r67_z": {
-      "n": 1,
-      "within_3": 0.276,
-      "mae": 7.46
-    },
-    "r68_y": {
-      "n": 14,
-      "within_3": 0.421,
-      "mae": 6.4
-    },
-    "r68_z": {
-      "n": 15,
-      "within_3": 0.456,
-      "mae": 5.92
-    }
-  },
-  "run4_per_axis_note": "same-axis within-3 0.849 (R67) vs 0.421 (R68): gap follows the scroll, not height_axis",
-  "third_scroll_w00": {
-    "date": "2026-12-26",
-    "scroll": "PHerc. Paris 4 w00",
-    "source_volume": "20260411134726-2.400um-0.2m-78keV-masked.zarr/2 (9.36 um level-2 grid)",
-    "crops": 8,
-    "crop_size": [
-      80,
-      128,
-      128
-    ],
-    "gt": "released mesh height field, valid pixels with |h-40|<=40 voxel",
-    "decode_ceiling_within_3": 1.0,
-    "run4_ckpt": "hreg_run4/atlas_surface_hreg_s20261226_09000.pt",
-    "run4": {
-      "within_3": 0.1512,
-      "within_1": 0.0539,
-      "height_mae_vox": 19.93,
-      "mean_normal_distance_vox": 13.87
-    },
-    "reading": "third scroll confirms cross-scroll collapse (0.83 r67 -> 0.44 r68 -> 0.15 w00); decode ceiling 1.0 rules out harness error",
-    "ink_windows": {
-      "n": 5,
-      "note": "5x 256x256 level-2 windows, gradient 2.1-3.8, no letter-like strokes"
-    }
-  },
-  "cross_scroll_hypotheses_closed": {
-    "runs": {
-      "run4": {
-        "r67": [
-          0.8295,
-          2.458
-        ],
-        "r68": [
-          0.4362,
-          6.269
-        ],
-        "w00": [
-          0.1512,
-          19.739
-        ]
-      },
-      "run5_photometric_aug": {
-        "r67": [
-          0.7869,
-          2.802
-        ],
-        "r68": [
-          0.4106,
-          6.306
-        ],
-        "w00": null
-      },
-      "run6_mix_w00_30pct": {
-        "r67": [
-          0.834,
-          2.599
-        ],
-        "r68": [
-          0.4328,
-          7.142
-        ],
-        "w00_indomain": [
-          0.2759,
-          19.007
-        ]
-      },
-      "run7_cropnorm": {
-        "r67": [
-          0.8377,
-          2.324
-        ],
-        "r68": [
-          0.4322,
-          6.203
-        ],
-        "w00": [
-          0.1542,
-          20.137
-        ]
-      },
-      "run7_scratch_cropnorm": {
-        "r67": [
-          0.8017,
-          2.642
-        ],
-        "r68": [
-          0.4399,
-          6.121
-        ],
-        "w00": [
-          0.1287,
-          18.976
-        ]
-      }
-    },
-    "axes": "within_3 / height_mae_vox, 24 fps n/a (surface regression)",
-    "sensitivity_control": {
-      "run4_ckpt_with_cropnorm_inference": {
-        "r67": 0.6321,
-        "r68": 0.3803
-      },
-      "run7_ckpt_with_median_mad": {
-        "r67": 0.7611
-      },
-      "matched_norm_statistic_swap_delta": 0.005
-    },
-    "distribution_after_cropnorm": {
-      "raw_p1_p99_span": {
-        "r67": 148,
-        "r68": 154,
-        "w00": 124
-      },
-      "normalised_std": {
-        "r67": 0.252,
-        "r68": 0.259,
-        "w00": 0.275
-      },
-      "clip_share": 0.021
-    },
-    "label_offset_sweep": {
-      "atlas": [
-        0.0,
-        54.0
-      ],
-      "r67": [
-        10.0,
-        57.3
-      ],
-      "r68": [
-        -4.5,
-        71.4
-      ],
-      "w00": [
-        8.5,
-        41.8
-      ],
-      "note": "peak_offset_vox / peak_contrast within +/-24 voxel; a +/-6 probe was an artefact"
-    },
-    "conclusion": "cross-scroll collapse not explained by data volume, photometric augmentation, label offset, or input intensity distribution; remains DEV-only, no reading claim",
-    "compliance": "norm_crop reads only its argument; p1/p99 fixed per-crop constants; crop-local version of canonical.py:399 official_normalize"
+  "r68": {
+   "within_3": 1.0,
+   "mae": 0.25
   }
+ },
+ "inherited_head_baseline": {
+  "r67": {
+   "within_3": 0.3532,
+   "mae": 8.25
+  },
+  "r68": {
+   "within_3": 0.2219,
+   "mae": 11.37
+  },
+  "aggregate_within_3": 0.2981
+ },
+ "runs": {
+  "hreg_run2": {
+   "steps": 5000,
+   "pool": 400,
+   "lr": 0.0005,
+   "seconds": 567,
+   "sizes": [
+    80,
+    128
+   ],
+   "r67": {
+    "within_3": 0.7875,
+    "mae": 2.8364,
+    "height_within_3": 0.6022
+   },
+   "r68": {
+    "within_3": 0.4511,
+    "mae": 6.7623,
+    "height_within_3": 0.2799
+   },
+   "aggregate_within_3": 0.6193
+  },
+  "hreg_run4": {
+   "steps": 9000,
+   "pool": 900,
+   "lr": 0.0006,
+   "seconds": 1058,
+   "sizes": [
+    80,
+    128
+   ],
+   "r67": {
+    "within_3": 0.8295,
+    "mae": 2.4578,
+    "height_within_3": 0.677
+   },
+   "r68": {
+    "within_3": 0.4362,
+    "mae": 6.2689,
+    "height_within_3": 0.294
+   },
+   "aggregate_within_3": 0.6329
+  },
+  "hreg_run5_aug": {
+   "steps": 5000,
+   "pool": 900,
+   "lr": 0.0006,
+   "seconds": 553,
+   "sizes": [
+    80,
+    128
+   ],
+   "aug": "gain/shift jitter + gaussian noise",
+   "r67": {
+    "within_3": 0.7869,
+    "mae": 2.8019,
+    "height_within_3": 0.6106
+   },
+   "r68": {
+    "within_3": 0.4106,
+    "mae": 6.3063,
+    "height_within_3": 0.2768
+   },
+   "aggregate_within_3": 0.5987
+  },
+  "hreg_run8_cropnormloss_normcrop": {
+   "steps": 5000,
+   "pool": 900,
+   "lr": 0.0006,
+   "seconds": 581,
+   "sizes": [
+    80,
+    128
+   ],
+   "config": "--per-crop-norm --hinge-lambda 1.0 (loss in voxel units: SmoothL1 beta=2 vox + relu(|e|-3)/(S-1))",
+   "eval_norm": "crop",
+   "r67": {
+    "within_3_mean": 0.7378,
+    "height_mae_pooled": 2.9968,
+    "height_within_3_mean": 0.5847
+   },
+   "r68": {
+    "within_3_mean": 0.4382,
+    "height_mae_pooled": 6.8131,
+    "height_within_3_mean": 0.286
+   },
+   "aggregate_within_3": 0.588,
+   "verdict": "negative: below run4 on both scrolls"
+  },
+  "hreg_run8_cropnormloss_normmad": {
+   "steps": 5000,
+   "pool": 900,
+   "lr": 0.0006,
+   "seconds": 581,
+   "sizes": [
+    80,
+    128
+   ],
+   "config": "same weights, eval MAD normalization",
+   "eval_norm": "mad",
+   "r67": {
+    "within_3_mean": 0.7386,
+    "height_mae_pooled": 2.9914,
+    "height_within_3_mean": 0.5729
+   },
+   "r68": {
+    "within_3_mean": 0.3902,
+    "height_mae_pooled": 6.7591,
+    "height_within_3_mean": 0.2739
+   },
+   "aggregate_within_3": 0.5644,
+   "verdict": "negative"
+  }
+ },
+ "verdict": {
+  "r67": "within_3 0.8295 / height_within_3 0.6770 at run4 step9000 EMA: the point metric clears the 0.65 bar but the TWO-SCROLL gate still FAILS because r68 does not (gate = within_3 >= 0.65 AND height MAE <= 3.0 vox on BOTH scrolls)",
+  "r68": "fail self-gate; cross-scroll domain shift, budget-insensitive",
+  "run5": "negative: photometric augmentation does not transfer to R68 and costs R67",
+  "run8": "negative: per-crop supervision normalization + tolerance hinge loss drops r67 height_within_3 to 0.5847 (from 0.6770) and does not help r68 (0.2860)",
+  "stop_loss": "reached on 2026-12-30: four loss/normalization hypotheses closed, oracle calibration ceiling on r68 is 0.3862, relief-amplitude OOD rejected => surface loss search stopped; pivot to ink-inference reproducibility + full-coverage verification"
+ },
+ "provenance": {
+  "training_pool_scrolls": 13,
+  "eval_scrolls_present_in_training_pool": false,
+  "verified_from": "stage8_atlas_expanded/manifest.json per_scroll (0 crop matches for the two eval scrolls)",
+  "note": "both evaluation scrolls are unseen; R67 is an unseen-scroll result"
+ },
+ "run4_per_axis": {
+  "r67_y": {
+   "n": 29,
+   "within_3": 0.849,
+   "mae": 2.34
+  },
+  "r67_z": {
+   "n": 1,
+   "within_3": 0.276,
+   "mae": 7.46
+  },
+  "r68_y": {
+   "n": 14,
+   "within_3": 0.421,
+   "mae": 6.4
+  },
+  "r68_z": {
+   "n": 15,
+   "within_3": 0.456,
+   "mae": 5.92
+  }
+ },
+ "run4_per_axis_note": "same-axis within-3 0.849 (R67) vs 0.421 (R68): gap follows the scroll, not height_axis",
+ "third_scroll_w00": {
+  "date": "2026-12-26",
+  "scroll": "PHerc. Paris 4 w00",
+  "source_volume": "20260411134726-2.400um-0.2m-78keV-masked.zarr/2 (9.36 um level-2 grid)",
+  "crops": 8,
+  "crop_size": [
+   80,
+   128,
+   128
+  ],
+  "gt": "released mesh height field, valid pixels with |h-40|<=40 voxel",
+  "decode_ceiling_within_3": 1.0,
+  "run4_ckpt": "hreg_run4/atlas_surface_hreg_s20261226_09000.pt",
+  "run4": {
+   "within_3": 0.1512,
+   "within_1": 0.0539,
+   "height_mae_vox": 19.93,
+   "mean_normal_distance_vox": 13.87
+  },
+  "reading": "third scroll confirms cross-scroll collapse (0.83 r67 -> 0.44 r68 -> 0.15 w00); decode ceiling 1.0 rules out harness error",
+  "ink_windows": {
+   "n": 5,
+   "note": "5x 256x256 level-2 windows, gradient 2.1-3.8, no letter-like strokes"
+  }
+ },
+ "cross_scroll_hypotheses_closed": {
+  "runs": {
+   "run4": {
+    "r67": [
+     0.8295,
+     2.458
+    ],
+    "r68": [
+     0.4362,
+     6.269
+    ],
+    "w00": [
+     0.1512,
+     19.739
+    ]
+   },
+   "run5_photometric_aug": {
+    "r67": [
+     0.7869,
+     2.802
+    ],
+    "r68": [
+     0.4106,
+     6.306
+    ],
+    "w00": null
+   },
+   "run6_mix_w00_30pct": {
+    "r67": [
+     0.834,
+     2.599
+    ],
+    "r68": [
+     0.4328,
+     7.142
+    ],
+    "w00_indomain": [
+     0.2759,
+     19.007
+    ]
+   },
+   "run7_cropnorm": {
+    "r67": [
+     0.8377,
+     2.324
+    ],
+    "r68": [
+     0.4322,
+     6.203
+    ],
+    "w00": [
+     0.1542,
+     20.137
+    ]
+   },
+   "run7_scratch_cropnorm": {
+    "r67": [
+     0.8017,
+     2.642
+    ],
+    "r68": [
+     0.4399,
+     6.121
+    ],
+    "w00": [
+     0.1287,
+     18.976
+    ]
+   },
+   "run8_cropnormloss": {
+    "r67": [
+     0.5847,
+     2.997
+    ],
+    "r68": [
+     0.286,
+     6.813
+    ],
+    "note": "height_within_3 / MAE vox, eval --norm crop"
+   }
+  },
+  "axes": "within_3 / height_mae_vox, 24 fps n/a (surface regression)",
+  "sensitivity_control": {
+   "run4_ckpt_with_cropnorm_inference": {
+    "r67": 0.6321,
+    "r68": 0.3803
+   },
+   "run7_ckpt_with_median_mad": {
+    "r67": 0.7611
+   },
+   "matched_norm_statistic_swap_delta": 0.005
+  },
+  "distribution_after_cropnorm": {
+   "raw_p1_p99_span": {
+    "r67": 148,
+    "r68": 154,
+    "w00": 124
+   },
+   "normalised_std": {
+    "r67": 0.252,
+    "r68": 0.259,
+    "w00": 0.275
+   },
+   "clip_share": 0.021
+  },
+  "label_offset_sweep": {
+   "atlas": [
+    0.0,
+    54.0
+   ],
+   "r67": [
+    10.0,
+    57.3
+   ],
+   "r68": [
+    -4.5,
+    71.4
+   ],
+   "w00": [
+    8.5,
+    41.8
+   ],
+   "note": "peak_offset_vox / peak_contrast within +/-24 voxel; a +/-6 probe was an artefact"
+  },
+  "conclusion": "cross-scroll collapse not explained by data volume, photometric augmentation, label offset, or input intensity distribution; remains DEV-only, no reading claim",
+  "compliance": "norm_crop reads only its argument; p1/p99 fixed per-crop constants; crop-local version of canonical.py:399 official_normalize"
+ },
+ "diagnostics": {
+  "calibration_bound_run4_step9000_ema": {
+   "script": "diag16_signed_error.py",
+   "what": "per-crop constant-offset / oracle-linear / oracle-amplitude correction on the same plane cells (height_valid & finite)",
+   "note": "oracle coefficients are fitted on ground truth and are NOT deployable; they measure the ceiling of the calibration family only",
+   "r67": {
+    "mae": 2.5143,
+    "w3": 0.677,
+    "bias": -0.1336,
+    "bias_w3": 0.6959,
+    "affine_mae": 2.1962,
+    "affine_w3": 0.7355,
+    "amp": 1.2433,
+    "amp_w3": 0.7061,
+    "gt_std": 4.1186,
+    "pred_std": 3.3874,
+    "gt_rng": 13.1539,
+    "pred_rng": 12.0
+   },
+   "r68": {
+    "mae": 6.1431,
+    "w3": 0.294,
+    "bias": -1.1124,
+    "bias_w3": 0.3487,
+    "affine_mae": 5.0865,
+    "affine_w3": 0.3862,
+    "amp": 2.6616,
+    "amp_w3": 0.3737,
+    "gt_std": 7.3776,
+    "pred_std": 3.612,
+    "gt_rng": 23.5795,
+    "pred_rng": 11.6433
+   },
+   "conclusion": "even an oracle per-crop linear correction lifts r68 height_within_3 only to 0.386 (from 0.294) and leaves MAE 5.09 vox, so the r68 gap is dominantly structural, not a scale/offset problem; the model also under-predicts r68 relief amplitude by ~2x (pred std 3.61 vs GT 7.38 vox)"
+  },
+  "relief_amplitude_vs_training_pool": {
+   "script": "diag17_relief_ood.py",
+   "pool_crops": 2487,
+   "pool_scrolls": 27,
+   "pool_height_std_percentiles": [
+    2.78,
+    4.3,
+    8.73,
+    14.03,
+    21.48,
+    31.38,
+    34.38,
+    38.53
+   ],
+   "pool_percentile_order": [
+    "p1",
+    "p5",
+    "p25",
+    "p50",
+    "p75",
+    "p95",
+    "p99",
+    "max"
+   ],
+   "r67_gt_std": 4.12,
+   "r68_gt_std": 7.38,
+   "r67_pool_rank": 0.044,
+   "r68_pool_rank": 0.186,
+   "pool_crops_above_r68": 2024,
+   "conclusion": "both evaluation scrolls sit in the LOW relief tail of the training pool (r67 ~p4, r68 ~p19); 81% of training crops have larger height std than r68, so \"r68 relief is out of distribution\" is rejected and adding more of the same data is not the missing lever"
+  }
+ },
+ "stop_loss": {
+  "rule": "stop surface loss/weighting search if no approach reaches r68 height_within_3 >= 0.35 while holding r67, by 2026-12-31",
+  "state_as_of": "2026-12-30",
+  "best_r68": 0.2999,
+  "best_config": "run4 step9000 EMA + 4x flip TTA",
+  "oracle_calibration_ceiling": 0.3862,
+  "hypotheses_closed": [
+   "photometric augmentation (run5)",
+   "inverse local-slope weighting (run6)",
+   "per-crop input normalization at eval",
+   "per-crop supervision normalization + tolerance hinge loss (run8)",
+   "relief amplitude out-of-distribution (diag17)",
+   "multi-valued column loss (diag12)"
+  ],
+  "decision": "STOP surface loss search; pivot to formal ink-inference reproducibility and full-coverage verification; keep these diagnostics as the honest boundary record for the reading-path intermediate",
+  "weight_freeze_target": "2027-01-09"
+ }
 }

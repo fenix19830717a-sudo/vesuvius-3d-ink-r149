@@ -1,0 +1,93 @@
+{
+ "weights_sha256": "a3986efb473364251af075bbcfa1a982a21a08106d7a5d48b9e954dfeca1a433",
+ "normalisation": "p1/p99 percentile (canonical.py:537)",
+ "forward": "canonical.make_student_low_forward fp32=True (avg_pool3d(2) -> network) - same as release path",
+ "z_padding": "edge-pad 80 -> 128 for the 128^3 contract, prediction cropped back to the 80 window",
+ "scrolls": {
+  "PHerc0139": {
+   "patches": [
+    {
+     "patch": "PHerc0139_p00.npz",
+     "auroc": 0.8372,
+     "z_slice": 32,
+     "png": "/mnt/win/vesuvius/outputs/round150-20261226/sB_ink_fig/PHerc0139_PHerc0139_p00.png"
+    },
+    {
+     "patch": "PHerc0139_p01.npz",
+     "auroc": 0.5852,
+     "z_slice": 2,
+     "png": "/mnt/win/vesuvius/outputs/round150-20261226/sB_ink_fig/PHerc0139_PHerc0139_p01.png"
+    }
+   ],
+   "auroc_mean": 0.7112
+  },
+  "PHerc0500P2": {
+   "patches": [
+    {
+     "patch": "PHerc0500P2_p00.npz",
+     "auroc": 0.8091,
+     "z_slice": 61,
+     "png": "/mnt/win/vesuvius/outputs/round150-20261226/sB_ink_fig/PHerc0500P2_PHerc0500P2_p00.png"
+    },
+    {
+     "patch": "PHerc0500P2_p01.npz",
+     "auroc": 0.6494,
+     "z_slice": 69,
+     "png": "/mnt/win/vesuvius/outputs/round150-20261226/sB_ink_fig/PHerc0500P2_PHerc0500P2_p01.png"
+    }
+   ],
+   "auroc_mean": 0.7292
+  },
+  "PHerc0814": {
+   "patches": [
+    {
+     "patch": "PHerc0814_p00.npz",
+     "auroc": 0.1582,
+     "z_slice": 77,
+     "png": "/mnt/win/vesuvius/outputs/round150-20261226/sB_ink_fig/PHerc0814_PHerc0814_p00.png"
+    },
+    {
+     "patch": "PHerc0814_p01.npz",
+     "auroc": 0.3526,
+     "z_slice": 74,
+     "png": "/mnt/win/vesuvius/outputs/round150-20261226/sB_ink_fig/PHerc0814_PHerc0814_p01.png"
+    }
+   ],
+   "auroc_mean": 0.2554
+  },
+  "PHerc0841B": {
+   "patches": [
+    {
+     "patch": "PHerc0841B_p00.npz",
+     "auroc": null,
+     "z_slice": 40,
+     "png": "/mnt/win/vesuvius/outputs/round150-20261226/sB_ink_fig/PHerc0841B_PHerc0841B_p00.png"
+    },
+    {
+     "patch": "PHerc0841B_p01.npz",
+     "auroc": null,
+     "z_slice": 40,
+     "png": "/mnt/win/vesuvius/outputs/round150-20261226/sB_ink_fig/PHerc0841B_PHerc0841B_p01.png"
+    }
+   ],
+   "auroc_mean": null
+  },
+  "PHerc1667": {
+   "patches": [
+    {
+     "patch": "PHerc1667_p00.npz",
+     "auroc": 0.4367,
+     "z_slice": 56,
+     "png": "/mnt/win/vesuvius/outputs/round150-20261226/sB_ink_fig/PHerc1667_PHerc1667_p00.png"
+    },
+    {
+     "patch": "PHerc1667_p01.npz",
+     "auroc": 0.1808,
+     "z_slice": 67,
+     "png": "/mnt/win/vesuvius/outputs/round150-20261226/sB_ink_fig/PHerc1667_PHerc1667_p01.png"
+    }
+   ],
+   "auroc_mean": 0.3087
+  }
+ }
+}

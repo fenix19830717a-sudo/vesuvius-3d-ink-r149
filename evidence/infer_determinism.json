@@ -1,0 +1,33 @@
+{
+ "kind": "infer_determinism",
+ "date": "2026-12-30",
+ "device": "cuda:0 (Tesla V100-PCIE-32GB)",
+ "what": "two independent processes running the frozen release inference.py on the same synthetic fixture with identical arguments; comparison is on the output npz payload bytes",
+ "fixture": "synthetic 512^3 uint8 zarr-v2 (sinusoidal sheet + noise), native spacing 2.4um, 129 MB, 4^3 = 64 chunk files, written by the repo's own test writer",
+ "command": "inference.py --infer --zarr /tmp/synth_big --native-spacing-um 2.4 --origin 132 132 132 --shape 249 249 249 --device cuda:0 --input-source synthetic --output /tmp/det_{a,b}.npz",
+ "result": "PASS",
+ "npz_sha256": {
+  "run_a": "2c155d403c7dcf83e7630a04c5e2c48fd104841e0684cb5dbde0348d06d0d09a",
+  "run_b": "2c155d403c7dcf83e7630a04c5e2c48fd104841e0684cb5dbde0348d06d0d09a"
+ },
+ "identical_payload": true,
+ "output_shape": [
+  125,
+  125,
+  125
+ ],
+ "output_spacing_um": [
+  4.8,
+  4.8,
+  4.8
+ ],
+ "coverage_fraction": 1,
+ "native_uncovered_count": 0,
+ "tile_count": 27,
+ "forward_calls": 27,
+ "manifest_sha256": {
+  "run_a": "12644ed16f9a96be34964a5a6adc003e42edbc928f7f82e6211ffd0ec094e01e",
+  "run_b": "e291ee594daab7171ad68019c8e1be9f9fdb98aa0e52bed2fa8ed5158ffe3ef6"
+ },
+ "note": "The npz payload is byte-identical across two independent runs, so the single-crop/volume inference path is deterministic for a fixed input, weights and device. The sidecar manifests differ only by run metadata (paths/timestamps), which is why the comparison is made on the npz payload. The fixture is synthetic: this proves execution determinism and coverage arithmetic, not ink quality."
+}

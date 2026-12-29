@@ -393,7 +393,111 @@
    "r68_pool_rank": 0.186,
    "pool_crops_above_r68": 2024,
    "conclusion": "both evaluation scrolls sit in the LOW relief tail of the training pool (r67 ~p4, r68 ~p19); 81% of training crops have larger height std than r68, so \"r68 relief is out of distribution\" is rejected and adding more of the same data is not the missing lever"
-  }
+  },
+  "scroll_normalization_ceiling_run4_step9000_ema": {
+   "date": "2026-12-30",
+   "claim": "transductive ceiling: each scroll is normalized with its own pixel statistics over all its eval crops",
+   "scroll_pixel_stats": {
+    "r67": {
+     "p1": 23.0,
+     "p99": 172.0,
+     "mean": 85.23204803466797,
+     "std": 38.41078567504883,
+     "n_crop": 30
+    },
+    "r68": {
+     "p1": 20.0,
+     "p99": 175.0,
+     "mean": 92.47791290283203,
+     "std": 41.33341598510742,
+     "n_crop": 30
+    }
+   },
+   "runs": {
+    "scroll_pct": {
+     "r67": {
+      "n_crop": 30,
+      "within_3_mean": 0.8476835393562291,
+      "height_mae_pooled": 2.355217313392632,
+      "height_within_3_mean": 0.7018257910650679
+     },
+     "r68": {
+      "n_crop": 30,
+      "within_3_mean": 0.4304340849777445,
+      "height_mae_pooled": 6.363309256149523,
+      "height_within_3_mean": 0.2856017421637294
+     }
+    },
+    "scroll_std": {
+     "r67": {
+      "n_crop": 30,
+      "within_3_mean": 0.8398619957224251,
+      "height_mae_pooled": 2.4041922725290688,
+      "height_within_3_mean": 0.6917265601759124
+     },
+     "r68": {
+      "n_crop": 30,
+      "within_3_mean": 0.43329320676920285,
+      "height_mae_pooled": 6.32484086229759,
+      "height_within_3_mean": 0.2883352426108509
+     }
+    }
+   },
+   "verdict": "NEGATIVE: per-scroll normalization does not close the gap (r68 height_within_3 0.2940 -> 0.2856/0.2883); the two scrolls share nearly identical pixel distributions (p1/p99/mean/std 23/172/85.2/38.4 vs 20/175/92.5/41.3), so appearance/intensity explanations are rejected"
+  },
+  "target_spatial_structure": {
+   "date": "2026-12-30",
+   "method": "e-folding lag of the lag-k autocorrelation of the masked height field along both plane axes; sampled cropped windows",
+   "eval_scrolls": {
+    "r67": {
+     "n_crop": 30,
+     "n_used": 30,
+     "h_std_median": 4.05514654724498,
+     "efolding_lag_median": 36.160710648553255,
+     "efolding_lag_p25": 31.58524195748278,
+     "efolding_lag_p75": 42.97423368478907,
+     "n_axis_est": 60,
+     "n_no_efold_within_48": 48
+    },
+    "r68": {
+     "n_crop": 30,
+     "n_used": 30,
+     "h_std_median": 8.259490091154703,
+     "efolding_lag_median": 26.66716993621067,
+     "efolding_lag_p25": 25.6162185466723,
+     "efolding_lag_p75": 27.718121325749042,
+     "n_axis_est": 60,
+     "n_no_efold_within_48": 58
+    }
+   },
+   "training_pool": {
+    "n_crop_used": 600,
+    "h_std": {
+     "n": 600,
+     "p5": 4.534872479448412,
+     "p25": 10.04681758646865,
+     "p50": 16.702718536988193,
+     "p75": 23.88981136879096,
+     "p95": 32.17321815878072,
+     "mean": 17.289831998232394
+    },
+    "efolding_lag": {
+     "n": 60,
+     "p5": 20.091225317684863,
+     "p25": 26.87858774471801,
+     "p50": 31.66032426704129,
+     "p75": 41.67896022220094,
+     "p95": 47.36378042605305,
+     "mean": 33.55564399490136
+    },
+    "n_axis_est": 1200,
+    "n_no_efold_within_48": 1140,
+    "bias_note": "lag statistics cover only the crops whose autocorrelation decays within 48 voxels; crops that do NOT decay are excluded, so the pool median is biased SHORT. The count of non-decaying estimates is reported: a large share means much of the pool has slower relief than the tabulated median."
+   },
+   "verdict": "NOT A DISCRIMINATOR: the e-folding-lag table covers only the minority of axis estimates that decay within 48 voxels (pool 60/1200, r67 12/60, r68 2/60), so tabulated lags are biased short and cannot compare scrolls. The counts themselves are the finding: relief is dominated by structure with a correlation length longer than 48 voxels (~115 um) in essentially every scroll, which is consistent with diag16 s 2x relief flattening."
+  },
+  "hypotheses_closed_count": 8,
+  "next_direction": "explicit low-frequency modelling (detrended residual target or a low-resolution/global-pooling branch), NOT tested and NOT started under the stop-loss rule; recorded as the next opening"
  },
  "stop_loss": {
   "rule": "stop surface loss/weighting search if no approach reaches r68 height_within_3 >= 0.35 while holding r67, by 2026-12-31",
@@ -407,9 +511,12 @@
    "per-crop input normalization at eval",
    "per-crop supervision normalization + tolerance hinge loss (run8)",
    "relief amplitude out-of-distribution (diag17)",
-   "multi-valued column loss (diag12)"
+   "multi-valued column loss (diag12)",
+   "per-scroll transductive input normalization (diag18, negative)"
   ],
   "decision": "STOP surface loss search; pivot to formal ink-inference reproducibility and full-coverage verification; keep these diagnostics as the honest boundary record for the reading-path intermediate",
-  "weight_freeze_target": "2027-01-09"
+  "weight_freeze_target": "2027-01-09",
+  "spatial_structure_note": "diag19 is recorded as non-discriminating, not as a closed hypothesis; it points at low-frequency relief as the structural candidate",
+  "stop_loss_date": "2026-12-30"
  }
 }

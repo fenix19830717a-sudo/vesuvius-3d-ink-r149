@@ -436,3 +436,6 @@ python verify_metrics.py --dump /tmp/run4_hh_dump.npz --ref hreg_run4_eval_9000.
 ```
 
 证据：`evidence/metric_replication.json`（60 crop 的 per-crop 数值 + 差异上限 + 方法说明）。
+### 8.5 顺带发现：`eval_hreg.py` 末尾打印的 gate 用错了口径
+
+第 78 行打印 `gate: within_3>=0.65 both, height_mae<=3.0`，但代码判的是 **`within_3_mean`（点到预测表面的距离）**，而正文自门禁写的是 **`height_within_3`（逐列高度误差）**。两者数值不同（run4：r67 0.8295 vs 0.6770；r68 0.4362 vs 0.2940）。本轮两种口径下 r68 都是 FAIL，**结论不变**，但这一行措辞会造成误读，后续引用时应看 json 字段而不是那行打印。

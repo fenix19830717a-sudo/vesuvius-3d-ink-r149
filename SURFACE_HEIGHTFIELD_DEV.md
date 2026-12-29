@@ -144,59 +144,34 @@ Auxiliary observation on the same scroll: five 256x256 level-2 windows around a 
 point (centre / N / S / W / E) all show low-frequency blobs with gradient 2.1-3.8 and no
 letter-like strokes, i.e. the local ink model produces no glyphs on this scan domain either.
 
-## Cross-scroll hypothesis elimination (runs 5-7) — added 2026-12-26
+## 2026-12-30 update: end-to-end `--infer` executed + error-source localization
 
-Four candidate explanations for the cross-scroll collapse were tested and closed. All runs use
-the same architecture, loss and evaluation script; only the named factor changes.
+### 1. 端到端推理路径已真实跑通（此前只有 `--check`）
+- 夹具：合成 320³ uint8 zarr-v2（nested `/` 分隔、无压缩、native 2.4 µm）。
+- 命令：`inference.py --infer --zarr /tmp/synth_level0 --native-spacing-um 2.4 --origin 32 32 32 --shape 256 256 256 --device cuda:0 --invalid-policy mask --output /tmp/ink_synth.npz`。
+- 结果 PASS：`tile_count=27`、`forward_calls=27`、`coverage_fraction=0.4488`；`logits 128³`（coverage 内 100% 有限，范围 −27.03~0.32），`mapped_native_logits 256³`。证据 `evidence/end_to_end_infer_fixture.json`。
+- 默认 `--invalid-policy error` 在边界上下文不足时 fail-closed（不静默补 0）；夹具恰为 256³ 无外侧上下文，故用 `mask` 拿 coverage_mask。**合成夹具只证明执行路径，不证明墨迹质量。**
 
-| run | change under test | r67 (w3 / MAE) | r68 (w3 / MAE) | w00 (w3 / MAE) |
-|---|---|---|---|---|
-| run4 | baseline, per-crop median/MAD, 9000 steps | 0.8295 / 2.458 | 0.4362 / 6.269 | 0.1512 / 19.739 |
-| run5 | photometric augmentation (mul +/-25%, add +/-0.25, noise 0.05) | 0.7869 / 2.802 | 0.4106 / 6.306 | not run |
-| run6 | w00 mixed into the 13-scroll pool at 30%, 6000 steps | 0.8340 / 2.599 | 0.4328 / 7.142 | 0.2759 (in-domain) / 19.007 |
-| run7 | per-crop p1/p99 normalisation, init from run4 EMA, 5000 steps, 799 s | 0.8377 / 2.324 | 0.4322 / 6.203 | 0.1542 / 20.137 |
-| run7_scratch | same normalisation, random init, 853 s | 0.8017 / 2.642 | 0.4399 / 6.121 | 0.1287 / 18.976 |
+### 2. 跨卷误差跟标签几何，不跟图像纹理（diag11）
+60 个评测 crop，run4（step5000 EMA）per-crop 指标与 per-crop 统计相关：
 
-Closed hypotheses and why:
+| 统计量 | corr(within-3) | corr(height MAE) |
+|---|---|---|
+| 标签 valid 比例 | **+0.834** | −0.784 |
+| 高度场 std | **−0.791** | +0.820 |
+| 高度场 range | −0.750 | +0.769 |
+| 图像 MAD | +0.045 | +0.034 |
+| 梯度幅值 | −0.102 | +0.183 |
 
-1. **Data volume** — doubling the step budget moved the weak scroll by -0.015; mixing the target
-   scroll in raises only the in-domain number (0.1512 -> 0.2759 on w00 itself) and moves r68 by
-   -0.003. Not a budget problem.
-2. **Photometric/contrast augmentation** — run5 loses 0.04 on r67 and does not help r68.
-3. **Label misalignment** — an offset sweep re-measured contrast within +/-24 voxels of the label:
-   every scroll has a strong intensity ridge 5-15 voxels away (atlas 54.0 at 0.0, r67 57.3 at +10.0,
-   r68 71.4 at -4.5, w00 41.8 at +8.5). A +/-6-voxel probe had reported near-zero contrast, which
-   was a measurement artefact. Feeding a constant offset to the model (same weights) peaks at the
-   zero offset for every scroll, so the problem is not a global geometric shift either.
-4. **Input intensity distribution / normalisation** — run7 aligns the marginal distribution of the
-   three scans (raw p1-p99 span 148 / 154 / 124, normalised std 0.252 / 0.259 / 0.275, clip share
-   ~2.1%), which moves w00's normalised mean by 0.10, and buys +0.003 within-3. The measured gap is
-   0.28 (r67->r68) and 0.69 (r67->w00), two orders of magnitude larger.
+| 卷 | within-3 | MAE(vox) | valid | h_std | MAD | gmag |
+|---|---|---|---|---|---|---|
+| r67 (PHerc. 0500P2) | 0.677 | 2.514 | 0.246 | 4.12 | 28.6 | 19.3 |
+| r68 (PHerc. 0841B) | 0.294 | 6.143 | 0.090 | 7.38 | 30.6 | 20.9 |
 
-The run7 experiment is sensitive, so this is not a null result from a dead knob: a normalisation
-**mismatch** costs a lot (run4 weights + crop normalisation at inference: r67 0.8295 -> 0.6321,
-r68 0.4362 -> 0.3803; run7 weights + median/MAD: r67 0.8377 -> 0.7611), while exchanging one
-per-crop statistic for another with matching training is neutral (+/-0.005). The requirement is
-that train and inference use the same function, not that a particular statistic is used.
+（表中为 30 crop 未加权均值，与池化 aggregate 0.8295/0.4362 口径不同，勿混引。）
 
-Note on the baseline: `train_atlas_surface.py:330 normalize_image_uint8` is already per-crop
-(median/MAD), so run7 compares two crop-local normalisations, not a global constant against a
-crop-local one.
-
-Remaining candidates, none of which we have evidence for yet: fibre texture / material structure
-differences between scans, the w00 resampling chain (2.4 µm -> 9.36 µm), GT quality on the weaker
-scrolls, and effective receptive field relative to fibre and stroke scale.
-
-Reproduce:
-
-```bash
-python train_surface_hreg_cropnorm.py --steps 5000 --init hreg_run4/atlas_surface_hreg_s20261226_09000.pt \
-  --sizes 80,128 --pool 900 --lr 6e-4 --out hreg_run7
-python eval_hreg_cropnorm.py --ckpt hreg_run7/atlas_surface_hreg_cropnorm_s20261226_05000.pt \
-  --norm crop --gt-dir <eval npz dir> --out hreg_run7_eval_r68.json
-```
-
-Compliance note: `norm_crop(v)` reads only its argument, with p1/p99 as fixed constants applied
-per crop, so it uses crop-internal voxels only and is not a per-scroll parameter choice. It is the
-crop-local version of the official parent-256 p1/p99 clip-scale normalisation implemented at
-`canonical.py:399 official_normalize(raw, lo, hi)`.
+### 3. 结论（可执行）
+- per-crop median/MAD 归一化已经抹掉全局亮度/对比度 ⇒ `run5` 光度增广必然无效（实测 aggregate 0.5987 < run4 0.6329），该假设**关闭**。
+- r68 的 valid cell 只剩 **9%**、高度场 spread 1.8×：表面近乎垂直/折叠时「单值高度场」参数化病态，这是**表示问题**，不是纹理域偏移。
+- 下一方向只考虑表示/损失：列多值表示、按局部斜率加权、尺度/不确定度头、或把折叠区排除出训练 —— 不再做光度增广或盲目加数据。
+- 证据：`evidence/surface_error_vs_label_geometry.json`；脚本 `outputs/round150-20261226/sB_surface/diag11_tex_vs_label.py`。

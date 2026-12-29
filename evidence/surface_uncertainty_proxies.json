@@ -1,0 +1,67 @@
+{
+ "kind": "surface_uncertainty_proxies",
+ "date": "2026-12-30",
+ "question": "can the surface model tell which of its own plane cells are wrong? (a prerequisite for any uncertainty-weighted constraint layer)",
+ "proxies": {
+  "flip_tta_disagreement": {
+   "script": "trust_map.py",
+   "signal": "std of quantised height over 4 flips (identity/u/v/uv), in voxels",
+   "r67": {
+    "n_crop": 30,
+    "n_cells": 76274,
+    "spearman_mean": 0.018030940539627362,
+    "spearman_median": -0.013203275354671293,
+    "frac_disagree_zero": 0.02674568004824711,
+    "mean_dis": 1.0348374211745504,
+    "mean_err": 2.3355335783288886,
+    "auc_err_gt1_mean": 0.5037451738992079,
+    "auc_err_gt3_mean": 0.5085029191476618
+   },
+   "r68": {
+    "n_crop": 30,
+    "n_cells": 28016,
+    "spearman_mean": 0.038665394492306444,
+    "spearman_median": 0.017988505691881054,
+    "frac_disagree_zero": 0.004033409480296973,
+    "mean_dis": 1.8248217988743969,
+    "mean_err": 6.172942040580671,
+    "auc_err_gt1_mean": 0.49560420519936776,
+    "auc_err_gt3_mean": 0.5188455804867037
+   }
+  },
+  "cross_run_disagreement": {
+   "script": "trust_map2.py",
+   "signal": "|4-flip mean of run4 step9000 - 4-flip mean of run9 step5000|, in voxels",
+   "r67": {
+    "n_crop": 30,
+    "n_cells": 76274,
+    "spearman_mean": -0.015522487106913117,
+    "spearman_median": -0.025162329638784724,
+    "within3_pooled": 0.7173479822744316,
+    "mean_dis": 1.3275854157379972,
+    "mean_err": 2.3225953235171604,
+    "auc_err_gt1_mean": 0.49570526189301906,
+    "auc_err_gt3_mean": 0.49815697644055495
+   },
+   "r68": {
+    "n_crop": 30,
+    "n_cells": 28016,
+    "spearman_mean": 0.0637287343592656,
+    "spearman_median": 0.09758161455642513,
+    "within3_pooled": 0.29975728155339804,
+    "mean_dis": 2.0396826813249573,
+    "mean_err": 5.900514238769841,
+    "auc_err_gt1_mean": 0.5062493049725153,
+    "auc_err_gt3_mean": 0.5138708057149494
+   }
+  }
+ },
+ "verdict": "NEGATIVE - both proxies are indistinguishable from random ranking: Spearman between -0.02 and +0.07, AUC for |err|>3 vox between 0.498 and 0.519 on both scrolls.",
+ "what_it_rules_out": [
+  "weighting surface constraints by flip-TTA or ensemble dispersion",
+  "the first version of a model-disagreement readability risk map"
+ ],
+ "what_it_does_not_rule_out": "physical priors themselves; the failure indicates the error is systematic across scrolls (structural), not aleatoric and self-detectable. It is consistent with the five closed ablations and with the oracle per-crop linear ceiling of 0.3862.",
+ "implication": "a physical-confidence layer would have to be built from externally observable quantities (fibre orientation vs anisotropic-shrink direction, adhesion/contact-pressure proxies, shear amplitude), which requires unwrapped meshes and winding constraints this project does not have.",
+ "note": "the two-checkpoint ensemble does lower R68 MAE slightly (6.27 -> 5.90 vox) without changing within-3 materially; that is ensemble averaging, not calibration."
+}

@@ -1,0 +1,533 @@
+{
+ "kind": "metric_replication",
+ "date": "2026-12-30",
+ "purpose": "recompute the reported surface metrics with a second, independently written implementation, then diff per crop",
+ "inputs": {
+  "ground_truth": "stage8_surface_external_eval/external_npz (60 crops, r67_* / r68_*)",
+  "predictions": "height-field dump of run4 step-9000 EMA weights, norm=mad (dump_pred_hh.py)",
+  "reference": "hreg_run4_eval_9000.json (produced by eval_hreg.py, which imports point_hits/height_metrics/mask_metrics from eval_atlas_surface.py)"
+ },
+ "independence": {
+  "distance": "exact 3D EDT (scipy.ndimage.distance_transform_edt on the inverted mask) instead of a cKDTree nearest-neighbour query",
+  "height": "predicted height read straight off the quantised height field, with an assertion that the rasterisation puts exactly one voxel in every plane column, instead of averaging the rasterised mask",
+  "mask": "confusion counts built by boolean sums, dice/precision/recall computed from them"
+ },
+ "result": {
+  "crops_checked": 60,
+  "crops_matching": 60,
+  "tolerance": 1e-09,
+  "max_abs_diff_aggregates": {
+   "within_3_mean": 0.0,
+   "within_1_mean": 0.0,
+   "height_within_3_mean": 0.0,
+   "height_mae_pooled": 0.0,
+   "dice_macro": 0.0
+  },
+  "verdict": "PASS - agreement to floating-point identity on every crop"
+ },
+ "recomputed": {
+  "r67": {
+   "n_crop": 30,
+   "within_1_mean": 0.40266788300482687,
+   "within_3_mean": 0.8295315295694928,
+   "height_mae_pooled": 2.4577708986892857,
+   "height_within_3_mean": 0.6770218687208895,
+   "dice_macro": 0.05496023022415263,
+   "cells": 76274
+  },
+  "r68": {
+   "n_crop": 30,
+   "within_1_mean": 0.17178613517211266,
+   "within_3_mean": 0.4362250724256735,
+   "height_mae_pooled": 6.268873735607045,
+   "height_within_3_mean": 0.2940239366132961,
+   "dice_macro": 0.010024552059312426,
+   "cells": 28016
+  },
+  "all_within_3_mean": 0.632878300997583
+ },
+ "per_crop": [
+  {
+   "crop": "r67_00",
+   "within_3": 0.276186,
+   "height_within_3": 0.198728,
+   "height_mae": 7.4589,
+   "n_cells": 1887,
+   "n_gt_points": 2339
+  },
+  {
+   "crop": "r67_01",
+   "within_3": 0.734294,
+   "height_within_3": 0.541997,
+   "height_mae": 2.9366,
+   "n_cells": 2393,
+   "n_gt_points": 2499
+  },
+  {
+   "crop": "r67_02",
+   "within_3": 0.726275,
+   "height_within_3": 0.613024,
+   "height_mae": 2.7944,
+   "n_cells": 2411,
+   "n_gt_points": 2550
+  },
+  {
+   "crop": "r67_03",
+   "within_3": 0.766244,
+   "height_within_3": 0.592889,
+   "height_mae": 2.8788,
+   "n_cells": 2503,
+   "n_gt_points": 2601
+  },
+  {
+   "crop": "r67_04",
+   "within_3": 0.908346,
+   "height_within_3": 0.730044,
+   "height_mae": 2.2473,
+   "n_cells": 2493,
+   "n_gt_points": 2564
+  },
+  {
+   "crop": "r67_05",
+   "within_3": 0.655974,
+   "height_within_3": 0.389217,
+   "height_mae": 3.9889,
+   "n_cells": 2374,
+   "n_gt_points": 2494
+  },
+  {
+   "crop": "r67_06",
+   "within_3": 0.914835,
+   "height_within_3": 0.805037,
+   "height_mae": 1.9501,
+   "n_cells": 2462,
+   "n_gt_points": 2548
+  },
+  {
+   "crop": "r67_07",
+   "within_3": 0.804298,
+   "height_within_3": 0.654653,
+   "height_mae": 2.6014,
+   "n_cells": 2525,
+   "n_gt_points": 2606
+  },
+  {
+   "crop": "r67_08",
+   "within_3": 0.816673,
+   "height_within_3": 0.62929,
+   "height_mae": 2.6012,
+   "n_cells": 2506,
+   "n_gt_points": 2591
+  },
+  {
+   "crop": "r67_09",
+   "within_3": 0.869847,
+   "height_within_3": 0.732995,
+   "height_mae": 2.1406,
+   "n_cells": 2558,
+   "n_gt_points": 2620
+  },
+  {
+   "crop": "r67_10",
+   "within_3": 0.76092,
+   "height_within_3": 0.561005,
+   "height_mae": 2.8268,
+   "n_cells": 2508,
+   "n_gt_points": 2564
+  },
+  {
+   "crop": "r67_11",
+   "within_3": 0.758846,
+   "height_within_3": 0.538766,
+   "height_mae": 2.9625,
+   "n_cells": 2528,
+   "n_gt_points": 2600
+  },
+  {
+   "crop": "r67_12",
+   "within_3": 0.765828,
+   "height_within_3": 0.596951,
+   "height_mae": 2.8497,
+   "n_cells": 2558,
+   "n_gt_points": 2622
+  },
+  {
+   "crop": "r67_13",
+   "within_3": 0.817241,
+   "height_within_3": 0.646782,
+   "height_mae": 2.5174,
+   "n_cells": 2548,
+   "n_gt_points": 2610
+  },
+  {
+   "crop": "r67_14",
+   "within_3": 0.834541,
+   "height_within_3": 0.638695,
+   "height_mae": 2.567,
+   "n_cells": 2574,
+   "n_gt_points": 2623
+  },
+  {
+   "crop": "r67_15",
+   "within_3": 0.745634,
+   "height_within_3": 0.584006,
+   "height_mae": 2.7951,
+   "n_cells": 2601,
+   "n_gt_points": 2634
+  },
+  {
+   "crop": "r67_16",
+   "within_3": 0.93731,
+   "height_within_3": 0.744034,
+   "height_mae": 1.9609,
+   "n_cells": 2598,
+   "n_gt_points": 2632
+  },
+  {
+   "crop": "r67_17",
+   "within_3": 0.794073,
+   "height_within_3": 0.589961,
+   "height_mae": 2.6975,
+   "n_cells": 2590,
+   "n_gt_points": 2632
+  },
+  {
+   "crop": "r67_18",
+   "within_3": 0.942716,
+   "height_within_3": 0.800921,
+   "height_mae": 1.7655,
+   "n_cells": 2607,
+   "n_gt_points": 2636
+  },
+  {
+   "crop": "r67_19",
+   "within_3": 0.865565,
+   "height_within_3": 0.713093,
+   "height_mae": 2.1167,
+   "n_cells": 2635,
+   "n_gt_points": 2663
+  },
+  {
+   "crop": "r67_20",
+   "within_3": 0.817908,
+   "height_within_3": 0.691255,
+   "height_mae": 2.2096,
+   "n_cells": 2630,
+   "n_gt_points": 2658
+  },
+  {
+   "crop": "r67_21",
+   "within_3": 0.990545,
+   "height_within_3": 0.904361,
+   "height_mae": 1.5345,
+   "n_cells": 2614,
+   "n_gt_points": 2644
+  },
+  {
+   "crop": "r67_22",
+   "within_3": 0.936723,
+   "height_within_3": 0.769289,
+   "height_mae": 2.0182,
+   "n_cells": 2631,
+   "n_gt_points": 2655
+  },
+  {
+   "crop": "r67_23",
+   "within_3": 0.741777,
+   "height_within_3": 0.549124,
+   "height_mae": 3.2042,
+   "n_cells": 2626,
+   "n_gt_points": 2645
+  },
+  {
+   "crop": "r67_24",
+   "within_3": 0.958097,
+   "height_within_3": 0.797415,
+   "height_mae": 1.9315,
+   "n_cells": 2631,
+   "n_gt_points": 2649
+  },
+  {
+   "crop": "r67_25",
+   "within_3": 0.978971,
+   "height_within_3": 0.901708,
+   "height_mae": 1.4171,
+   "n_cells": 2635,
+   "n_gt_points": 2663
+  },
+  {
+   "crop": "r67_26",
+   "within_3": 0.980863,
+   "height_within_3": 0.861573,
+   "height_mae": 1.5888,
+   "n_cells": 2644,
+   "n_gt_points": 2665
+  },
+  {
+   "crop": "r67_27",
+   "within_3": 0.841229,
+   "height_within_3": 0.715084,
+   "height_mae": 2.2108,
+   "n_cells": 2685,
+   "n_gt_points": 2702
+  },
+  {
+   "crop": "r67_28",
+   "within_3": 0.985415,
+   "height_within_3": 0.904099,
+   "height_mae": 1.4529,
+   "n_cells": 2659,
+   "n_gt_points": 2674
+  },
+  {
+   "crop": "r67_29",
+   "within_3": 0.958771,
+   "height_within_3": 0.914662,
+   "height_mae": 1.2028,
+   "n_cells": 2660,
+   "n_gt_points": 2668
+  },
+  {
+   "crop": "r68_00",
+   "within_3": 0.554177,
+   "height_within_3": 0.252485,
+   "height_mae": 5.7887,
+   "n_cells": 1006,
+   "n_gt_points": 1209
+  },
+  {
+   "crop": "r68_01",
+   "within_3": 0.593817,
+   "height_within_3": 0.424829,
+   "height_mae": 3.9873,
+   "n_cells": 878,
+   "n_gt_points": 938
+  },
+  {
+   "crop": "r68_02",
+   "within_3": 0.675711,
+   "height_within_3": 0.527166,
+   "height_mae": 3.4609,
+   "n_cells": 681,
+   "n_gt_points": 774
+  },
+  {
+   "crop": "r68_03",
+   "within_3": 0.143478,
+   "height_within_3": 0.053176,
+   "height_mae": 6.9102,
+   "n_cells": 677,
+   "n_gt_points": 690
+  },
+  {
+   "crop": "r68_04",
+   "within_3": 0.513973,
+   "height_within_3": 0.362671,
+   "height_mae": 4.0719,
+   "n_cells": 659,
+   "n_gt_points": 823
+  },
+  {
+   "crop": "r68_05",
+   "within_3": 0.287764,
+   "height_within_3": 0.184022,
+   "height_mae": 7.6016,
+   "n_cells": 1114,
+   "n_gt_points": 1324
+  },
+  {
+   "crop": "r68_06",
+   "within_3": 0.466112,
+   "height_within_3": 0.27551,
+   "height_mae": 6.0892,
+   "n_cells": 588,
+   "n_gt_points": 841
+  },
+  {
+   "crop": "r68_07",
+   "within_3": 0.35438,
+   "height_within_3": 0.279783,
+   "height_mae": 5.8473,
+   "n_cells": 1108,
+   "n_gt_points": 1267
+  },
+  {
+   "crop": "r68_08",
+   "within_3": 0.430634,
+   "height_within_3": 0.300493,
+   "height_mae": 5.3133,
+   "n_cells": 1015,
+   "n_gt_points": 1247
+  },
+  {
+   "crop": "r68_09",
+   "within_3": 0.368783,
+   "height_within_3": 0.23161,
+   "height_mae": 6.6527,
+   "n_cells": 1006,
+   "n_gt_points": 1307
+  },
+  {
+   "crop": "r68_10",
+   "within_3": 0.748286,
+   "height_within_3": 0.64851,
+   "height_mae": 2.7834,
+   "n_cells": 973,
+   "n_gt_points": 1021
+  },
+  {
+   "crop": "r68_11",
+   "within_3": 0.454753,
+   "height_within_3": 0.29646,
+   "height_mae": 5.5212,
+   "n_cells": 904,
+   "n_gt_points": 1315
+  },
+  {
+   "crop": "r68_12",
+   "within_3": 0.586156,
+   "height_within_3": 0.464419,
+   "height_mae": 3.6962,
+   "n_cells": 534,
+   "n_gt_points": 679
+  },
+  {
+   "crop": "r68_13",
+   "within_3": 0.44847,
+   "height_within_3": 0.311089,
+   "height_mae": 5.7011,
+   "n_cells": 1019,
+   "n_gt_points": 1242
+  },
+  {
+   "crop": "r68_14",
+   "within_3": 0.504673,
+   "height_within_3": 0.300239,
+   "height_mae": 6.2254,
+   "n_cells": 836,
+   "n_gt_points": 1284
+  },
+  {
+   "crop": "r68_15",
+   "within_3": 0.336811,
+   "height_within_3": 0.191651,
+   "height_mae": 9.3835,
+   "n_cells": 1054,
+   "n_gt_points": 1342
+  },
+  {
+   "crop": "r68_16",
+   "within_3": 0.282235,
+   "height_within_3": 0.178209,
+   "height_mae": 8.7565,
+   "n_cells": 1083,
+   "n_gt_points": 1396
+  },
+  {
+   "crop": "r68_17",
+   "within_3": 0.438435,
+   "height_within_3": 0.314985,
+   "height_mae": 5.4833,
+   "n_cells": 654,
+   "n_gt_points": 869
+  },
+  {
+   "crop": "r68_18",
+   "within_3": 0.402448,
+   "height_within_3": 0.229952,
+   "height_mae": 7.8796,
+   "n_cells": 1035,
+   "n_gt_points": 1307
+  },
+  {
+   "crop": "r68_19",
+   "within_3": 0.321908,
+   "height_within_3": 0.225685,
+   "height_mae": 7.2166,
+   "n_cells": 1059,
+   "n_gt_points": 1342
+  },
+  {
+   "crop": "r68_20",
+   "within_3": 0.259098,
+   "height_within_3": 0.189137,
+   "height_mae": 7.9401,
+   "n_cells": 1031,
+   "n_gt_points": 1374
+  },
+  {
+   "crop": "r68_21",
+   "within_3": 0.306597,
+   "height_within_3": 0.172257,
+   "height_mae": 8.1364,
+   "n_cells": 1103,
+   "n_gt_points": 1334
+  },
+  {
+   "crop": "r68_22",
+   "within_3": 0.503145,
+   "height_within_3": 0.272727,
+   "height_mae": 6.199,
+   "n_cells": 924,
+   "n_gt_points": 1272
+  },
+  {
+   "crop": "r68_23",
+   "within_3": 0.77145,
+   "height_within_3": 0.575926,
+   "height_mae": 2.9427,
+   "n_cells": 1080,
+   "n_gt_points": 1317
+  },
+  {
+   "crop": "r68_24",
+   "within_3": 0.571686,
+   "height_within_3": 0.38961,
+   "height_mae": 4.6339,
+   "n_cells": 924,
+   "n_gt_points": 1109
+  },
+  {
+   "crop": "r68_25",
+   "within_3": 0.366306,
+   "height_within_3": 0.246858,
+   "height_mae": 5.8604,
+   "n_cells": 1114,
+   "n_gt_points": 1294
+  },
+  {
+   "crop": "r68_26",
+   "within_3": 0.31099,
+   "height_within_3": 0.188053,
+   "height_mae": 9.3292,
+   "n_cells": 904,
+   "n_gt_points": 1283
+  },
+  {
+   "crop": "r68_27",
+   "within_3": 0.356872,
+   "height_within_3": 0.230924,
+   "height_mae": 8.2284,
+   "n_cells": 996,
+   "n_gt_points": 1317
+  },
+  {
+   "crop": "r68_28",
+   "within_3": 0.326394,
+   "height_within_3": 0.241021,
+   "height_mae": 6.4988,
+   "n_cells": 1058,
+   "n_gt_points": 1345
+  },
+  {
+   "crop": "r68_29",
+   "within_3": 0.401211,
+   "height_within_3": 0.261261,
+   "height_mae": 6.1528,
+   "n_cells": 999,
+   "n_gt_points": 1321
+  }
+ ],
+ "what_this_settles": "the reported numbers are not an artefact of the metric code: a different algorithm reproduces them exactly. The remaining uncertainty is the evaluation support (sparse GT point sets), not arithmetic.",
+ "side_finding": "mask dice is 0.055 macro on r67 and 0.010 on r68 because the predicted surface is a dense height field while the GT is a sparse point set; dice/precision/recall are therefore not interpretable as segmentation quality in this regime and should not be quoted as such."
+}

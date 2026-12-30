@@ -830,3 +830,49 @@ cd /mnt/win/vesuvius/outputs/round150-20261226/sB_surface
 ```
 
 边界：零样本、无标签、4 个未见卷 16 patch；0.405 / 0.692 均为诊断数字（含 oracle 标量），**不是**可提交指标。
+
+## 14. 2026-12-30 收尾：缺的那一半是「板层混叠（aliasing）」，不是帧记账
+
+第 13 节留下一个问题：帧的绝对深度项（约一个板层周期）到底是（a）窗口坐标记账问题，还是（b）模型真的看错板层？这一节用 patch 自带的几何元数据直接排除（a）。
+
+**数据侧事实（`stage2_multiscroll_data` 的 npz `meta`）**：每个 patch 带 `crop_bbox_zyx`、`flat_y0/flat_x0`、`voxel_um=9.596`、`volume_scale=2`；相邻 patch（如 0139 `p00`/`p01`）在 flat 空间平移 **64 vox**（128 窗口、50% 重叠），z 原点只差 **5 vox**。⇒ 窗口的原点信息**是已知的**，理论上可把局部高度换回全局。
+
+**检验**：把第 13 节的逐 patch 常数 `d = median(cen − A)`（A = BFS 跟踪板层平面）与各自 patch 的 `crop_bbox_zyx[0]` 对齐（25 patch / 4 卷）：
+
+| 量 | 值 |
+|---|---|
+| corr(d, z0) 全池 | **0.003** |
+| d 全池 std | **23.86 vox** |
+| 逐卷 d_std（0814 / 0139 / 0500P2 / 0841） | 10.96 / 27.74 / 9.80 / 29.04 vox |
+| 逐卷 corr(d, z0)（6 patch 级） | −0.50 / −0.01 / −0.59 / −0.48 |
+
+⇒ `d` 与窗口 z 原点**无关**（全池相关 0.003），所以这不是坐标记账能消掉的常数；它是**逐窗口约 1–2 个板层周期（10–29 vox）的、方向随窗口变**的错位。
+
+**解释**：BFS 的种子取「离预测中位高最近的那条板层」，因此跟踪到的板层身份是**由预测自己选的**；即便如此 `d` 仍散开 ±24 vox ⇒ 说明**预测在不同窗口锁定到不同的板层**——这是**周期性纹理上的混叠（aliasing）**：纸层在 z 向近似周期序列（本池实测周期 10.5–15 vox），网络看到的是「某条板层」，但**无法确定是哪一条**；第 13 节的圆统计 R = 0.311 正对应「部分量化但不整齐」。
+
+这解释了三件事：
+
+1. 为什么形状项很好（3.4 vox）而绝对项很差（0.148）：形状是被纹理**调制**的，绝对相位不是。
+2. 为什么所有「逐 crop」招式都停在 0.15–0.40：混叠是**信息缺失**，不是容量或正则问题；加数据、加增广、改损失都不会改变一个周期内的多解。
+3. 为什么 TTA 只有 +0.03：翻转平均没有提供任何**新的相位信息**。
+
+**两条出路（下一阶段预注册，按代价排序）**
+
+| 方案 | 做法 | 判据 | 代价 |
+|---|---|---|---|
+| **A. 目标改成「相对板层」** | 标签从「窗口内绝对高度」改为 `cen − Z_track`（相对最近板层曲面的残差），预测在相对域学习，推理时再用跟踪面还原 | 留一卷 zero-shot within-5 ≥ 0.55（相对域 within-3 ≥ 0.7） | 预处理加 BFS 跟踪（0.75 s/patch），训练一次 |
+| **B. 卷级全局帧** | 用 `crop_bbox` + 50% 重叠把相邻窗口的板层曲面链成整卷帧，取本窗口局部切片作参考 | 同上，且要求跨窗口一致（相邻窗口预测差 < 5 vox） | 需读整卷 zarr（算力/time 大） |
+
+**结论（本轮最终）**：Progress 12 月轮可提交的诚实结论是——**表面高度分支的剩余误差已被定位为「周期性板层的相位混叠」，是信息缺失而非模型容量问题**；下一步按 A 方案（相对板层目标）实现，B 方案作为卷级兜底。本轮不宣称跨卷泛化已解决。
+
+复现：
+
+```bash
+cd /mnt/win/vesuvius/outputs/round150-20261226/sB_surface
+/mnt/win/vesuvius/.venv/bin/python -B diag41_scroll_calibration.py --patches 6  # 0.126 raw / 0.446 oracle / 0.114 per-scroll calib
+/mnt/win/vesuvius/.venv/bin/python -B - <<'PY'   # d 与 z0 的相关性（§14 表）
+import json,numpy as np,os
+d=json.load(open('/tmp/diag41.json'))['patches']; root='/mnt/win/vesuvius/outputs/3dink_train_20261224/stage2_multiscroll_data'
+rows=[(r['scroll'], r['d'], json.loads(str(np.load(os.path.join(root,r['scroll'],'npz','patches',r['patch']),allow_pickle=False)['meta']))['crop_bbox_zyx'][0]) for r in d]
+print(np.corrcoef([x[1] for x in rows],[x[2] for x in rows])[0,1])
+```

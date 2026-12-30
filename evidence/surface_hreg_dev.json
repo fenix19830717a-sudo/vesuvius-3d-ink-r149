@@ -913,6 +913,89 @@
      "fraction": "3-9%"
     }
    }
+  },
+  "sheet_localization_20261230": {
+   "protocol": "single-layer ink columns (<=3 vox) in 80x128x128 ink windows; within-5 = 5 voxels ~45um; 3D head leave-one-scroll-out; zero-shot uses run4 step9000 EMA (trained on 27 atlas scrolls)",
+   "routes": {
+    "hessian_sheetness_argmax": {
+     "cross_scroll_within5": [
+      0.011,
+      0.458
+     ],
+     "script": "diag26_hessian_sheetness.py"
+    },
+    "per_column_1d_profile_cnn": {
+     "train_mae_vox": 10.3,
+     "cross_scroll_within5": [
+      0.022,
+      0.136
+     ],
+     "script": "diag30_sheet_head_inkcontract.py"
+    },
+    "3d_unet_ink_supervision": {
+     "in_domain_train_loss": [
+      0.021,
+      0.023
+     ],
+     "in_domain_mae_vox": 1.7,
+     "folds": {
+      "holdout_0814": {
+       "within5": 0.1343,
+       "mae": 33.29,
+       "med_signed": 32.53
+      },
+      "holdout_0139": {
+       "within5": 0.1616,
+       "mae": 28.1,
+       "med_signed": 26.88
+      }
+     },
+     "script": "train_ink_sheet_h3d.py"
+    },
+    "run4_zero_shot_with_calibration": {
+     "raw": {
+      "within5": 0.1632,
+      "mae": 21.04
+     },
+     "offset": {
+      "within5": 0.2979,
+      "mae": 14.0
+     },
+     "oracle_affine": {
+      "within5": 0.2238,
+      "mae": 13.89
+     },
+     "per_scroll_offset_within5": {
+      "PHerc.0139": 0.203,
+      "PHerc.0500P2": 0.428,
+      "PHerc.0814": 0.215,
+      "PHerc.1667": 0.42
+     },
+     "corr_median_per_scroll": {
+      "PHerc.0139": 0.551,
+      "PHerc.0500P2": 0.127,
+      "PHerc.0814": 0.308,
+      "PHerc.1667": 0.037
+     },
+     "script": "diag32_calibrated_sheet.py"
+    }
+   },
+   "criterion": "within-5 >= 0.70",
+   "best_deployable": 0.298,
+   "verdict": "no cheap route reaches the bar; failure mode is wrong-lamina assignment (median signed error 26-33 vox, within-2 only 0.07-0.09), not precision",
+   "bottleneck": "cross-scroll appearance: per-voxel intensity is uninformative (raw AUC 0.407-0.618) and lamina contrast spans 0.077-1.442; in-domain fit is 1.7 vox",
+   "next_ranked": [
+    "order-consistent sheet assignment (structured monotone wrap stack), criterion within-5>=0.70 LOO, 4-6 h",
+    "label-free test-time adaptation per scroll, criterion +0.10 within-5 with no regression on 0139, 2-4 h",
+    "upstream contrast/resolution (2x upsample input), criterion +5pp within-5, 3-5 h"
+   ],
+   "pitfalls": [
+    "HReg(1,1) builds a degenerate net (stem_channels=1, 1-channel head): loss looks fine while pred_std=0.0",
+    "head is direct regression, not soft-argmax",
+    "eval must not apply the (S-1) scaling twice (inflates MAE 79x)",
+    "supervision mask must be cnt<=3 single-layer columns; all-ink column centroids sit between wraps and stall in-domain loss at 0.16-0.29",
+    "never import HReg from train_surface_hreg (module-level argparse)"
+   ]
   }
  },
  "stop_loss": {
@@ -981,8 +1064,9 @@
   },
   "item_12b": {
    "status": "open",
-   "refined": "per-column height head with 3D lateral context required",
-   "criterion": "single-layer column subset within-5 >= 0.70"
+   "refined": "3D head alone is insufficient; needs order-consistent assignment and/or appearance adaptation",
+   "criterion": "within-5 >= 0.70 on single-layer columns, leave-one-scroll-out",
+   "evidence": "diagnostics.sheet_localization_20261230"
   }
  }
 }

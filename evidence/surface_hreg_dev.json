@@ -259,6 +259,30 @@
    "step": 4,
    "n_patches": 8,
    "note": "naive neighbour cross-correlation integration fails (drift); a proper lamina segmentation + global surface fit is the pre-registered next step"
+  },
+  "diag39_ridge_plane": {
+   "raw_within5": 0.1482,
+   "tracked_plane_oracle_scalar_within5": 0.4053,
+   "tracked_plane_cross_patch_scalar_within5": 0.1517,
+   "tracked_surface_oracle_scalar_within5": 0.3328,
+   "tracked_frac": 0.9706,
+   "plane_corr_vs_oracle_plane": -0.8845,
+   "n_patches": 16,
+   "note": "BFS lamina ridge growth (coverage 97%) recovers the frame SHAPE (0.148->0.405 with an oracle scalar) but the scalar is not determined by the input (cross-patch scalar 0.152)"
+  },
+  "diag40_period_quantisation": {
+   "period_median_vox": 12.0,
+   "resid_abs_median_vox": 3.37,
+   "c0_abs_median_vox": 10.66,
+   "c0_over_period_per_scroll": {
+    "PHerc.0139": 1.24,
+    "PHerc.0500P2": 0.88,
+    "PHerc.0814": 0.12,
+    "PHerc.1667": 1.11
+   },
+   "R_resid_mod_mean": 0.311,
+   "n_patches": 15,
+   "note": "after removing the best plane the residual is 3.4 vox (the shape term); the missing constant is about one lamina period but only partially quantised (R=0.31), so snapping to the nearest lamella does not solve it"
   }
  },
  "verdict": {
@@ -1108,12 +1132,14 @@
   }
  },
  "diag_summary": {
-  "headline": "zero-shot error on unseen scrolls decomposes into shape (0.68, transferable) and depth plane (0.15, not transferable and not recoverable from the prediction)",
+  "headline": "zero-shot error on unseen scrolls decomposes into shape (0.68, transferable) and absolute depth frame (~1 lamina period, tilt partly recoverable 0.405, absolute term not identifiable from a single crop)",
   "date": "2026-12-30",
   "reproduce": [
    "diag36_error_plane.py",
    "diag37_shape_vs_plane.py",
-   "diag38_plane_tracking.py --patches 2 --step 4"
+   "diag38_plane_tracking.py --patches 2 --step 4",
+   "diag39_ridge_plane.py --patches 4",
+   "diag40_period_quantisation.py --patches 4"
   ]
  }
 }

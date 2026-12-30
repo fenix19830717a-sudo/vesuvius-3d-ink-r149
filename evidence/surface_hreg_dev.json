@@ -221,6 +221,44 @@
     "r68_mae": 0.006
    },
    "verdict": "branch is inert at inference too: zeroing the learned gain changes within-3 by <=0.005 and MAE by <=0.03 vox"
+  },
+  "diag36_error_plane": {
+   "raw_within5": 0.1482,
+   "oracle_error_plane_within5": 0.692,
+   "ridge_within5": 0.0156,
+   "plane_ridge_within5": 0.1468,
+   "n_patches": 16,
+   "note": "one 3-parameter plane fitted to the error on GT single-layer columns lifts within-5 0.148->0.692; label-free ridge on the prediction does not (0.016-0.42) => the frame is not readable from the prediction"
+  },
+  "diag37_shape_vs_plane": {
+   "abs_within5": 0.1482,
+   "shape_within5": 0.683,
+   "shape_mae_vox": [
+    3.55,
+    5.27
+   ],
+   "per_scroll_shape_within5": {
+    "PHerc.0139": 0.699,
+    "PHerc.0500P2": 0.666,
+    "PHerc.0814": 0.688,
+    "PHerc.1667": 0.779
+   },
+   "off_diff_abs_median_vox": [
+    2.05,
+    12.42
+   ],
+   "n_patches": 16,
+   "note": "each field detrended by its own best-fit plane: sheet shape transfers across scrolls at 0.68 / 3.6-5.3 vox; the plane does not"
+  },
+  "diag38_plane_tracking": {
+   "raw_within5": 0.1427,
+   "oracle_plane_within5": 0.7841,
+   "tracked_plane_within5": 0.1689,
+   "plane_corr_median": 0.7382,
+   "lag": 6,
+   "step": 4,
+   "n_patches": 8,
+   "note": "naive neighbour cross-correlation integration fails (drift); a proper lamina segmentation + global surface fit is the pre-registered next step"
   }
  },
  "verdict": {
@@ -1068,5 +1106,14 @@
    "criterion": "within-5 >= 0.70 on single-layer columns, leave-one-scroll-out",
    "evidence": "diagnostics.sheet_localization_20261230"
   }
+ },
+ "diag_summary": {
+  "headline": "zero-shot error on unseen scrolls decomposes into shape (0.68, transferable) and depth plane (0.15, not transferable and not recoverable from the prediction)",
+  "date": "2026-12-30",
+  "reproduce": [
+   "diag36_error_plane.py",
+   "diag37_shape_vs_plane.py",
+   "diag38_plane_tracking.py --patches 2 --step 4"
+  ]
  }
 }

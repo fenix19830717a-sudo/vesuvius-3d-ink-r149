@@ -283,6 +283,28 @@
    "R_resid_mod_mean": 0.311,
    "n_patches": 15,
    "note": "after removing the best plane the residual is 3.4 vox (the shape term); the missing constant is about one lamina period but only partially quantised (R=0.31), so snapping to the nearest lamella does not solve it"
+  },
+  "diag41_scroll_calibration": {
+   "raw_within5": 0.1258,
+   "oracle_scalar_within5": 0.4464,
+   "per_scroll_calibration_within5": 0.1141,
+   "d_std_within_scroll_median_vox": 10.96,
+   "d_std_across_scrolls_vox": 15.32,
+   "n_patches": 25,
+   "n_calib_median": 5,
+   "note": "calibrating the scalar from other windows of the SAME scroll does not transfer (0.114 vs 0.126 raw): the offset is a per-window quantity, not a scroll constant"
+  },
+  "diag42_offset_vs_geometry": {
+   "corr_d_vs_crop_z0_global": 0.003,
+   "d_std_vox": 23.86,
+   "per_scroll_corr_d_vs_z0": {
+    "PHerc.0139": -0.503,
+    "PHerc.0500P2": -0.005,
+    "PHerc.0814": -0.586,
+    "PHerc.1667": -0.481
+   },
+   "n_patches": 25,
+   "note": "the per-window offset is not explained by the window z origin (known from crop_bbox_zyx), so it is not coordinate bookkeeping; it is a per-window lamella-index (aliasing) error of about one to two lamina periods"
   }
  },
  "verdict": {
@@ -1132,14 +1154,19 @@
   }
  },
  "diag_summary": {
-  "headline": "zero-shot error on unseen scrolls decomposes into shape (0.68, transferable) and absolute depth frame (~1 lamina period, tilt partly recoverable 0.405, absolute term not identifiable from a single crop)",
+  "headline": "zero-shot sheet height on unseen scrolls: shape transfers (0.68, 3.4 vox) while the absolute depth term is a per-window lamella-index (aliasing) error of ~1-2 periods that no per-crop method, augmentation or TTA can remove; fix requires either relative-to-lamina targets or a scroll-level global frame",
   "date": "2026-12-30",
   "reproduce": [
    "diag36_error_plane.py",
    "diag37_shape_vs_plane.py",
    "diag38_plane_tracking.py --patches 2 --step 4",
    "diag39_ridge_plane.py --patches 4",
-   "diag40_period_quantisation.py --patches 4"
+   "diag40_period_quantisation.py --patches 4",
+   "diag41_scroll_calibration.py --patches 6"
+  ],
+  "next": [
+   "A: relative-to-lamina labels (cen - Z_track) with BFS ridge tracking at load time",
+   "B: scroll-level global frame from crop_bbox + overlapping windows"
   ]
  }
 }

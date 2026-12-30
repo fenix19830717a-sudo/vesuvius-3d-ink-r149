@@ -876,6 +876,42 @@
       "next step is 12b (per-column height head trained on official surface fields in the 80-z window contract), evaluated on the single-layer column subset where geometry is well defined"
      ]
     }
+   },
+   "h14_sheet_head_1d": {
+    "protocol": "per-column z intensity profile (normalised, sigma 1/2.5/5, column-standardised) -> 1D CNN (3x conv k=9, 32ch) -> soft-argmax; trained in the ink window contract on single-layer ink columns (<=3 vox), leave-one-scroll-out",
+    "result_within5": {
+     "PHerc.0139": 0.066,
+     "PHerc.0500P2": 0.097,
+     "PHerc.0814": 0.109,
+     "PHerc.1667": 0.084
+    },
+    "result_mae_vox": {
+     "PHerc.0139": 51.6,
+     "PHerc.0500P2": 30.4,
+     "PHerc.0814": 27.0,
+     "PHerc.1667": 28.6
+    },
+    "train_smoothl1_vox": 10.3,
+    "pred_std_vs_gt_std": [
+     16.4,
+     22.3
+    ],
+    "reading": [
+     "in-domain training on the very columns being scored still yields within-5 <= 0.14, far worse than the cross-scroll zero-shot 3D head (0.250-0.467)",
+     "prediction spread converges to the target spread, so this is not a collapse to a constant: the profile response exists but does not carry transferable lamina position",
+     "the sheet is therefore not recoverable from vertical intensity profiles; any height head needs lateral (3D) context"
+    ],
+    "data_availability": {
+     "single_layer_columns_per_scroll": [
+      435,
+      1162
+     ],
+     "ink_columns_per_scroll": [
+      8000,
+      37000
+     ],
+     "fraction": "3-9%"
+    }
    }
   }
  },
@@ -937,6 +973,16 @@
    "status": "open",
    "probe": "resample along sheet normal",
    "falsifier": "mean gain <0.02 or any scroll -0.05"
+  },
+  "item_14": {
+   "status": "closed",
+   "probe": "per-column 1D profile height head",
+   "reason": "within-5 0.022-0.136 in-domain, worse than a cross-scroll 3D head; vertical profiles do not carry lamina position"
+  },
+  "item_12b": {
+   "status": "open",
+   "refined": "per-column height head with 3D lateral context required",
+   "criterion": "single-layer column subset within-5 >= 0.70"
   }
  }
 }

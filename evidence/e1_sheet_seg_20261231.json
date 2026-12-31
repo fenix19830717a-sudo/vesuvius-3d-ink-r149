@@ -1,0 +1,301 @@
+{
+  "generated": "2026-12-31",
+  "scope": "DEV evidence only; no official attainment claim; self-declared two-scroll gate FAILS",
+  "protocol": {
+    "train_pool": {
+      "manifest": "outputs/3dink_train_20261224/stage8_atlas_expanded/manifest.json",
+      "n_scrolls": 13,
+      "n_crops": 2487,
+      "excluded": [
+        "PHerc0306B",
+        "PHerc1447"
+      ]
+    },
+    "pool_heldout": {
+      "scrolls": [
+        "PHerc0813",
+        "PHerc1218"
+      ],
+      "crops_per_scroll": 20
+    },
+    "external_eval": {
+      "r67": {
+        "scroll": "PHerc. 0500P2",
+        "crops": 30
+      },
+      "r68": {
+        "scroll": "PHerc. 0841B",
+        "crops": 30
+      },
+      "usage": "external evaluation only; never train/finetune/distill"
+    },
+    "harness_sanity": {
+      "r67": {
+        "w1": 1.0,
+        "mae": 0.2418
+      },
+      "r68": {
+        "w1": 1.0,
+        "mae": 0.2113
+      }
+    }
+  },
+  "runs": {
+    "run1_bs4": {
+      "r67_soft": [
+        0.8438,
+        1.68
+      ],
+      "r68_soft": [
+        0.566,
+        3.724
+      ],
+      "ho_0813_local4": [
+        0.6951,
+        3.215
+      ],
+      "ho_1218_local4": [
+        0.6988,
+        3.559
+      ]
+    },
+    "run4_band1_pw3": {
+      "r67": [
+        0.8209612712064399,
+        1.842828811203536
+      ],
+      "r68": [
+        0.5174900057110223,
+        3.888876467598533
+      ],
+      "heldout_agg": [
+        0.7030506814824513,
+        2.958338878149778
+      ],
+      "gate_pass": false,
+      "train_seconds": 4317.29,
+      "peak_vram_mb": 4617.2
+    },
+    "run6_pw3": {
+      "r67_diag55": [
+        0.8037,
+        1.957
+      ],
+      "r68_soft": [
+        0.5674,
+        3.458
+      ],
+      "ho_0813_local4": [
+        0.7984,
+        2.299
+      ],
+      "ho_1218_local4": [
+        0.7759,
+        2.887
+      ],
+      "debiased": {
+        "r67": 0.8684,
+        "r68": 0.7067
+      }
+    },
+    "run7_farw4": {
+      "r67_diag55": [
+        0.8059,
+        1.912
+      ],
+      "r68_soft": [
+        0.5932,
+        3.197
+      ],
+      "ho_0813_wmedian": [
+        0.8018,
+        2.227
+      ],
+      "ho_1218_wmedian": [
+        0.7826,
+        2.609
+      ],
+      "debiased": {
+        "r67": 0.8686,
+        "r68": 0.7166
+      },
+      "best_shift": {
+        "r67": 0.8802,
+        "r68": 0.7692
+      },
+      "bias_frac": {
+        "r67": 0.485,
+        "r68": 0.519
+      }
+    }
+  },
+  "decode_selection": {
+    "fitted_on": "pool held-out scrolls only; R67/R68 reported, never fitted",
+    "fixed_decode_local6": {
+      "run4": {
+        "r67": [
+          0.8198,
+          1.876
+        ],
+        "r68": [
+          0.4856,
+          4.119
+        ],
+        "heldout": [
+          0.7732,
+          2.643
+        ]
+      },
+      "run3": {
+        "r67": [
+          0.8177,
+          1.91
+        ],
+        "r68": [
+          0.5413,
+          3.997
+        ],
+        "heldout": [
+          0.7958,
+          2.47
+        ]
+      }
+    },
+    "threshold_rule": {
+      "run4": {
+        "stat": "peak_minus_mean_abs",
+        "tau": 1.0196,
+        "r67": [
+          0.819,
+          1.871
+        ],
+        "r68": [
+          0.4722,
+          4.186
+        ],
+        "heldout": [
+          0.7748,
+          2.651
+        ]
+      },
+      "run3": {
+        "stat": "prob_mean",
+        "tau": 0.0473,
+        "r67": [
+          0.8169,
+          1.916
+        ],
+        "r68": [
+          0.5145,
+          4.117
+        ],
+        "heldout": [
+          0.798,
+          2.471
+        ]
+      }
+    },
+    "oracle_upper_bound_not_legal": {
+      "run4": {
+        "r67": [
+          0.8966,
+          1.521
+        ],
+        "r68": [
+          0.748,
+          2.456
+        ],
+        "ho_0813": [
+          0.7722,
+          2.523
+        ],
+        "ho_1218": [
+          0.7905,
+          2.655
+        ]
+      },
+      "run3": {
+        "r67": [
+          0.8998,
+          1.47
+        ],
+        "r68": [
+          0.7523,
+          2.58
+        ],
+        "ho_0813": [
+          0.8149,
+          2.209
+        ],
+        "ho_1218": [
+          0.7919,
+          2.664
+        ]
+      }
+    },
+    "test_set_tuning_note": "softsqrt is the worst decode on pool held-out scrolls for three checkpoints (run4 0.387/0.432, run1 0.181/0.232); the 0.8589/0.6951 configuration is test-set tuning"
+  },
+  "label_semantics": {
+    "valid_frac": {
+      "r67": 0.246,
+      "r68": 0.09,
+      "pool": 0.989,
+      "pool_heldout": 0.986
+    },
+    "plane_resid_vox": {
+      "r67": 0.66,
+      "r68": 0.75,
+      "pool_n200": 2.93,
+      "pool": 3.44
+    },
+    "pred_vs_gt_roughness": {
+      "pool": 1.04,
+      "r67": 2.42,
+      "r68": 3.74
+    },
+    "conclusion": "pool metric and gate metric are not comparable; train against contract-matched (sparse, low-order) targets"
+  },
+  "atlas_cross_check": {
+    "best_adapter": {
+      "variant": "cc_center",
+      "r67": [
+        0.569,
+        3.709
+      ],
+      "r68": [
+        0.236,
+        8.668
+      ]
+    },
+    "constant_centre_baseline_r68": 0.278,
+    "mass_in_win25": [
+      0.38,
+      0.43
+    ],
+    "n_components": [
+      51,
+      167
+    ],
+    "conclusion": "community ATLAS model is not a shortcut under our protocol; failure mode is multi-sheet aliasing"
+  },
+  "ink_stage": {
+    "model": "STOS E-INK-1",
+    "weights_sha256_verified": true,
+    "input": "128^3 window",
+    "output_stride": 4,
+    "prob_shape": [
+      32,
+      32,
+      32
+    ],
+    "frac_gt_0.5": 0.000885,
+    "bbox_zyx": [
+      13056,
+      4608,
+      4224,
+      13184,
+      4736,
+      4352
+    ]
+  }
+}

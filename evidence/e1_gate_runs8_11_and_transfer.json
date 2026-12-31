@@ -1,0 +1,142 @@
+{
+ "generated_at": "2026-12-31T21:07+08:00",
+ "protocol": "frozen selection (pool held-out 40 + pool_train 200) + gate on R67/R68 external only",
+ "gates": {
+  "run8_plane_rob": {
+   "r67": [
+    0.8375,
+    1.7813
+   ],
+   "r68": [
+    0.3433,
+    6.6266
+   ],
+   "pass": false
+  },
+  "run8_quad_rob": {
+   "r67": [
+    0.9373,
+    1.1944
+   ],
+   "r68": [
+    0.5383,
+    3.7177
+   ],
+   "pass": false
+  },
+  "run9_quadrob_tilt40": {
+   "r67": [
+    0.9214,
+    1.2162
+   ],
+   "r68": [
+    0.6403,
+    3.0232
+   ],
+   "pass": false
+  },
+  "run10_quadrob_tilt60": {
+   "r67": [
+    0.923,
+    1.2491
+   ],
+   "r68": [
+    0.6433,
+    3.0018
+   ],
+   "pass": false
+  },
+  "run11_indep_tilt40": {
+   "r67": [
+    0.8969,
+    1.336
+   ],
+   "r68": [
+    0.6239,
+    3.0066
+   ],
+   "pass": false
+  },
+  "ens_run9_run10": {
+   "r67": [
+    0.9299,
+    1.2148
+   ],
+   "r68": [
+    0.6443,
+    2.935
+   ],
+   "pass": false
+  },
+  "ens_run8_run9_run10": {
+   "r67": [
+    0.9347,
+    1.1874
+   ],
+   "r68": [
+    0.6196,
+    3.0246
+   ],
+   "pass": false
+  },
+  "ens_run9_run10_run11": {
+   "r67": [
+    0.9276,
+    1.1796
+   ],
+   "r68": [
+    0.6204,
+    2.879
+   ],
+   "pass": false
+  },
+  "ens_run10_run11": {
+   "r67": [
+    0.9201,
+    1.2224
+   ],
+   "r68": [
+    0.5886,
+    2.9705
+   ],
+   "pass": false
+  }
+ },
+ "transfer_PHerc0139_w016": {
+  "weights_sha256": "4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833",
+  "alignment": "transform 20260102150214-to-20250728140407-r2 (scale ~-0.257, x/y flip) -> x2537..4298 y2905..3873 z6500..6987",
+  "window_C": {
+   "z": [
+    6656,
+    6848
+   ],
+   "y": [
+    2944,
+    3264
+   ],
+   "x": [
+    3200,
+    3584
+   ],
+   "n": 1537784,
+   "pos": 534316,
+   "neg": 1003468
+  },
+  "metrics": {
+   "k0": 0.4296,
+   "k1": 0.4337,
+   "k8": 0.478,
+   "auprc_k1": 0.3146,
+   "ba_k1": 0.4936,
+   "macro_f1_k1": 0.4413
+  },
+  "sanity": {
+   "inverse_polarity": 0.5688,
+   "flip_x": 0.519,
+   "flip_y": 0.564,
+   "flip_xy": 0.366,
+   "ct_vs_ink_max3_auroc": 0.5415
+  },
+  "conclusion": "v4 does not transfer across scroll at 9um (AUROC 0.434); previous 0.5399 was a wrong mapping (void)"
+ }
+}

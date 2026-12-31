@@ -8,14 +8,16 @@ script (`candidate_infer.py`), model config, training-data coordinate manifest (
 code (`vendor/villa`, MIT), and tests.
 
 **Candidate weight — v4 (`extra867_ft_s42_500`, the fixed Jan-2027 submission candidate):**
+- **the shipped / inference weight is the model-only extract** (identical weights, `{'model': state_dict}`),
+  SHA256 `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833` (407,914,179 bytes);
+  in the frozen package it is `weights/candidate_model.pth`. It is published as 130 base64 parts
+  under `weights/parts/` (reconstruct with `python3 weights/reconstruct_weights.py`, then pass
+  `--weights weights/candidate_model_model_only.pt`) and as the GitHub Release `jan2027-candidate-v1`
+  asset `candidate_model_model_only.pt`.
 - full training checkpoint form: SHA256
-  `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56` (778 MiB);
-- **inference uses the model-only extract** (identical weights, `{'model': state_dict}`),
-  SHA256 `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833` (407,914,179 bytes).
-  It is published as 130 base64 parts under `weights/parts/` (reconstruct with
-  `python3 weights/reconstruct_weights.py`, then pass `--weights weights/candidate_model_model_only.pt`)
-  and as the GitHub Release `jan2027-candidate-v1` asset `candidate_model_model_only.pt`.
-- `candidate_infer.py` accepts either form (full checkpoint dict or `{'model': state_dict}`).
+  `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56` (778 MiB) — a training
+  artifact only, not shipped in the package and not a release asset.
+- `candidate_infer.py` loads the model-only form directly (it also accepts a full checkpoint dict).
 
 History only (not the submission candidate): v2 `weight_dice=1.0` full
 `af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812` / model-only

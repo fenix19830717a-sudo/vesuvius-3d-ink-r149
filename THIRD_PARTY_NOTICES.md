@@ -23,12 +23,13 @@ candidate weights described in §2.
   initialization on PHercParis4 w00 only, per checkpoint config), fine-tuned
   on the 791-patch PHercParis4 w00 split, then 500 steps on 867 extra public
   PHercParis4 patches (`training/extra867_train_patches.json`, `training/finetune_extra867.py`).
-  Full training-checkpoint form SHA256
-  `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56` (778 MiB);
-  inference-identical model-only extract SHA256
-  `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833` (407,914,179 bytes),
-  which is also the GitHub Release `jan2027-candidate-v1` asset. `candidate_infer.py`
-  accepts either form. License: CC BY-NC 4.0 (`LICENSE`, `LICENSE-WEIGHTS.md`).
+  **Shipped weight = model-only extract** (`{'model': state_dict}`): same model state dict,
+  SHA256 `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833`, 407,914,179 bytes —
+  shipped as `weights/candidate_model.pth` in the frozen package and as the GitHub Release
+  `jan2027-candidate-v1` asset. `candidate_infer.py` loads the model-only form directly.
+  Full training-checkpoint form SHA256 `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56`
+  (778 MiB) is a training artifact only — not shipped and not a release asset.
+  License: CC BY-NC 4.0 (`LICENSE`, `LICENSE-WEIGHTS.md`).
 - It is **not** the official `gambiarra` baseline weights (`weights/model.safetensors`,
   sha `a3986efb...`), is not derived from PHerc0172, and is not derived from any
   GP13 reserved region.

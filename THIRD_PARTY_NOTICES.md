@@ -21,8 +21,10 @@ candidate weights described in §2.
 - `weights/candidate_model.pth` is the **v4** candidate (`extra867_ft_s42_500`), derived from
   project-local `runs/ink_full3d/ckpt_012000.pth` (trained from random
   initialization on PHercParis4 w00 only, per checkpoint config), fine-tuned
-  on the 791-patch PHercParis4 w00 split, then 500 steps on 867 extra public
-  PHercParis4 patches (`training/extra867_train_patches.json`, `training/finetune_extra867.py`).
+  on the 791-patch PHercParis4 w00 split, then fine-tuned on the v3 line (500 steps on 867 extra
+  public PHercParis4 patches) and a further 1000 steps on all 14,298 extra public PHercParis4
+  patches (7 segments) + 300 cached w00 train patches (50/50 balanced)
+  (`evidence/extra_public_segments_manifest.json`, `evidence/v4_fullms_report.json`).
   **Shipped weight = model-only extract** (`{'model': state_dict}`): same model state dict,
   SHA256 `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833`, 407,914,179 bytes —
   shipped as `weights/candidate_model.pth` in the frozen package and as the GitHub Release

@@ -1,0 +1,46 @@
+{
+ "run8_plane_rob": {
+  "winner": "local4+plane_rob",
+  "winner_S": 1.0342,
+  "target_reg": "plane_rob",
+  "gate": {
+   "r67": {
+    "n_crops": 30,
+    "w3": 0.8317,
+    "mae": 1.8129,
+    "w3_nw": 0.8375,
+    "mae_nw": 1.7813
+   },
+   "r68": {
+    "n_crops": 30,
+    "w3": 0.3361,
+    "mae": 6.7049,
+    "w3_nw": 0.3433,
+    "mae_nw": 6.6266
+   },
+   "pass": false
+  }
+ },
+ "run8_quad_rob": {
+  "winner": "local4+quad_rob",
+  "winner_S": 1.1691,
+  "target_reg": "quad_rob",
+  "gate": {
+   "r67": {
+    "n_crops": 30,
+    "w3": 0.9333,
+    "mae": 1.2166,
+    "w3_nw": 0.9373,
+    "mae_nw": 1.1944
+   },
+   "r68": {
+    "n_crops": 30,
+    "w3": 0.517,
+    "mae": 3.8677,
+    "w3_nw": 0.5383,
+    "mae_nw": 3.7177
+   },
+   "pass": false
+  }
+ }
+}

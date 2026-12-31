@@ -45,7 +45,15 @@ exact training-data coordinates, licenses/notices, and reproducible dev/cross-sc
 | `TRAINING_DATA_MANIFEST.md` + `evidence/training_data_manifest.json` | Exact training regions/coordinates, split hashes, source checkpoint chain, exclusions. |
 | `evidence/` | Training logs/configs/split, dev evaluations, R67/R68 cross-scroll dev diagnostics, V100 real-fixture candidate inference output/manifest, GPU snapshots. |
 | `tests/test_candidate_infer.py` | Self-contained CPU mock test (streaming, sparse chunks, resume, corrupt detection, repair, param mismatch, >2.5mm rejection). |
-| `WRITEUP.md`, `RUN_INSTRUCTIONS.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md` | Method write-up, run instructions, licenses/notices. |
+| `WRITEUP.md`, `RUN_INSTRUCTIONS.md`, `LICENSE`, `LICENSE-WEIGHTS.md`, `LICENSE-SCOPE.md`, `THIRD_PARTY_NOTICES.md` | Method write-up, run instructions, licenses/notices. **Split: MIT for code, CC BY-NC 4.0 for weights/docs.** |
+
+## Licenses
+
+- **Code** (`candidate_infer.py`, `candidate_infer_v2.py`, `run_official_inference.sh`, `tests/`, `scripts/`): **MIT** — `LICENSE`.
+- **Model weights** (`weights/candidate_model.pth`, model-only mirror, GitHub Release assets under `jan2027-candidate-v1`): **CC BY-NC 4.0** — `LICENSE-WEIGHTS.md`.
+- **Documentation, evidence and data descriptions**: CC BY-NC 4.0.
+- Upstream `vendor/` code: MIT (see `THIRD_PARTY_NOTICES.md`); PHercParis4 CT/labels: Vesuvius Challenge open data, CC BY-NC 4.0, not redistributed.
+- GitHub's license badge reflects `LICENSE` (MIT, code only); it is not the weights license.
 
 ## Quick verification (CPU, no GPU)
 
@@ -121,3 +129,4 @@ The wrapper reconstructs `weights/candidate_model_model_only.pt` from `weights/p
 - **E1 label semantics + decode protocol (R150, 2026-12-31)** - pool GT is dense and rough while the external eval GT is sparse and near-planar;
   supervised decode selection is refuted; a pre-registered frozen-rule protocol and a target-semantics-matched run are in progress.
   See `docs/E1_LABEL_SEMANTICS_AND_DECODE_PROTOCOL.md` (no gate pass claimed).
+

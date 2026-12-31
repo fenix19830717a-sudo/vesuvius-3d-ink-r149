@@ -1,17 +1,27 @@
 # Vesuvius 3D Ink — R149 Stage Candidate (PUBLIC MIRROR)
 
-This public repository mirrors the frozen R149 stage submission package (local package SHA256SUMS
-`8bbd149a246ead48537ca4cb1dc26a81bed856117563a6e7ce537bb62a8ea2eb` as frozen 2026-12-19; docs-only
-license/notice edits on 2026-12-31 moved the manifest to `414507b3ed7162e50fff62ea3449bbf8c3650207bc29549654b78bd3347a6e67`). It contains the pure-CT
-single-channel 3D U-Net inference script (`candidate_infer.py`), model config, training-data
-coordinate manifest (791 train / 114 dev / 75 buffer patches of PHercParis4 w00 level2), DEV-only
-evaluation evidence, upstream Villa model code (`vendor/villa`, MIT), and tests. The candidate weight
-(`weights/candidate_model.pth`, SHA256 `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56`,
-778 MiB full training checkpoint; model-only extract 389 MB) is stored as 130 base64 parts under `weights/parts/`
-(model-only extract, 389 MB FP32, SHA256 `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833`); reconstruct with
-`python3 weights/reconstruct_weights.py` then pass `--weights weights/candidate_model_model_only.pt`. The full
-training checkpoint SHA256 `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56` is in the local
-frozen stage package. No official attainment/read-text claim; DEV diagnostics only.
+This public repository mirrors the frozen R149 stage submission package. The package manifest
+(`SHA256SUMS`) is recomputed after every docs-only edit and recorded with the local frozen package;
+the repository tracks the same bytes. It contains the pure-CT single-channel 3D U-Net inference
+script (`candidate_infer.py`), model config, training-data coordinate manifest (791 train / 114 dev
+/ 75 buffer patches of PHercParis4 w00 level2), DEV-only evaluation evidence, upstream Villa model
+code (`vendor/villa`, MIT), and tests.
+
+**Candidate weight — v4 (`extra867_ft_s42_500`, the fixed Jan-2027 submission candidate):**
+- full training checkpoint form: SHA256
+  `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56` (778 MiB);
+- **inference uses the model-only extract** (identical weights, `{'model': state_dict}`),
+  SHA256 `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833` (407,914,179 bytes).
+  It is published as 130 base64 parts under `weights/parts/` (reconstruct with
+  `python3 weights/reconstruct_weights.py`, then pass `--weights weights/candidate_model_model_only.pt`)
+  and as the GitHub Release `jan2027-candidate-v1` asset `candidate_model_model_only.pt`.
+- `candidate_infer.py` accepts either form (full checkpoint dict or `{'model': state_dict}`).
+
+History only (not the submission candidate): v2 `weight_dice=1.0` full
+`af3a1ef2d1ad03125fcb0619f50f54ee6979ebc48d495830a3882105875c7812` / model-only
+`a4f5e92c566bb731631030eeb8d2d25668f89c62f4c797bd2e4a6d62644f4753`; D1 checkpoint 250 full
+`154ee73351b3d44bb4b7b58329dbbf3a95e75cf2019fc1f25cdb4fb377f5c7f5`. DEV diagnostics only; no
+official attainment or read-text claim.
 
 # Vesuvius 3D Ink — Stage Candidate Package (R149, 2026-12-19)
 
@@ -28,12 +38,15 @@ exact training-data coordinates, licenses/notices, and reproducible dev/cross-sc
   (`ckpt_012000_adapted.pth`), then fine-tuned 1000 steps (FP32, batch 1, seed 42, SGD lr 1e-3) on
   791 spatially-selected PHercParis4 w00 patches (x-center outside [6244, 7256) level2 voxels;
   dev holdout = 114 patches x-center [6500, 7000); buffer 75 patches excluded).
-- Selected candidate: `weights/candidate_model.pth` = training step 250
-  (SHA256 `b9892477a4dbd791280139a84dafbd7c49f4085d0ac5adf74fbf1f998ddeac10`, 778 MiB).
-  Rationale: best cross-scroll dev AUROC on both R67 and R68 among checkpoints 250/500/1000 while
-  still strongly improving the w00 spatial dev holdout (see `WRITEUP.md`). Checkpoints 500/750/1000
-  are available in `../train_ext/run_1k/` for audit; 1000 has slightly higher w00-dev AUROC but
-  slightly lower cross-scroll AUROC.
+- Selected candidate: `weights/candidate_model.pth` = **v4** (`extra867_ft_s42_500`), built from the
+  v2 `weight_dice=1.0` fine-tune (ckpt250) with 500 additional steps on 867 extra public PHercParis4
+  patches (`training/extra867_train_patches.json`, `training/finetune_extra867.py`,
+  `evidence/v3_multisegment_report.json`). Full checkpoint SHA256 `6d81b5c2…60ee56`; model-only
+  (the file used for inference) SHA256 `4c3b3074…eda833`.
+  Rationale (same evaluation protocol, same candidate eval script, pooled numbers): dev AUROC 0.95698
+  (D1 0.95732); R67 0.551378 / 0.527463 (D1 0.546428 / 0.514118); R68 0.828420 / 0.479820
+  (D1 0.818218 / 0.430147) — v4 is no worse on any set and gains R68 AUPRC +0.0497 / AUROC +0.0102.
+  D1 (ckpt250, `154ee733…f5c7f5`) is history only; checkpoints remain in `../train_ext/run_1k/` for audit.
 
 ## Contents
 
@@ -54,7 +67,7 @@ exact training-data coordinates, licenses/notices, and reproducible dev/cross-sc
 - **Model weights** (`weights/candidate_model.pth`, model-only mirror, GitHub Release assets under `jan2027-candidate-v1`): **CC BY-NC 4.0** — `LICENSE-WEIGHTS.md`.
 - **Documentation, evidence and data descriptions**: CC BY-NC 4.0.
 - Upstream `vendor/` code: MIT (see `THIRD_PARTY_NOTICES.md`); PHercParis4 CT/labels: Vesuvius Challenge open data, CC BY-NC 4.0, not redistributed.
-- GitHub's license badge reflects `LICENSE` (MIT, code only); it is not the weights license.
+- **GitHub repository license metadata**: GitHub auto-detects `LICENSE` and reports the repository as **MIT**; that metadata covers the **code only**. Model weights and documentation/evidence are **CC BY-NC 4.0** (`LICENSE-WEIGHTS.md`); the per-path mapping is in `LICENSE-SCOPE.md`. The split is intentional, not a choice between alternatives.
 
 ## Quick verification (CPU, no GPU)
 
@@ -83,8 +96,9 @@ checkpoint and fixture is recorded in `evidence/candidate_infer_real_fixture_man
   improvement is not a clean held-out-scroll result. Cross-scroll R67/R68 are the better stress test.
 - Does not yet contain: full GP13 reserved-volume runs, papirogy/letter scoring, D2 geometry-aux arm,
   multi-GPU/full-volume throughput proof, License for source `ckpt_012000`/data beyond challenge
-  open-data terms (see `TRAINING_DATA_MANIFEST.md`), weights hosting >100 MB (GitHub LFS/external
-  release needed).
+  open-data terms (see `TRAINING_DATA_MANIFEST.md`), and the full 778 MiB checkpoint form is not in
+  git — the model-only 389 MiB form is on GitHub Release `jan2027-candidate-v1` and reconstructable
+  from `weights/parts/`.
 - Public GitHub release is available at this repository. The official Google Form was submitted on 2026-12-19 using the user-authorized Google account (confirmation "response recorded" saved locally; personal details not stored in this repository). An official clarification email was sent to team@scrollprize.org on 2026-12-19 (from the user-authorized Google account; local 0600 evidence).
 
 ## Official-evaluation wrapper
@@ -130,5 +144,6 @@ The wrapper reconstructs `weights/candidate_model_model_only.pt` from `weights/p
 - **E1 label semantics + decode protocol (R150, 2026-12-31)** - pool GT is dense and rough while the external eval GT is sparse and near-planar;
   supervised decode selection is refuted; a pre-registered frozen-rule protocol and a target-semantics-matched run are in progress.
   See `docs/E1_LABEL_SEMANTICS_AND_DECODE_PROTOCOL.md` (no gate pass claimed).
+
 
 

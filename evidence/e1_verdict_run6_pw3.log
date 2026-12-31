@@ -1,0 +1,140 @@
+== [run6_pw3] decode sweep (R67/R68 全量 + 留出卷 20/卷)
+  lcc0.3    w1=0.1794 w3=0.4987 mae=4.134 gate=None
+  softsqrt  w1=0.2602 w3=0.6502 mae=3.035 gate=None
+  local2    w1=0.1670 w3=0.4791 mae=4.212 gate=None
+  local4    w1=0.1726 w3=0.4859 mae=4.172 gate=None
+  local6    w1=0.1791 w3=0.4942 mae=4.118 gate=None
+  local8    w1=0.1866 w3=0.5091 mae=4.041 gate=None
+  local4p2  w1=0.1695 w3=0.4820 mae=4.192 gate=None
+== heldout PHerc0813 (n=20) ==
+  hard0.5   w1=0.5551 w3=0.7806 mae=2.326
+  hard0.3   w1=0.5506 w3=0.7770 mae=2.317
+  hard0.7   w1=0.5578 w3=0.7836 mae=2.328
+  soft      w1=0.5245 w3=0.7723 mae=2.233
+  soft2     w1=0.5505 w3=0.7824 mae=2.268
+  soft3     w1=0.5563 w3=0.7846 mae=2.286
+  band0.5   w1=0.5467 w3=0.7727 mae=2.315
+  lcc0.5    w1=0.5598 w3=0.7887 mae=2.257
+  lcc0.3    w1=0.5630 w3=0.7965 mae=2.162
+  softsqrt  w1=0.1588 w3=0.4430 mae=4.288
+  local2    w1=0.5785 w3=0.7957 mae=2.313
+  local4    w1=0.5778 w3=0.7984 mae=2.299
+  local6    w1=0.5749 w3=0.8009 mae=2.280
+  local8    w1=0.5649 w3=0.7985 mae=2.262
+  local4p2  w1=0.5770 w3=0.7969 mae=2.313
+== heldout PHerc1218 (n=20) ==
+  hard0.5   w1=0.5775 w3=0.7583 mae=2.905
+  hard0.3   w1=0.5747 w3=0.7543 mae=2.930
+  hard0.7   w1=0.5782 w3=0.7591 mae=2.951
+  soft      w1=0.5488 w3=0.7539 mae=2.609
+  soft2     w1=0.5792 w3=0.7606 mae=2.764
+  soft3     w1=0.5847 w3=0.7640 mae=2.817
+  band0.5   w1=0.5726 w3=0.7492 mae=2.912
+  lcc0.5    w1=0.5868 w3=0.7745 mae=2.778
+  lcc0.3    w1=0.5897 w3=0.7780 mae=2.780
+  softsqrt  w1=0.1901 w3=0.5015 mae=3.991
+  local2    w1=0.5993 w3=0.7742 mae=2.894
+  local4    w1=0.5970 w3=0.7759 mae=2.887
+  local6    w1=0.5924 w3=0.7765 mae=2.877
+  local8    w1=0.5852 w3=0.7750 mae=2.859
+  local4p2  w1=0.5977 w3=0.7748 mae=2.894
+best: softsqrt -> /mnt/win/vesuvius-outputs/round151-20261231/e1_sheet_seg/decode_sweep_run6_pw3.json (34s)
+== [run6_pw3] decode peak/median
+== r67 ==
+  soft           w1=0.3667 w3=0.8089 mae=1.920
+  local4         w1=0.3537 w3=0.7831 mae=2.093
+  argmax         w1=0.3439 w3=0.7765 mae=2.136
+  argmax_ref     w1=0.3485 w3=0.7792 mae=2.115
+  wmedian        w1=0.3513 w3=0.7896 mae=2.042
+  wmedian_ref    w1=0.3475 w3=0.7952 mae=2.065
+  wmedian_l4     w1=0.3495 w3=0.7807 mae=2.113
+  wmedian_l4_ref w1=0.3447 w3=0.7895 mae=2.134
+== r68 ==
+  soft           w1=0.2066 w3=0.5674 mae=3.458
+  local4         w1=0.1726 w3=0.4859 mae=4.172
+  argmax         w1=0.1658 w3=0.4733 mae=4.244
+  argmax_ref     w1=0.1659 w3=0.4761 mae=4.228
+  wmedian        w1=0.1838 w3=0.5064 mae=3.929
+  wmedian_ref    w1=0.1875 w3=0.4894 mae=3.943
+  wmedian_l4     w1=0.1691 w3=0.4819 mae=4.200
+  wmedian_l4_ref w1=0.1727 w3=0.4632 mae=4.222
+== heldout PHerc0813 (n=20) ==
+  soft           w1=0.5245 w3=0.7723 mae=2.233
+  local4         w1=0.5778 w3=0.7984 mae=2.299
+  argmax         w1=0.5664 w3=0.7935 mae=2.363
+  argmax_ref     w1=0.5745 w3=0.7942 mae=2.328
+  wmedian        w1=0.5629 w3=0.7964 mae=2.285
+  wmedian_ref    w1=0.5339 w3=0.7907 mae=2.338
+  wmedian_l4     w1=0.5714 w3=0.7967 mae=2.339
+  wmedian_l4_ref w1=0.5431 w3=0.7915 mae=2.392
+== heldout PHerc1218 (n=20) ==
+  soft           w1=0.5488 w3=0.7539 mae=2.609
+  local4         w1=0.5970 w3=0.7759 mae=2.887
+  argmax         w1=0.5872 w3=0.7725 mae=2.936
+  argmax_ref     w1=0.5977 w3=0.7733 mae=2.903
+  wmedian        w1=0.5841 w3=0.7757 mae=2.742
+  wmedian_ref    w1=0.5191 w3=0.7713 mae=2.799
+  wmedian_l4     w1=0.5880 w3=0.7749 mae=2.923
+  wmedian_l4_ref w1=0.5228 w3=0.7708 mae=2.985
+-> /mnt/win/vesuvius-outputs/round151-20261231/e1_sheet_seg/decode_peak_run6_pw3.json (20s)
+== [run6_pw3] diag55 bias vs spread
+r68_24 w3=0.416 mae=3.04 bias=+0.72 (0.24 of mae) w3_deb=0.530 best_shift=+2 w3_shift=0.731
+r68_25 w3=0.822 mae=1.64 bias=-0.86 (0.53 of mae) w3_deb=0.913 best_shift=-1 w3_shift=0.918
+r68_26 w3=0.747 mae=2.30 bias=-0.69 (0.30 of mae) w3_deb=0.716 best_shift=+0 w3_shift=0.747
+r68_27 w3=0.939 mae=1.54 bias=+0.40 (0.26 of mae) w3_deb=0.904 best_shift=+0 w3_shift=0.939
+r68_28 w3=0.739 mae=2.38 bias=+0.25 (0.10 of mae) w3_deb=0.766 best_shift=+1 w3_shift=0.818
+r68_29 w3=0.594 mae=2.70 bias=+0.55 (0.20 of mae) w3_deb=0.586 best_shift=+2 w3_shift=0.619
+== r68 {'n': 30, 'w3_mean': 0.556, 'w3_debiased_mean': 0.7067, 'w3_best_shift_mean': 0.7689, 'mae_mean': 3.5057, 'mae_debiased_mean': 2.6612, 'abs_bias_mean': 2.067, 'bias_frac_of_mae_mean': 0.525, 'n_crops_bias_dominant': 11, 'n_crops_shift_helps_gt_0.1': 19}
+wrote /mnt/win/vesuvius/outputs/round150-20261226/sB_surface/results/diag55_run6_pw3.json
+== [run6_pw3] diag56 profile / gt convention
+r68_15 {'S': 128, 'n_valid': 1054, 'peak_minus_mean_mean': -1.518, 'peak_minus_mean_abs_mean': 1.819, 'blob_width_mean': 2.78, 'blob_width_median': 3.0, 'frac_bimodal': 0.0949, 'gt_h_mean': 63.45, 'gt_h_std': 8.37, 'pred_h_mean': 61.85, 'pred_h_std': 10.35}
+r68_07 {'S': 80, 'n_valid': 1108, 'peak_minus_mean_mean': 4.05, 'peak_minus_mean_abs_mean': 6.445, 'blob_width_mean': 1.57, 'blob_width_median': 0.0, 'frac_bimodal': 0.2112, 'gt_h_mean': 40.82, 'gt_h_std': 6.99, 'pred_h_mean': 44.79, 'pred_h_std': 13.07}
+r68_23 {'S': 128, 'n_valid': 1080, 'peak_minus_mean_mean': -1.639, 'peak_minus_mean_abs_mean': 6.086, 'blob_width_mean': 0.67, 'blob_width_median': 0.0, 'frac_bimodal': 0.3306, 'gt_h_mean': 63.61, 'gt_h_std': 7.81, 'pred_h_mean': 69.02, 'pred_h_std': 9.37}
+wrote /mnt/win/vesuvius/outputs/round150-20261226/sB_surface/results/diag56_run6_pw3.json
+== [run6_pw3] 汇总（与 run1 对比）
+--- sweep: decode_sweep_run6_pw3.json ---
+r67                    best=softsqrt       w3=0.8570 mae=1.652  gate=False
+    soft         w3=0.8089 mae=1.920 (run1 0.8438, dW3 -0.0349)
+    local4       w3=0.7831 mae=2.093 (run1 0.7839, dW3 -0.0008)
+r68                    best=softsqrt       w3=0.6502 mae=3.035
+    soft         w3=0.5674 mae=3.458 (run1 0.5660, dW3 +0.0014)
+    local4       w3=0.4859 mae=4.172 (run1 0.4321, dW3 +0.0538)
+heldout_PHerc0813      best=local6         w3=0.8009 mae=2.280
+    soft         w3=0.7723 mae=2.233 (run1 0.4481, dW3 +0.3242)
+    local4       w3=0.7984 mae=2.299 (run1 0.6951, dW3 +0.1033)
+heldout_PHerc1218      best=lcc0.3         w3=0.7780 mae=2.780
+    soft         w3=0.7539 mae=2.609 (run1 0.4816, dW3 +0.2723)
+    local4       w3=0.7759 mae=2.887 (run1 0.6988, dW3 +0.0771)
+--- peak: decode_peak_run6_pw3.json ---
+r67                    best=soft           w3=0.8089 mae=1.920  (run1 0.8438/1.676, dW3 -0.0349)
+    soft         w3=0.8089 mae=1.920 (run1 0.8438, dW3 -0.0349)
+    local4       w3=0.7831 mae=2.093 (run1 0.7839, dW3 -0.0008)
+    wmedian      w3=0.7896 mae=2.042 (run1 0.8119, dW3 -0.0223)
+    argmax       w3=0.7765 mae=2.136 (run1 0.7618, dW3 +0.0147)
+r68                    best=soft           w3=0.5674 mae=3.458  (run1 0.5660/3.724, dW3 +0.0014)
+    soft         w3=0.5674 mae=3.458 (run1 0.5660, dW3 +0.0014)
+    local4       w3=0.4859 mae=4.172 (run1 0.4321, dW3 +0.0538)
+    wmedian      w3=0.5064 mae=3.929 (run1 0.5074, dW3 -0.0010)
+    argmax       w3=0.4733 mae=4.244 (run1 0.4187, dW3 +0.0546)
+heldout_PHerc0813      best=local4         w3=0.7984 mae=2.299  (run1 0.6951/3.215, dW3 +0.1033)
+    soft         w3=0.7723 mae=2.233 (run1 0.4481, dW3 +0.3242)
+    local4       w3=0.7984 mae=2.299 (run1 0.6951, dW3 +0.1033)
+    wmedian      w3=0.7964 mae=2.285 (run1 0.6208, dW3 +0.1756)
+    argmax       w3=0.7935 mae=2.363 (run1 0.6850, dW3 +0.1085)
+heldout_PHerc1218      best=local4         w3=0.7759 mae=2.887  (run1 0.6988/3.559, dW3 +0.0771)
+    soft         w3=0.7539 mae=2.609 (run1 0.4816, dW3 +0.2723)
+    local4       w3=0.7759 mae=2.887 (run1 0.6988, dW3 +0.0771)
+    wmedian      w3=0.7757 mae=2.742 (run1 0.6550, dW3 +0.1207)
+    argmax       w3=0.7725 mae=2.936 (run1 0.6880, dW3 +0.0845)
+--- diag55 agg ---
+r67: w3=0.8037 mae=1.957 debiased=0.8684 best_shift=0.8793 abs_bias=1.026 bias_frac=0.481 n_bias_dom=9/30 n_shift_helps=6
+r68: w3=0.5560 mae=3.506 debiased=0.7067 best_shift=0.7689 abs_bias=2.067 bias_frac=0.525 n_bias_dom=11/30 n_shift_helps=19
+--- diag56 ---
+gt_convention r67: w1_mean=1.0 w1_min=1.0 mae=0.2418 abs_bias=0.005
+gt_convention r68: w1_mean=1.0 w1_min=1.0 mae=0.2113 abs_bias=0.004
+r67_00: S=80 blob=0.68 bimodal=0.4181 gt_std=10.26 pred_std=14.05 peak_minus_mean_abs=3.877
+r68_21: S=128 blob=1.74 bimodal=0.0471 gt_std=8.28 pred_std=8.78 peak_minus_mean_abs=0.982
+r68_10: S=128 blob=2.03 bimodal=0.0206 gt_std=2.91 pred_std=4.59 peak_minus_mean_abs=0.447
+r68_15: S=128 blob=2.78 bimodal=0.0949 gt_std=8.37 pred_std=10.35 peak_minus_mean_abs=1.819
+r68_07: S=80 blob=1.57 bimodal=0.2112 gt_std=6.99 pred_std=13.07 peak_minus_mean_abs=6.445
+r68_23: S=128 blob=0.67 bimodal=0.3306 gt_std=7.81 pred_std=9.37 peak_minus_mean_abs=6.086

@@ -1,0 +1,171 @@
+{
+  "generated_at": "2026-12-31T16:20+08:00",
+  "scope": "ink detection stage audit",
+  "verdict": {
+    "model": "available (official STOS, MIT, 98 MiB, download queued)",
+    "supervision": "unavailable (local labels are coarse region masks; official stroke labels 401)",
+    "evaluation": "no unseen-scroll ink labels locally"
+  },
+  "local_assets": [
+    {
+      "path": "/mnt/win/vesuvius/ink-dataset/aligned/phercparis4-w01/phercparis4-w01_inklabels.zarr",
+      "kind": "labels",
+      "shape": [
+        21,
+        12650,
+        9100
+      ],
+      "dtype": "uint8",
+      "chunks": [
+        21,
+        128,
+        128
+      ],
+      "compressor": "blosc-zstd",
+      "nonzero_chunks": 131,
+      "ink_px": 1030124,
+      "coverage": {
+        "min": 0.09,
+        "p25": 0.4,
+        "median": 0.49,
+        "p75": 0.59,
+        "max": 0.78
+      },
+      "usable_as_stroke_supervision": false,
+      "note": "only channel 10 has data; coarse region mask"
+    },
+    {
+      "path": "/mnt/win/vesuvius/ref_ink/w025_official_2.399um_autoresearch.tif",
+      "kind": "official_2d_ink",
+      "scroll": "PHercParis4",
+      "segment": "w025",
+      "usable_as_stroke_supervision": true,
+      "note": "needs coordinate alignment to volume"
+    },
+    {
+      "path": "/mnt/win/vesuvius/ref_ink/w025_official_1.129um_mrg20736.tif",
+      "kind": "official_2d_ink",
+      "scroll": "PHercParis4",
+      "segment": "w025",
+      "usable_as_stroke_supervision": true
+    },
+    {
+      "path": "/mnt/win/vesuvius/ink-dataset/phercparis4/w00_20231016151002",
+      "kind": "tifxyz_segment",
+      "files": [
+        "x.tif",
+        "y.tif",
+        "z.tif",
+        "meta.json",
+        "volume_source.txt"
+      ],
+      "note": "usable for --tifxyz path"
+    },
+    {
+      "path": "/mnt/win/vesuvius/volume_cache/s3/vesuvius-challenge-open-data/PHercParis4/volumes/20260411134726-2.400um-0.2m-78keV-masked.zarr",
+      "kind": "volume",
+      "levels_present": [
+        2
+      ],
+      "shape_l2": [
+        18946,
+        8174,
+        8174
+      ],
+      "chunks": [
+        128,
+        128,
+        128
+      ],
+      "dtype": "|u1",
+      "compressor": null,
+      "dimension_separator": "/",
+      "bytes_on_disk": 2900000000,
+      "chunks_on_disk": 1486,
+      "opens_with_try_open_raw_zarr": true,
+      "note": "level 2 = 9.6 um; STOS expects level 0 = 2.4 um"
+    },
+    {
+      "path": "/mnt/win/vesuvius/cache/PHerc0009B/surface-9.362um-t2.zarr",
+      "kind": "surface_cache"
+    },
+    {
+      "path": "/mnt/win/vesuvius/cache/PHerc0139/20250521125136-8.640um-1.2m-116keV-masked.zarr",
+      "kind": "volume_cache"
+    }
+  ],
+  "official_model": {
+    "repo": "scrollprize/stos",
+    "url": "https://huggingface.co/scrollprize/stos",
+    "license": "MIT",
+    "file": "stos-25.57m-linear-fs4.pt",
+    "bytes": 102396684,
+    "arch": "residual 3D U-Net + linear ink head, 25.57M params, field_stride=4, view_side=128, EMA teacher, update=100000",
+    "training_scrolls": [
+      "PHerc1667",
+      "PHerc0139",
+      "PHercParis4",
+      "PHerc0814",
+      "PHerc0009B",
+      "PHerc0500P2"
+    ],
+    "contamination": {
+      "r67_PHerc0500P2": "IN STOS TRAINING SET",
+      "r68_PHerc0841B": "not in STOS training set (valid unseen)"
+    },
+    "labels": {
+      "url": "https://huggingface.co/buckets/scrollprize/datasets/tree/stos",
+      "file": "stos_ink_labels.parquet",
+      "bytes": 308281344,
+      "rows": 19094,
+      "access": "HTTP 401 (auth required); S3 mirror 404"
+    },
+    "local_stack": {
+      "package": "/mnt/win/vesuvius/villa/vesuvius/src/vesuvius",
+      "import_ok": true,
+      "torch": "2.10.0+cu129",
+      "zarr": "3.4.2",
+      "numpy": "2.5.5",
+      "uv": false,
+      "pip_in_venv": false
+    },
+    "v100_constraint": "must pass --precision float32 (sm70 has no bf16)",
+    "download_job": "bash-ec0304bb7f444be4",
+    "target": "/mnt/win/vesuvius/models/stos/"
+  },
+  "atlas_cross_facts": {
+    "atlas_rows": 14678,
+    "per_scroll_includes": {
+      "PHerc0841": 541
+    },
+    "r67_scroll_in_atlas": false,
+    "r68_split": {
+      "n_crops": 30,
+      "seen": 11,
+      "unseen": 19,
+      "seen_ids": [
+        "r68_00",
+        "r68_01",
+        "r68_09",
+        "r68_13",
+        "r68_14",
+        "r68_15",
+        "r68_19",
+        "r68_20",
+        "r68_27",
+        "r68_28",
+        "r68_29"
+      ],
+      "source": "/home/kn/aitech/vesuvius_3d_ink/outputs/round151-20261231/b1_atlas_mini_h/results/r68_atlas_overlap.json"
+    }
+  },
+  "bandwidth_ledger": {
+    "measured_total_mbps": 0.5,
+    "note": "concurrency does not raise total rate",
+    "stos_weights": "98 MiB ~3.5 min",
+    "bbox_256_l0": "16.8 MB ~35 s",
+    "bbox_512_l0": "134 MB ~4.5 min",
+    "backbone": "~2.41 GB, ETA 16:27"
+  },
+  "next_experiment": "INK_STAGE_AUDIT.md §8 / next_experiment.md (E-INK-1 smoke, E-INK-2 real-scale)"
+}

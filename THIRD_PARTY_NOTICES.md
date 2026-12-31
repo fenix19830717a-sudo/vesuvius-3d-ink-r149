@@ -18,12 +18,17 @@ candidate weights described in §2.
 
 ## 2. Weights in this package
 
-- `weights/candidate_model.pth` is a project-trained candidate derived from
+- `weights/candidate_model.pth` is the **v4** candidate (`extra867_ft_s42_500`), derived from
   project-local `runs/ink_full3d/ckpt_012000.pth` (trained from random
-  initialization on PHercParis4 w00 only, per checkpoint config) and fine-tuned
-  on the 791-patch PHercParis4 w00 split.
-  SHA256 `154ee73351b3d44bb4b7b58329dbbf3a95e75cf2019fc1f25cdb4fb377f5c7f5`,
-  815,751,383 bytes. License: CC BY-NC 4.0 (see `LICENSE`).
+  initialization on PHercParis4 w00 only, per checkpoint config), fine-tuned
+  on the 791-patch PHercParis4 w00 split, then 500 steps on 867 extra public
+  PHercParis4 patches (`training/extra867_train_patches.json`, `training/finetune_extra867.py`).
+  Full training-checkpoint form SHA256
+  `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56` (778 MiB);
+  inference-identical model-only extract SHA256
+  `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833` (407,914,179 bytes),
+  which is also the GitHub Release `jan2027-candidate-v1` asset. `candidate_infer.py`
+  accepts either form. License: CC BY-NC 4.0 (`LICENSE`, `LICENSE-WEIGHTS.md`).
 - It is **not** the official `gambiarra` baseline weights (`weights/model.safetensors`,
   sha `a3986efb...`), is not derived from PHerc0172, and is not derived from any
   GP13 reserved region.

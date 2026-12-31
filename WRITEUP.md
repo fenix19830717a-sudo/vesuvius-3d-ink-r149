@@ -20,8 +20,8 @@ then fine-tuned in pure-CT `full_3d` mode for 1000 optimization steps:
   `label_projection_half_thickness=8`, `background_projection_half_thickness=8`, deterministic
   cuDNN off/TF32 off. 1000 iterations finished in 1017 s on one V100-32GB; peak allocated
   12297.98 MiB; gradient health 1000/1000 steps with no non-finite events.
-- Selected checkpoint: step 250 (`weights/candidate_model.pth`, SHA256 `154ee733...`); step 500/750/1000
-  kept in `../train_ext/run_1k/`.
+- Selected checkpoint (historical D1 line, superseded by the v4 banner above): step 250 (SHA256 `154ee733...`);
+  step 500/750/1000 kept in `../train_ext/run_1k/`.
 
 ## Inference contract compliance
 
@@ -52,7 +52,7 @@ Paired per-patch bootstrap (2000 resamples, seed 42) vs adapted baseline:
 | Checkpoint | Pooled AUROC | Pooled AUPRC | Balanced Acc | Macro AUROC | Per-patch AUROC diff vs base [95% CI] | Pos patches |
 |---|---:|---:|---:|---:|---|---:|
 | baseline `ckpt_012000_adapted` (f281da47) | 0.908982 | 0.851736 | 0.834164 | 0.905050 | — | — |
-| `ckpt_000250` (selected; 154ee733) | **0.957322** | **0.933511** | 0.884375 | 0.941631 | **AUROC +0.0366 [+0.0176,+0.0572]; AUPRC +0.0490 [+0.0217,+0.0757]** | 73/110 |
+| `ckpt_000250` (historical D1; 154ee733) | **0.957322** | **0.933511** | 0.884375 | 0.941631 | **AUROC +0.0366 [+0.0176,+0.0572]; AUPRC +0.0490 [+0.0217,+0.0757]** | 73/110 |
 | `ckpt_000500` (64c32af0) | 0.961869 | 0.941393 | 0.892548 | 0.950389 | AUROC +0.0453 [+0.0266,+0.0652]; AUPRC +0.0594 [+0.0319,+0.0862] | 83/110 |
 | `ckpt_000750` (e54b8ca5) | 0.962617 | 0.942784 | 0.892776 | 0.951909 | AUROC +0.0469 [+0.0287,+0.0668]; AUPRC +0.0612 [+0.0342,+0.0879] | 81/110 |
 | `ckpt_001000` (f64aaa2e) | 0.962944 | 0.943194 | 0.893277 | 0.952203 | AUROC +0.0472 [+0.0290,+0.0672]; AUPRC +0.0612 [+0.0343,+0.0876] | 82/110 |

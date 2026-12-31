@@ -15,8 +15,9 @@
 ## Not ready / must do before official submission
 - [ ] Public GitHub/LFS/hosting for 778 MiB weight (current GitHub private snapshot has only <=100 MB
       files; needs Git LFS or external release link; Form asks for repo link).
-- [ ] Decide final submitted checkpoint after any further training (seed-43 replication done; selected
-      stage candidate remains seed42 ckpt250); do not overfit checkpoint choice to dev metrics.
+- [x] Final submitted checkpoint fixed 2026-12-31: **v4** (seed-42 full-multisegment fine-tune, model-only
+      `4c3b3074…eda833` / full `6d81b5c2…60ee56`; 14,298 extra public patches + 300 w00; see
+      `evidence/v4_fullms_report.json`); earlier seed42 ckpt250 (D1) and v3 are history only.
 - [ ] Read-text/papyrology evaluation on independent/reserved regions (not done; rules require >=5
       regions with >=10 consecutive readable letters for top prize; we make no such claim).
 - [ ] Depth-shift negative-control rise (0.661->0.713 vs real AUROC 0.909->0.957; gap narrows

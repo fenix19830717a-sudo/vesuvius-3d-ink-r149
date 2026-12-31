@@ -105,6 +105,8 @@ The wrapper reconstructs `weights/candidate_model_model_only.pt` from `weights/p
 - `OFFICIAL_EVALUATION_RUNBOOK.md` — live GP13 metadata, reserved-z boundaries, whole-volume/reserved-zone cost estimates, and inference command templates.
 - `ROW_METRICS.md`, `SLAB_THICKNESS.md`, `FULL_VOLUME_SCALING.md`, `PERFORMANCE_BENCHMARK.md`, `COMPLIANCE_MATRIX.md` — row-structure diagnostics, slab-thickness guidance, scaling estimates, v2 benchmark, and compliance boundary matrix.
 - `SURFACE_HEIGHTFIELD_DEV.md` + `evidence/surface_hreg_dev.json` — surface height-field regression DEV evidence (2026-12-26): label-reconstruction ceiling analysis, the inherited 2D-head z-collapse ceiling, R67 self-gate pass (within-3 0.3532 -> 0.8295, MAE 8.25 -> 2.46 vox), and R68 cross-scroll failure documented as domain shift rather than budget. Separate from the ink candidate weights; no official attainment claim.
+- [`E1_SHEET_SEG_20261231.md`](E1_SHEET_SEG_20261231.md) - E1 sheet-segmentation DEV status: run1/run4/run6/run7 table, decode-selection negative result, label-semantics mismatch, ATLAS cross-check, ink-stage smoke. No attainment claim.
+- [`E1_LABEL_SEMANTICS_AND_DECODE_PROTOCOL.md`](E1_LABEL_SEMANTICS_AND_DECODE_PROTOCOL.md) - why pool metrics and gate metrics are not comparable, plus the pre-registered frozen-rule decode protocol.
 - [LETTER_READ_DEV.md](LETTER_READ_DEV.md) - development-scroll letter-reading status: six regions with >=10 consecutive correctly read letters on PHerc.1667 (w018), explicitly not a reserved-scroll or prize claim; per-region configs and thresholds in evidence/letter_read_dev.json
 
 

@@ -250,3 +250,14 @@ Paths are machine-specific (this host keeps the dataset under /mnt/win/vesuvius/
 * PHerc0172 is never touched. PHerc0800 is development-only, never used for evaluation.
 * Decode and hyper-parameter selection is restricted to pool data; anything else is labelled as test-set tuning.
 
+## 8. run8 results under the frozen rule (appended automatically)
+
+| run | target_reg | winner (selected on pool-matched targets) | S | R67 within-3 / MAE | R68 within-3 / MAE | gate |
+|---|---|---|---|---|---|---|
+| run8_plane_rob | plane_rob | local4+plane_rob | 1.0342 | 0.8375 / 1.781 | 0.3433 / 6.627 | FAIL |
+| run8_quad_rob | quad_rob | local4+quad_rob | 1.1691 | 0.9373 / 1.194 | 0.5383 / 3.718 | FAIL |
+
+No configuration passes the gate under the pre-registered rule. The label-semantics hypothesis (section 1) is therefore not sufficient on its own; see section 3 for the oracle upper bound.
+
+Evidence: evidence/e1_gate_run8_plane_rob.json, evidence/e1_gate_run8_quad_rob.json, evidence/e1_gate_run8_summary.json.
+

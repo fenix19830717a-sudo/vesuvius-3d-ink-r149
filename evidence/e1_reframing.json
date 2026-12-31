@@ -1,0 +1,244 @@
+{
+  "schema": "vesuvius-e1-reframing/1",
+  "generated": "2026-12-31",
+  "document": "docs/E1_SURFACE_SEGMENTATION.md",
+  "status": "dev-evidence-only",
+  "disclaimer": "Not an official attainment claim. Contains no read-text result. No sheet-segmentation model has been trained; the surface self-gate is not met.",
+  "reframing": {
+    "from": "per-column ink-height regression in an absolute z frame (hreg run4)",
+    "to": "3D papyrus sheet segmentation: image (80,128,128) uint8 -> surface_mask (80,128,128) uint8, height decoded afterwards along height_axis",
+    "reasons": [
+      "no common absolute z frame exists across scrolls (diag45): per-scroll median ink z spans 31.25 vox, patch-level median std 23.7-35.3 vox",
+      "the evaluation target is a function of surface_mask and is reproduced by it to 0.17-0.23 vox (diag47)"
+    ],
+    "decode": "weighted mean coordinate along height_axis per plane cell (soft-argmax); empty cells interpolated, never clipped"
+  },
+  "data": {
+    "train_pool_patches": 2487,
+    "train_pool_scrolls": 13,
+    "patch_shape_zyx": [
+      80,
+      128,
+      128
+    ],
+    "fields": [
+      "image",
+      "surface_mask",
+      "height_axis",
+      "height_plane_axes_zyx",
+      "height_map",
+      "height_valid",
+      "height_spread",
+      "node_points_zyx",
+      "node_normals_zyx",
+      "meta_json"
+    ],
+    "eval_crops": {
+      "r67": 30,
+      "r68": 30
+    },
+    "eval_policy": "read-only: no training, fine-tuning, distillation or threshold tuning on R67/R68",
+    "pool_overlap_with_eval_scrolls": 0
+  },
+  "scripts": [
+    {
+      "id": "diag43",
+      "name": "diag43_lamina_track.py",
+      "purpose": "label-free lamina tracking as relative frame",
+      "result": "layer-index aliasing; 11/34 patches within 2 vox of ink centroid, worst 64.5 vox; not usable"
+    },
+    {
+      "id": "diag44",
+      "name": "diag44_recto_verso_seed.py",
+      "purpose": "recto/verso disambiguation by two seeds",
+      "result": "both seeds converge to the same ridge (face_gap=0, NaN output); not usable"
+    },
+    {
+      "id": "diag45",
+      "name": "diag45_ink_z_frame.py",
+      "purpose": "absolute z frame across scrolls"
+    },
+    {
+      "id": "diag46",
+      "name": "diag46_eval_target.py",
+      "purpose": "eval target geometry + image-free constant baselines"
+    },
+    {
+      "id": "diag47",
+      "name": "diag47_mask_to_height.py",
+      "purpose": "surface_mask -> height_map reconstruction"
+    }
+  ],
+  "diag45_absolute_z_frame": {
+    "verdict": "FAIL - no common absolute z frame",
+    "scrolls_sampled": 5,
+    "patches_sampled_per_scroll": [
+      24,
+      21,
+      24,
+      14,
+      23
+    ],
+    "per_scroll_median_ink_z": [
+      23.75,
+      36,
+      55,
+      52.75,
+      32.5
+    ],
+    "median_range": [
+      23.75,
+      55
+    ],
+    "median_spread_vox": 31.25,
+    "patch_level_median_std_range_vox": [
+      23.745,
+      35.31
+    ],
+    "patch_median_min_max_vox": [
+      0.5,
+      78.5
+    ],
+    "implication": "an absolute-z regression cannot transfer across scrolls; a per-crop reference frame is required"
+  },
+  "diag46_eval_target_and_constant_baselines": {
+    "verdict": "R67 is a near single-axis sheet near the crop centre; R68 is mixed-axis and more tilted -> R68 is the discriminating scroll",
+    "constant_predictor": "crop-centre constant (strongest image-free constant, see diag46 w3_centre/mae_centre)",
+    "r67": {
+      "crops": 30,
+      "cells": 76274,
+      "within3_centre": 0.532,
+      "mae_centre": 3.398,
+      "within3_ownmean": 0.5299,
+      "mae_ownmean": 3.405,
+      "gt_height_mean_vox": 62.7,
+      "gt_height_sd_vox": 4.1,
+      "gt_height_min_max_vox": [
+        18.5,
+        77
+      ],
+      "height_axis_counts": {
+        "y": 29,
+        "z": 1
+      }
+    },
+    "r68": {
+      "crops": 30,
+      "cells": 28016,
+      "within3_centre": 0.2777,
+      "mae_centre": 6.46,
+      "within3_ownmean": 0.2757,
+      "mae_ownmean": 6.446,
+      "gt_height_mean_vox": 62.6,
+      "gt_height_sd_vox": 7.4,
+      "gt_height_min_max_vox": [
+        26,
+        82
+      ],
+      "height_axis_counts": {
+        "x": 15,
+        "y": 14,
+        "z": 1
+      }
+    }
+  },
+  "diag47_mask_to_height_reconstruction": {
+    "verdict": "PASS - surface_mask reproduces the GT height_map",
+    "method": "mean z-index of mask voxels per (plane) cell along height_axis; compare only on height_valid cells",
+    "groups": {
+      "r67": {
+        "crops": 5,
+        "cells_compared": 11687,
+        "mae": 0.23,
+        "within1": 1,
+        "within3": 1,
+        "max_err": 0.5,
+        "coverage_of_valid_cells": 1
+      },
+      "r68": {
+        "crops": 5,
+        "cells_compared": 3901,
+        "mae": 0.221,
+        "within1": 1,
+        "within3": 1,
+        "max_err": 0.511,
+        "coverage_of_valid_cells": 1
+      },
+      "pool_scroll_atlas_a": {
+        "crops": 5,
+        "cells_compared": 51103,
+        "mae": 0.17,
+        "within1": 1,
+        "within3": 1,
+        "max_err": 0.75,
+        "coverage_of_valid_cells": 0.998
+      },
+      "pool_scroll_atlas_b": {
+        "crops": 5,
+        "cells_compared": 50990,
+        "mae": 0.168,
+        "within1": 1,
+        "within3": 1,
+        "max_err": 3.875,
+        "coverage_of_valid_cells": 0.996
+      }
+    }
+  },
+  "comparison_baselines": {
+    "note": "every future sheet-segmentation report must carry these side by side",
+    "constant_r67": {
+      "within3": 0.532,
+      "mae": 3.398
+    },
+    "constant_r68": {
+      "within3": 0.2777,
+      "mae": 6.46
+    },
+    "hreg_run4": {
+      "r67": {
+        "within3": 0.8295,
+        "mae_vox": 2.458
+      },
+      "r68": {
+        "within3": 0.4362,
+        "mae_vox": 6.269
+      }
+    },
+    "delta_of_hreg_run4_over_constant": {
+      "r67_within3": 0.3,
+      "r68_within3": 0.16
+    },
+    "reading": "the height-regression arm mostly learned R67's geometry prior; it did not read the sheet"
+  },
+  "protocol": [
+    "predict surface_mask probability volume",
+    "decode along height_axis per plane cell with a weighted mean coordinate (soft-argmax); interpolate empty cells",
+    "compare |pred - height_map| only on height_valid cells; report within-3, MAE per scroll and aggregate",
+    "self-check first: GT mask through the same decode path must give within-1 ~= 1.000 and MAE ~= 0.2",
+    "always report the constant baselines and hreg_run4 alongside"
+  ],
+  "self_gate": {
+    "rule": "both R67 and R68 within-3 >= 0.65 AND MAE <= 3.0 vox",
+    "met": false,
+    "reason": "no sheet-segmentation model has been trained yet; only the target expressibility (diag47) is established"
+  },
+  "boundaries": [
+    "crop <= 2.5 mm; crop-internal voxels only; no external mesh; no second image channel",
+    "GP13 reserved highest-z region: not for training; reserved-volume use stays read/score-restricted",
+    "R67/R68 evaluation-only (no training, fine-tuning, distillation, threshold tuning)",
+    "no frozen release artefact modified; no submission form filed by this work"
+  ],
+  "conclusions": [
+    "the height-regression form of the surface task is superseded by 3D sheet segmentation",
+    "the supervised pool already carries the exact target pair (image, surface_mask), so the reframing needs no new labels",
+    "the target ceiling is 0.23 vox MAE (diag47) -> any future gap is model-form/domain shift, not label error",
+    "R68 is the gate-defining scroll: constant baseline 0.2777 and hreg_run4 0.4362 both fail the 0.65 gate",
+    "no attainment claim; no ink/letter/text read"
+  ],
+  "limitations": [
+    "diag47 sampled 5 crops per group, not all 60 eval crops",
+    "diag45 sampled 24 patches per scroll over 5 scrolls, not the full pool",
+    "diag46 baselines are crop-local constants; they are an upper bound for image-free predictors, not a model",
+    "sheet-segmentation feasibility from CT is untested at this point"
+  ]
+}

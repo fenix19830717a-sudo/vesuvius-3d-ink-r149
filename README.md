@@ -40,15 +40,20 @@ exact training-data coordinates, licenses/notices, and reproducible dev/cross-sc
   (`ckpt_012000_adapted.pth`), then fine-tuned 1000 steps (FP32, batch 1, seed 42, SGD lr 1e-3) on
   791 spatially-selected PHercParis4 w00 patches (x-center outside [6244, 7256) level2 voxels;
   dev holdout = 114 patches x-center [6500, 7000); buffer 75 patches excluded).
-- Selected candidate: `weights/candidate_model.pth` = **v4** (`extra867_ft_s42_500`), built from the
-  v2 `weight_dice=1.0` fine-tune (ckpt250) with 500 additional steps on 867 extra public PHercParis4
-  patches (`training/extra867_train_patches.json`, `training/finetune_extra867.py`,
-  `evidence/v3_multisegment_report.json`). Full checkpoint SHA256 `6d81b5c2…60ee56`; model-only
-  (the file used for inference) SHA256 `4c3b3074…eda833`.
-  Rationale (same evaluation protocol, same candidate eval script, pooled numbers): dev AUROC 0.95698
-  (D1 0.95732); R67 0.551378 / 0.527463 (D1 0.546428 / 0.514118); R68 0.828420 / 0.479820
-  (D1 0.818218 / 0.430147) — v4 is no worse on any set and gains R68 AUPRC +0.0497 / AUROC +0.0102.
-  D1 (ckpt250, `154ee733…f5c7f5`) is history only; checkpoints remain in `../train_ext/run_1k/` for audit.
+- Selected candidate: `weights/candidate_model.pth` = **v4** (file name `extra867_ft_s42_500` kept for
+  provenance), built from the v3 line (v2 `weight_dice=1.0` ckpt250 + 500 steps on 867 extra public
+  PHercParis4 patches; `training/finetune_extra867.py`, `evidence/v3_multisegment_report.json`) with
+  **1000 further steps** (seed 42, SGD lr 5e-5, momentum 0.9, wd 1e-4, batch 1, custom BCE+Dice, random
+  y/x flips) on **all 14,298 extra public PHercParis4 patches** (7 public segments, per-segment counts
+  in `evidence/extra_public_segments_manifest.json`) + 300 cached w00 train patches (50/50 balanced).
+  Full checkpoint SHA256 `6d81b5c2…60ee56`; model-only (the file used for inference) SHA256 `4c3b3074…eda833`.
+  Diagnostics (same candidate eval script, pooled, dev only): v4 dev AUROC / AUPRC 0.95698 / 0.93280
+  (D1 0.957322 / 0.933511 — flat, −0.0003 / −0.0007); R67 0.55470 / 0.52975 (D1 0.546428 / 0.514118);
+  R68 0.83048 / 0.49332 (D1 0.818218 / 0.430147) — v4 is no worse on any set and gains R68 AUPRC +0.0632 /
+  AUROC +0.0123 (R67 +0.0083 / +0.0156). Seed-43 replication: dev 0.95657 / 0.93185, R67 0.55357 /
+  0.53036, R68 0.83508 / 0.49630. Reports: `evidence/v4_fullms_report.json`,
+  `evidence/v3_multisegment_report.json`. D1 (ckpt250, `154ee733…f5c7f5`) is history only; checkpoints
+  remain in `../train_ext/run_1k/` for audit.
 
 ## Contents
 
@@ -117,7 +122,7 @@ The wrapper reconstructs `weights/candidate_model_model_only.pt` from `weights/p
 ## Additional diagnostics and engineering documentation
 
 - `training/CLOUD_MULTI_SEGMENT_PLAN.md` — cloud GPU multi-segment data inventory (6 converted extra segments, 10,985 patches, segment7 5.6B pixels), admission gates, split/disk plan (planning only, no run).
-- `evidence/v3_multisegment_report.json` + `training/extra867_train_patches.json` — current v4 candidate (multi-segment fine-tune from 867 extra public PHercParis4 patches) and seed43 replication; extra diagnostics training-contaminated.
+- `evidence/v3_multisegment_report.json` + `training/extra867_train_patches.json` — current v4 candidate (full-multisegment fine-tune: all 14,298 extra public PHercParis4 patches + 300 w00) and seed43 replication; extra diagnostics training-contaminated.
 - `training/GPU_RUN3_DICE_REPORT.md` — v2 candidate: `weight_dice=1.0` ablation, seed42/seed43 replication, cross-scroll metrics, real reserved-crop smoke.
 - `training/GPU_RUN2_REPORT.md` — GPU run2 ablations (later source, lower LR, no-aug, soups): all rejected under cross-scroll gate; D1 ckpt250 retained.
 - `evidence/extra_public_segments_manifest.json` — source URLs, mesh hashes and patch counts for the 7 extra public PHercParis4 segments.

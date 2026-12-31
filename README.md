@@ -1,7 +1,8 @@
 # Vesuvius 3D Ink — R149 Stage Candidate (PUBLIC MIRROR)
 
 This public repository mirrors the frozen R149 stage submission package (local package SHA256SUMS
-`8bbd149a246ead48537ca4cb1dc26a81bed856117563a6e7ce537bb62a8ea2eb`). It contains the pure-CT
+`8bbd149a246ead48537ca4cb1dc26a81bed856117563a6e7ce537bb62a8ea2eb` as frozen 2026-12-19; docs-only
+license/notice edits on 2026-12-31 moved the manifest to `414507b3ed7162e50fff62ea3449bbf8c3650207bc29549654b78bd3347a6e67`). It contains the pure-CT
 single-channel 3D U-Net inference script (`candidate_infer.py`), model config, training-data
 coordinate manifest (791 train / 114 dev / 75 buffer patches of PHercParis4 w00 level2), DEV-only
 evaluation evidence, upstream Villa model code (`vendor/villa`, MIT), and tests. The candidate weight
@@ -129,4 +130,5 @@ The wrapper reconstructs `weights/candidate_model_model_only.pt` from `weights/p
 - **E1 label semantics + decode protocol (R150, 2026-12-31)** - pool GT is dense and rough while the external eval GT is sparse and near-planar;
   supervised decode selection is refuted; a pre-registered frozen-rule protocol and a target-semantics-matched run are in progress.
   See `docs/E1_LABEL_SEMANTICS_AND_DECODE_PROTOCOL.md` (no gate pass claimed).
+
 

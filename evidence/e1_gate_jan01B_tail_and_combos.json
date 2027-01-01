@@ -1,0 +1,299 @@
+{
+ "generated": "2027-01-01 19:38:56",
+ "note": "E1 surface height-field gate evals 2027-01-01 (single arms run14-17 + ensembles E4-E10). Frozen-rule gate: R67 and R68 both w3_nw>=0.65 and mae_nw<=3.0. DEV evidence only; not an ink claim.",
+ "gates": {
+  "ens_E4_5seed": {
+   "gate": {
+    "r67": {
+     "n_crops": 30,
+     "w3": 0.9204,
+     "mae": 1.2541,
+     "w3_nw": 0.9252,
+     "mae_nw": 1.2293
+    },
+    "r68": {
+     "n_crops": 30,
+     "w3": 0.625,
+     "mae": 3.0524,
+     "w3_nw": 0.652,
+     "mae_nw": 2.8427
+    },
+    "pass": true
+   },
+   "winner": "local4+quad_rob",
+   "winner_S": 1.2111,
+   "ckpts": [
+    "ckpt_run9_quadrob_tilt40_final.pt",
+    "ckpt_run10_quadrob_tilt60_final.pt",
+    "ckpt_run12_quadrob_tilt60_s12_final.pt",
+    "ckpt_run14_quadrob_tilt60_s14_final.pt",
+    "ckpt_run15_quadrob_tilt60_s15_final.pt"
+   ],
+   "target_reg": "quad_rob"
+  },
+  "ens_E5_mix": {
+   "gate": {
+    "r67": {
+     "n_crops": 30,
+     "w3": 0.921,
+     "mae": 1.2375,
+     "w3_nw": 0.9257,
+     "mae_nw": 1.2138
+    },
+    "r68": {
+     "n_crops": 30,
+     "w3": 0.6097,
+     "mae": 3.1853,
+     "w3_nw": 0.6371,
+     "mae_nw": 2.9772
+    },
+    "pass": false
+   },
+   "winner": "local4+quad_rob",
+   "winner_S": 1.2049,
+   "ckpts": [
+    "ckpt_run9_quadrob_tilt40_final.pt",
+    "ckpt_run10_quadrob_tilt60_final.pt",
+    "ckpt_run12_quadrob_tilt60_s12_final.pt",
+    "ckpt_run16_quadrob_tilt80_s16_final.pt",
+    "ckpt_run17_quadrob_tilt60_farw1_s17_final.pt"
+   ],
+   "target_reg": "quad_rob"
+  },
+  "ens_E6_7mix": {
+   "gate": {
+    "r67": {
+     "n_crops": 30,
+     "w3": 0.9191,
+     "mae": 1.261,
+     "w3_nw": 0.924,
+     "mae_nw": 1.2352
+    },
+    "r68": {
+     "n_crops": 30,
+     "w3": 0.6155,
+     "mae": 3.1795,
+     "w3_nw": 0.6432,
+     "mae_nw": 2.9454
+    },
+    "pass": false
+   },
+   "winner": "local4+quad_rob",
+   "winner_S": 1.2054,
+   "ckpts": [
+    "ckpt_run9_quadrob_tilt40_final.pt",
+    "ckpt_run10_quadrob_tilt60_final.pt",
+    "ckpt_run12_quadrob_tilt60_s12_final.pt",
+    "ckpt_run14_quadrob_tilt60_s14_final.pt",
+    "ckpt_run15_quadrob_tilt60_s15_final.pt",
+    "ckpt_run16_quadrob_tilt80_s16_final.pt",
+    "ckpt_run17_quadrob_tilt60_farw1_s17_final.pt"
+   ],
+   "target_reg": "quad_rob"
+  },
+  "run14_quadrob_tilt60_s14": {
+   "gate": {
+    "r67": {
+     "n_crops": 30,
+     "w3": 0.9113,
+     "mae": 1.352,
+     "w3_nw": 0.9176,
+     "mae_nw": 1.3175
+    },
+    "r68": {
+     "n_crops": 30,
+     "w3": 0.6454,
+     "mae": 3.0463,
+     "w3_nw": 0.6723,
+     "mae_nw": 2.7647
+    },
+    "pass": true
+   },
+   "winner": "local4+quad_rob",
+   "winner_S": 1.1994,
+   "ckpts": [
+    "ckpt_run14_quadrob_tilt60_s14_final.pt"
+   ],
+   "target_reg": "quad_rob"
+  },
+  "run15_quadrob_tilt60_s15": {
+   "gate": {
+    "r67": {
+     "n_crops": 30,
+     "w3": 0.9121,
+     "mae": 1.2874,
+     "w3_nw": 0.9171,
+     "mae_nw": 1.2604
+    },
+    "r68": {
+     "n_crops": 30,
+     "w3": 0.6077,
+     "mae": 3.2643,
+     "w3_nw": 0.6366,
+     "mae_nw": 3.0085
+    },
+    "pass": false
+   },
+   "winner": "local4+quad_rob",
+   "winner_S": 1.1969,
+   "ckpts": [
+    "ckpt_run15_quadrob_tilt60_s15_final.pt"
+   ],
+   "target_reg": "quad_rob"
+  },
+  "run16_quadrob_tilt80_s16": {
+   "gate": {
+    "r67": {
+     "n_crops": 30,
+     "w3": 0.9165,
+     "mae": 1.2826,
+     "w3_nw": 0.9215,
+     "mae_nw": 1.2574
+    },
+    "r68": {
+     "n_crops": 30,
+     "w3": 0.6097,
+     "mae": 3.213,
+     "w3_nw": 0.6412,
+     "mae_nw": 2.9455
+    },
+    "pass": false
+   },
+   "winner": "local4+quad_rob",
+   "winner_S": 1.1692,
+   "ckpts": [
+    "ckpt_run16_quadrob_tilt80_s16_final.pt"
+   ],
+   "target_reg": "quad_rob"
+  },
+  "run17_quadrob_tilt60_farw1_s17": {
+   "gate": {
+    "r67": {
+     "n_crops": 30,
+     "w3": 0.9147,
+     "mae": 1.2628,
+     "w3_nw": 0.9199,
+     "mae_nw": 1.2363
+    },
+    "r68": {
+     "n_crops": 30,
+     "w3": 0.5582,
+     "mae": 3.5893,
+     "w3_nw": 0.5884,
+     "mae_nw": 3.3162
+    },
+    "pass": false
+   },
+   "winner": "local4+quad_rob",
+   "winner_S": 1.1848,
+   "ckpts": [
+    "ckpt_run17_quadrob_tilt60_farw1_s17_final.pt"
+   ],
+   "target_reg": "quad_rob"
+  },
+  "ens_E7_14_13": {
+   "gate": {
+    "r67": {
+     "n_crops": 30,
+     "w3": 0.9162,
+     "mae": 1.2971,
+     "w3_nw": 0.9216,
+     "mae_nw": 1.268
+    },
+    "r68": {
+     "n_crops": 30,
+     "w3": 0.6196,
+     "mae": 2.9896,
+     "w3_nw": 0.6479,
+     "mae_nw": 2.7532
+    },
+    "pass": false
+   },
+   "winner": "local4+quad_rob",
+   "winner_S": 1.2066,
+   "ckpts": [
+    "ckpt_run14_quadrob_tilt60_s14_final.pt",
+    "ckpt_run13_quadrob_tilt60_s13_final.pt"
+   ],
+   "target_reg": "quad_rob"
+  },
+  "ens_E8_14_12": {
+   "gate": {
+    "r67": {
+     "n_crops": 30,
+     "w3": 0.9182,
+     "mae": 1.2914,
+     "w3_nw": 0.9234,
+     "mae_nw": 1.2635
+    },
+    "r68": {
+     "n_crops": 30,
+     "w3": 0.6204,
+     "mae": 3.1044,
+     "w3_nw": 0.6468,
+     "mae_nw": 2.8529
+    },
+    "pass": false
+   },
+   "winner": "local4+quad_rob",
+   "winner_S": 1.204,
+   "ckpts": [
+    "ckpt_run14_quadrob_tilt60_s14_final.pt",
+    "ckpt_run12_quadrob_tilt60_s12_final.pt"
+   ],
+   "target_reg": "quad_rob"
+  },
+  "ens_E9_14_15": {
+   "gate": {
+    "r67": {
+     "n_crops": 30,
+     "w3": 0.9142,
+     "mae": 1.3026,
+     "w3_nw": 0.9196,
+     "mae_nw": 1.2726
+    },
+    "r68": {
+     "n_crops": 30,
+     "w3": 0.6274,
+     "mae": 3.2325,
+     "w3_nw": 0.6544,
+     "mae_nw": 2.9381
+    },
+    "pass": true
+   },
+   "winner": "local4+quad_rob",
+   "winner_S": 1.2014,
+   "ckpts": [
+    "ckpt_run14_quadrob_tilt60_s14_final.pt",
+    "ckpt_run15_quadrob_tilt60_s15_final.pt"
+   ],
+   "target_reg": "quad_rob"
+  },
+  "ens_E10_14_10": {
+   "gate": {
+    "r67": {
+     "n_crops": 30,
+     "w3": 0.9146,
+     "mae": 1.2937,
+     "w3_nw": 0.92,
+     "mae_nw": 1.2647
+    },
+    "r68": {
+     "n_crops": 30,
+     "w3": 0.6283,
+     "mae": 3.155,
+     "w3_nw": 0.6535,
+     "mae_nw": 2.9088
+    },
+    "pass": true
+   },
+   "winner": "local4+quad_rob",
+   "winner_S": 1.2085,
+   "ckpts": [
+    "ckpt_run14_quadrob_tilt60_s14_final.pt",
+    "ckpt_run10_quadrob_tilt60_final.pt"
+   ],
+   "target_reg": "quad_rob"
+  }
+ }
+}

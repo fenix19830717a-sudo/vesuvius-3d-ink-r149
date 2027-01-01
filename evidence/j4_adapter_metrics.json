@@ -1,0 +1,99 @@
+{
+  "schema": "r149_j4_adapter_metrics_20270101",
+  "scope": "dev diagnostic; PHerc0139 non-reserved scroll; window C held out; no prize claim",
+  "checkpoint_init": {
+    "path": "outputs/jan2027/j4_v4_weights/candidate_model_model_only.pt",
+    "sha256": "4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833"
+  },
+  "window_c": {
+    "provenance": "PHerc0139 w016 window C (9.362 um), origin z 6656 y 2944 x 3200, shape 192x320x384; eval cache n=1,537,784 (pos 534,316)",
+    "rows": [
+      {
+        "ckpt": "v4_baseline",
+        "k1_auroc": 0.4337,
+        "k1_auprc": 0.3146,
+        "k1_ba": 0.4936,
+        "k1_macro_f1": 0.4413
+      },
+      {
+        "ckpt": "runA_step200",
+        "k1_auroc": 0.606,
+        "k1_auprc": 0.4423,
+        "k1_ba": 0.585,
+        "k1_macro_f1": 0.5869
+      },
+      {
+        "ckpt": "runA_step400",
+        "k1_auroc": 0.624,
+        "k1_auprc": 0.4565,
+        "k1_ba": 0.598,
+        "k1_macro_f1": 0.6
+      },
+      {
+        "ckpt": "runB_step200",
+        "k1_auroc": 0.6272,
+        "k1_auprc": 0.4556,
+        "k1_ba": 0.6013,
+        "k1_macro_f1": 0.6031
+      },
+      {
+        "ckpt": "runB_step400",
+        "k1_auroc": 0.6385,
+        "k1_auprc": 0.4656,
+        "k1_ba": 0.6063,
+        "k1_macro_f1": 0.6067
+      },
+      {
+        "ckpt": "runB_step600",
+        "k1_auroc": 0.6387,
+        "k1_auprc": 0.4671,
+        "k1_ba": 0.6068,
+        "k1_macro_f1": 0.6069
+      },
+      {
+        "ckpt": "runB_step800",
+        "k1_auroc": 0.6381,
+        "k1_auprc": 0.4674,
+        "k1_ba": 0.6067,
+        "k1_macro_f1": 0.6069
+      }
+    ],
+    "saturated": true,
+    "saturation_auroc": 0.6387
+  },
+  "cross_scroll": {
+    "script": "outputs/round149-20261219/train_ext/eval_cross_scroll_candidate.py",
+    "rows": [
+      {
+        "ckpt": "v4",
+        "r67": {
+          "auroc": 0.5547,
+          "auprc": 0.5297,
+          "ba": 0.5308
+        },
+        "r68": {
+          "auroc": 0.8305,
+          "auprc": 0.4933,
+          "ba": 0.713
+        }
+      },
+      {
+        "ckpt": "adapter_B800",
+        "r67": {
+          "auroc": 0.5191,
+          "auprc": 0.5024,
+          "ba": 0.5005
+        },
+        "r68": {
+          "auroc": 0.7805,
+          "auprc": 0.3599,
+          "ba": 0.6603
+        }
+      }
+    ],
+    "r67_improved_crops": 13,
+    "r67_crops": 30,
+    "r68_two_class_crops": 7
+  },
+  "conclusion": "adaptation real on same scroll (0.4337 -> 0.6387 saturating); no cross-scroll transfer (R67 -0.036, R68 -0.050); scroll-specific diagnostic only"
+}

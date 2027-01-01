@@ -108,3 +108,89 @@ param mismatch/z-range/>2.5mm rejection.
 - Seed-43 replication run and additional checkpoints are kept in `../train_ext/run_1k_s43/` (completed; see
   `SUBMISSION_STAGE_STATUS.md` and `evidence/*s43*`).
 - D2 geometry-auxiliary arm was not part of this stage package selection; a separate training run is in progress outside this package and will be reported separately. No claim of readable letters, official attainment, or gold.
+
+---
+
+# WRITEUP addendum — January 2027 (v4 candidate, pre-submission)
+
+Status: evidence addendum prepared 2027-01-01. This section is appended to WRITEUP.md.
+No official attainment claim is made. All numbers are reproductions on public data with the
+shipped v4 model-only weights (SHA256 4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833,
+407,914,179 bytes).
+
+## 9.1 Cross-scroll transfer at evaluation resolution (R1) — measured, negative
+
+The candidate v4 was fine-tuned on PHerc. Paris 4 at level 2 of the 2.400 µm scan
+(downsample factor 4, nominal 9.6 µm) — the same resolution band as the evaluation scrolls
+(8.64 / 9.362 µm). The earlier internal note that called this a "4.8 µm -> 9 µm resolution
+shift" was a mis-remembering of the pyramid level and is withdrawn: resolution is NOT the
+variable under test here.
+
+The open question was instead whether v4 transfers to a labelled window of a scroll it never
+saw. We measured it on PHerc. 0139 window w016 (9.362 µm, official ink labels +
+supervision mask, correct r2 alignment), v4 model-only weights, no tuning:
+
+| quantity | value |
+|---|---|
+| volume / window | PHerc. 0139, 9.362 µm, w016 (window C) |
+| eval voxels | 1,537,784 (supervision-mask coverage 0.1426) |
+| metrics (v4 model-only, no tuning) | AUROC 0.4337 / AUPRC 0.3146 / BA 0.4936 / macro-F1 0.4413 |
+| dev reference (same scroll w00, unseen-x dev split) | AUROC 0.957 |
+| already-known cross-scroll R67 (PHerc.0500P2) | AUROC 0.5547 |
+| already-known cross-scroll R68 (PHerc.0841B) | AUROC 0.8305 |
+| delta vs dev | −0.5233 |
+
+Interpretation: v4 transfers poorly and **unevenly** across scrolls (0.43 on PHerc.0139
+w016, 0.55 on R67, 0.83 on R68, 0.96 on its own dev). Resolution is not the variable;
+the variance is scroll-level (contrast / ink visibility / scan character). The candidate
+is not usable as-is on unseen evaluation scrolls; this is a disclosed limitation, not a fix.
+No per-scroll tuning was applied.
+
+Reproduce: `outputs/jan2027/j1_res_transfer/EVAL_README.md` (3 steps), evidence
+`eval_v4c_raw.json` + `res_transfer_0139w016.json`.
+
+## 9.2 Whole-volume runtime (R3) — measured
+
+Measured on V100 32 GB, FP32, batch 1: **0.3789 s/patch** (dev 114 patches, 43.2 s).
+Extrapolated (single-patch throughput × tile count):
+
+| volume | tiles (level 2) | estimated wall time |
+|---|---|---|
+| PHerc. 0139 full | 5,559,116 | ≈ 585 h (24.4 d) |
+| PHerc. 0139 z-ROI 256 layers | — | ≈ 6.70 h |
+| PHerc. Paris 4 level 2 full | 7,629,017 | ≈ 803 h (33.5 d) |
+
+These are extrapolations from measured per-patch throughput, not full-scroll runs.
+Evidence: `outputs/jan2027/j3_overlap_timing/RUNTIME_ESTIMATE.md`.
+
+## 9.3 Training-data vs reserved regions (R4) — audited, knowingly UNKNOWN_cross_scan
+
+We audited all 980 source / 791 train patches against the 2027 Grand Prize reserved set
+(highest-z third of each listed 8–9 µm scroll volume, plus any other scan covering the same
+physical region). Findings:
+
+- Training used exactly one scroll, PHerc. Paris 4 (w00_20231016151002); no GP13-listed scroll
+  appears in the manifest.
+- PHerc. Paris 4 is **not** in the 13-scroll GP13 list, so the volume-scoped reserved set
+  contains no Paris 4 region; the volume-level intersection is empty by definition.
+- The remaining clause — "same physical region at any resolution" — can only be refuted by
+  cross-scan registration against every listed volume. No registration files / shared fiducials
+  are present in the repo, so the audit records **UNKNOWN_cross_scan** (not a silent PASS).
+- Disclosure: all 980 patches lie in the highest third of Paris 4's **own** z range
+  (z index ≥ 12630 of 18946). Because Paris 4 is not a listed volume the rule does not reserve
+  it; the overlap is reported so the committee can judge intent.
+
+Evidence: `outputs/jan2027/j3_overlap_timing/RESERVED_OVERLAP_AUDIT.json` (verdict, unknowns,
+per-bbox checks) and the coordinate mapping in `map_native_bbox.py`.
+
+## 9.4 Surface height-field arm — development evidence
+
+See SURFACE_HEIGHTFIELD_DEV.md for the full surface-prediction line (a separate experiment,
+not part of the shipped ink weights). Latest state is recorded in `evidence/surface_hreg_dev.json`.
+Gate for that arm: both held-out scrolls r67 and r68 must simultaneously reach within-3 ≥0.65
+and height MAE ≤3.0. Current status is reported honestly in that file; it is not an ink claim.
+
+## 9.5 Boundaries
+
+No reading / letter attainment is claimed. No reserved-region reading is reported.
+Every number above is reproducible from the public repo and the cited files.

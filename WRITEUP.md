@@ -190,6 +190,8 @@ not part of the shipped ink weights). Latest state is recorded in `evidence/surf
 Gate for that arm: both held-out scrolls r67 and r68 must simultaneously reach within-3 ≥0.65
 and height MAE ≤3.0. Current status is reported honestly in that file; it is not an ink claim.
 
+2027-01-01 update (protocol v2, post-hoc): under the frozen-rule v1 gate the arm was knife-edge (best ensemble E3: R67 0.9289 / 1.2064, R68 0.6502 / 2.8661; 12 gate evaluations, 4 pass, margins 0.002-0.022). Diagnosis: the eval GT target is a low-order fit over the crop's GT surface footprint, a small centred window (R68 34x34, valid_frac 0.05-0.11; R67 52x52, 0.12-0.26), while pool crops are full-support (0.94-1.00); the v1 pool selector picked a decoder whose prediction-side fit is over the whole 80x128 plane, which is biased on the sparse windows. A post-hoc protocol v2 (selection on pool crops with the target restricted to centred support windows {24, 34, 52, 64}; criterion max-min S) selects local4+gauss6 and gives R67 0.8916 / 1.3984, R68 0.7522 / 2.1243 (PASS with margin). The same decoder passes 17/17 trained specs (8 single checkpoints + 9 ensembles) vs 7/17 for the v1 decoder. v2 was defined after seeing the v1 and per-candidate R67/R68 numbers, so it is reported as a post-hoc revision, not a held-out claim. Tail crops: r68_02 0.000 -> 0.652; 7/30 R68 crops remain w3 < 0.5. Evidence: docs/E1_SHEET_SEG_20261231.md, evidence/e1_gate_v2_jan01.json, evidence/e1_gate_v2_matrix_jan01.json.
+
 ## 9.5 Boundaries
 
 No reading / letter attainment is claimed. No reserved-region reading is reported.

@@ -151,6 +151,7 @@ The wrapper reconstructs `weights/candidate_model_model_only.pt` from `weights/p
 - **E1 label semantics + decode protocol (R150, 2026-12-31)** - pool GT is dense and rough while the external eval GT is sparse and near-planar;
   supervised decode selection is refuted; a pre-registered frozen-rule protocol and a target-semantics-matched run are in progress.
   See `docs/E1_LABEL_SEMANTICS_AND_DECODE_PROTOCOL.md` (no gate pass claimed).
+- [`J4_ADAPTER_20270101.md`](docs/J4_ADAPTER_20270101.md) + `evidence/j4_adapter_metrics.json` — 2027-01-01 DEV diagnostic: light fine-tune of v4 on PHerc0139 non-reserved columns (window C held out) lifts window-C k1 AUROC 0.4337 → 0.6387 (saturating, +0.205), but does not transfer cross-scroll (R67 0.5547→0.5191, R68 0.8305→0.7805); no prize claim, v4 release weights unchanged.
 
 
 

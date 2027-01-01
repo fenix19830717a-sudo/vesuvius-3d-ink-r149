@@ -192,7 +192,22 @@ and height MAE ≤3.0. Current status is reported honestly in that file; it is n
 
 2027-01-01 update (protocol v2, post-hoc): under the frozen-rule v1 gate the arm was knife-edge (best ensemble E3: R67 0.9289 / 1.2064, R68 0.6502 / 2.8661; 12 gate evaluations, 4 pass, margins 0.002-0.022). Diagnosis: the eval GT target is a low-order fit over the crop's GT surface footprint, a small centred window (R68 34x34, valid_frac 0.05-0.11; R67 52x52, 0.12-0.26), while pool crops are full-support (0.94-1.00); the v1 pool selector picked a decoder whose prediction-side fit is over the whole 80x128 plane, which is biased on the sparse windows. A post-hoc protocol v2 (selection on pool crops with the target restricted to centred support windows {24, 34, 52, 64}; criterion max-min S) selects local4+gauss6 and gives R67 0.8916 / 1.3984, R68 0.7522 / 2.1243 (PASS with margin). The same decoder passes 17/17 trained specs (8 single checkpoints + 9 ensembles) vs 7/17 for the v1 decoder. v2 was defined after seeing the v1 and per-candidate R67/R68 numbers, so it is reported as a post-hoc revision, not a held-out claim. Tail crops: r68_02 0.000 -> 0.652; 7/30 R68 crops remain w3 < 0.5. Evidence: docs/E1_SHEET_SEG_20261231.md, evidence/e1_gate_v2_jan01.json, evidence/e1_gate_v2_matrix_jan01.json.
 
-## 9.5 Boundaries
+## 9.5 Adaptation diagnostic on PHerc0139 (J4) — measured, negative cross-scroll
+
+After the J1 transfer failure, a light fine-tune of the v4 weights was run on PHerc0139 columns
+outside the held-out window C (51,851 columns; z 6561..6960, y 2969..3697, x 2601..4235;
+PHerc0139 is not a listed 2027 Grand-Prize or First-Letters scroll; window C labels were never
+used for training or selection). Frozen evaluation on window C (n=1,537,784; k=1):
+v4 0.4337 -> runA 400 steps 0.6240 -> runB 800 steps 0.6381-0.6387 (AUPRC 0.4674, BA 0.6067,
+macro-F1 0.6069 at step 800). Adaptation is real and saturates at ~0.639 (+0.205, ~39% of the
+0.5233 gap); the cause of the ceiling is untested (iteration budget, window-C label geometry,
+or context dependence of the 80x128x128 window). Cross-scroll check with the same evaluation
+script: R67 0.5547->0.5191, R68 0.8305->0.7805 -> the adapted weights do NOT transfer; they are
+a scroll-specific diagnostic only. The shipped v4 weights are unchanged.
+
+Evidence: docs/J4_ADAPTER_20270101.md, evidence/j4_adapter_metrics.json in the public repo;
+local outputs/jan2027/adapter/RESULTS.md, eval_B*.json, cross_scroll/*.json.
+## 9.6 Boundaries
 
 No reading / letter attainment is claimed. No reserved-region reading is reported.
 Every number above is reproducible from the public repo and the cited files.

@@ -1,7 +1,5 @@
 # 3D Ink Detection — Stage Candidate Method Write-up (R149)
 
-> **Current submitted candidate update (2026-12-21, v4)** — public `weights/parts/` mirror the v4 candidate: v3 fine-tuned 1000 steps (SGD lr5e-5, custom BCE+Dice, random y/x flips, seed42) on all 14,298 extra public PHercParis4 patches (7 segments) + 300 cached w00 train patches (50/50 balanced; public CC BY-NC 4.0). Full checkpoint SHA256 `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56`; model-only SHA256 `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833`. Diagnostics vs v3: w00 dev .95698/.93280/.88028 (recovered via w00-balancing); R67 .55470/.52975/.53078; R68 .83048/.49332/.71304; seed43 replication dev .95657/.93185, R67 .55357/.53036, R68 .83508/.49630. Paired bootstrap (both seeds): R68 AUROC significantly improved (seed42 +.0112 CI[+.0065,+.0173]; seed43 +.0192 CI[+.0112,+.0273]); dev/R67 not significantly changed. R67 (~.551) remains an unresolved bottleneck, invariant to data quantity and steps. Historical v3: full `b9892477a4dbd791280139a84dafbd7c49f4085d0ac5adf74fbf1f998ddeac10` / model-only `acbf3b435d5676c07a89d02fd482a3f5fbd014c07c630deefa70c825dbd5f67f`; v2 dice1 `af3a1ef2...` / `a4f5e92c...`; D1 `154ee733...`. The sections below document earlier D1/v2 dev diagnostics; no official/read-text claim.
-
 ## Method
 
 Pure-CT single-channel 3D U-Net (`vesuvius_unet`, autoconfigured 6-stage encoder/decoder,
@@ -20,8 +18,20 @@ then fine-tuned in pure-CT `full_3d` mode for 1000 optimization steps:
   `label_projection_half_thickness=8`, `background_projection_half_thickness=8`, deterministic
   cuDNN off/TF32 off. 1000 iterations finished in 1017 s on one V100-32GB; peak allocated
   12297.98 MiB; gradient health 1000/1000 steps with no non-finite events.
-- Selected checkpoint (historical D1 line, superseded by the v4 banner above): step 250 (SHA256 `154ee733...`);
-  step 500/750/1000 kept in `../train_ext/run_1k/`.
+- Selected / shipped checkpoint: **v4** (seed-42 full-multisegment fine-tune; internal name `extra867_ft_s42_500`
+  kept for file-provenance only) — the v3 line (v2 `weight_dice=1.0` pure-CT ckpt250 + 500 steps on 867 extra
+  public patches, seed 42, lr 5e-5, momentum 0.9, wd 1e-4, batch 1, custom BCE+Dice, random y/x flips;
+  `training/finetune_extra867.py`, `evidence/v3_multisegment_report.json`) further fine-tuned **1000 steps**
+  (seed 42, SGD lr 5e-5, momentum 0.9, wd 1e-4, batch 1, custom BCE+Dice, random y/x flips) on **all 14,298
+  extra public PHercParis4 patches** discovered across 7 public PHercParis4 segments (20230702185753 1504,
+  20230929220926 944, 20231007101619 3313, 20231012184424 4263, 20231031143852 748, 20231106155351 1307,
+  20231210121321 2219) + 300 cached w00 train patches (50/50 balanced) (see `TRAINING_DATA_MANIFEST.md` §1 and §1b,
+  `evidence/extra_public_segments_manifest.json`, `evidence/extra867_train_patches.json`). Shipped file `weights/candidate_model.pth` is the **model-only**
+  extract (`{'model': state_dict}`), 407,914,179 bytes, SHA256
+  `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833`; full training checkpoint SHA256
+  `6d81b5c2aa0425eea766a7cf56373a662a2d2b7cd30868237bb598de6b60ee56` (778 MiB, training provenance only, not
+  shipped). The earlier step-250 candidate D1 (`154ee733...`) and steps 500/750/1000 of the seed-42 pure-CT
+  run are history (`../train_ext/run_1k/`); the tables below record that run, kept for audit.
 
 ## Inference contract compliance
 
@@ -52,7 +62,7 @@ Paired per-patch bootstrap (2000 resamples, seed 42) vs adapted baseline:
 | Checkpoint | Pooled AUROC | Pooled AUPRC | Balanced Acc | Macro AUROC | Per-patch AUROC diff vs base [95% CI] | Pos patches |
 |---|---:|---:|---:|---:|---|---:|
 | baseline `ckpt_012000_adapted` (f281da47) | 0.908982 | 0.851736 | 0.834164 | 0.905050 | — | — |
-| `ckpt_000250` (historical D1; 154ee733) | **0.957322** | **0.933511** | 0.884375 | 0.941631 | **AUROC +0.0366 [+0.0176,+0.0572]; AUPRC +0.0490 [+0.0217,+0.0757]** | 73/110 |
+| `ckpt_000250` (D1, history; 154ee733) | **0.957322** | **0.933511** | 0.884375 | 0.941631 | **AUROC +0.0366 [+0.0176,+0.0572]; AUPRC +0.0490 [+0.0217,+0.0757]** | 73/110 |
 | `ckpt_000500` (64c32af0) | 0.961869 | 0.941393 | 0.892548 | 0.950389 | AUROC +0.0453 [+0.0266,+0.0652]; AUPRC +0.0594 [+0.0319,+0.0862] | 83/110 |
 | `ckpt_000750` (e54b8ca5) | 0.962617 | 0.942784 | 0.892776 | 0.951909 | AUROC +0.0469 [+0.0287,+0.0668]; AUPRC +0.0612 [+0.0342,+0.0879] | 81/110 |
 | `ckpt_001000` (f64aaa2e) | 0.962944 | 0.943194 | 0.893277 | 0.952203 | AUROC +0.0472 [+0.0290,+0.0672]; AUPRC +0.0612 [+0.0343,+0.0876] | 82/110 |
@@ -66,7 +76,17 @@ control rises alongside (0.661->0.713; gap real-minus-control narrows 0.248->0.2
 spatial dev is same-scroll with pretraining exposure; promising but not a fully clean
 held-out-sealed Gate-2 pass. No D2 geometry arm was run.
 
+**Final v4 selection** (same candidate eval protocol, pooled, dev diagnostics only): dev AUROC / AUPRC 0.95698 /
+0.93280 (D1 0.957322 / 0.933511 — flat, −0.0003 / −0.0007); cross-scroll R67 0.55470 / 0.52975 and R68 0.83048 /
+0.49332 (D1 0.546428 / 0.514118 and 0.818218 / 0.430147): no worse on any set, R68 AUPRC +0.0632 / AUROC +0.0123
+(R67 +0.0083 / +0.0156). Seed-43 replication of v4: dev 0.95657 / 0.93185; R67 0.55357 / 0.53036; R68 0.83508 /
+0.49630. Reports in the public repo: `evidence/v3_multisegment_report.json`, `evidence/v4_fullms_report.json`.
+Selection used dev diagnostics only; no official/gold claim.
+
 ### 2) Cross-scroll DEV diagnostics (candidate 80x128x128 native crop, robust_mad; surface point labels)
+
+(Checkpoint rows below are the seed-42 pure-CT run, D1 lineage, kept as history; final v4 pooled numbers are
+in the selection paragraph in §1.)
 
 | Dataset (role) | Checkpoint | Pooled AUROC | Pooled AUPRC | Balanced Acc | Macro AUROC | 2-class crops / >0.5 |
 |---|---|---:|---:|---:|---:|---:|
@@ -104,6 +124,11 @@ param mismatch/z-range/>2.5mm rejection.
 
 - Configs/split/logs/evals in `evidence/`; `pure_ct_finetune.json`, `patches_spatial_split.json`
   (SHA `9d482a10...`), `training_data_manifest.json`.
+- v4 provenance: `evidence/extra_public_segments_manifest.json` (7 public PHercParis4 segments, per-segment
+  discovered patch counts summing to 14,298, label/mesh URLs; its `status` strings describe the earlier
+  discovery stage and are superseded by the v4 training use); `evidence/extra867_train_patches.json` (867
+  extra public patch bboxes of the v3 subset, 7 segments, SHA256 `23d9e0fb...`); repo
+  `training/finetune_extra867.py`, `evidence/v3_multisegment_report.json`, `evidence/v4_fullms_report.json`.
 - Source checkpoint `ckpt_012000.pth` SHA `02325769...`; adapted pure-CT ckpt `f281da47...`.
 - Seed-43 replication run and additional checkpoints are kept in `../train_ext/run_1k_s43/` (completed; see
   `SUBMISSION_STAGE_STATUS.md` and `evidence/*s43*`).

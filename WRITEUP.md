@@ -143,9 +143,9 @@ No official attainment claim is made. All numbers are reproductions on public da
 shipped v4 model-only weights (SHA256 4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833,
 407,914,179 bytes).
 
-## 9.1 Cross-scroll transfer at evaluation resolution (R1) — measured on one 9.362 µm volume, negative
+## 9.1 Cross-scroll transfer at measured 9.362 µm (outside the 8–9 µm evaluation band) — negative
 
-The candidate v4 was fine-tuned on PHerc. Paris 4 at level 2 of the 2.400 µm scan (downsample factor 4, nominal 9.6 µm). The single evaluation-side spacing we measured is 9.362 µm on PHerc. 0139 w016 — one concrete point in the 8–9 µm permit band, not a resampling-calibrated grid and not 8.64 µm. The earlier internal note that called this a "4.8 µm -> 9 µm resolution shift" was a mis-remembering of the pyramid level and is withdrawn: the transfer test below varies scroll, not nominal resolution, and measures a ~2.5 % scale difference from the 9.6 µm training nominal.
+The candidate v4 was fine-tuned on PHerc. Paris 4 at level 2 of the 2.400 µm scan (downsample factor 4, nominal 9.6 µm). The single evaluation-side spacing we measured is 9.362 µm on PHerc. 0139 w016 — a single measured point outside the 8–9 µm evaluation band (OUT-OF-RANGE of YG's strict 8.000–9.000 µm compliance window), not a resampling-calibrated grid and not 8.64 µm. The earlier internal note that called this a "4.8 µm -> 9 µm resolution shift" was a mis-remembering of the pyramid level and is withdrawn: the transfer test below varies scroll, not nominal resolution, and measures a ~2.5 % scale difference from the 9.6 µm training nominal.
 
 The open question was instead whether v4 transfers to a labelled window of a scroll it never
 saw. We measured it on PHerc. 0139 window w016 (9.362 µm, single measured spacing; official ink labels +
@@ -161,7 +161,7 @@ supervision mask, correct r2 alignment), v4 model-only weights, no tuning:
 | already-known cross-scroll R68 (PHerc.0841B) | AUROC 0.8305 |
 | delta vs dev | −0.5233 |
 
-9.362 µm is one measured volume spacing outside the 9.6 µm nominal training grid (SPACING_COMPLIANCE.json, OUT-OF-RANGE); it is not presented as the 8–9 µm evaluation resolution as a whole. 8.64 µm is not a spacing measured in this package.
+9.362 µm is one measured volume spacing outside the 9.6 µm nominal training grid (SPACING_COMPLIANCE.json, OUT-OF-RANGE) and outside the 8–9 µm evaluation band (YG strict compliance: BLOCKED); it is not presented as the 8–9 µm evaluation resolution as a whole. 8.64 µm is not a spacing measured in this package.
 
 Interpretation: v4 transfers poorly and **unevenly** across scrolls (0.43 on PHerc.0139
 w016, 0.55 on R67, 0.83 on R68, 0.96 on its own dev). Resolution is not the variable;

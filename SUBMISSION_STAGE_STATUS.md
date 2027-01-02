@@ -28,7 +28,8 @@
       data; current package states CC BY-NC 4.0 for weights/docs and MIT for code as stage
       declarations, subject to user/legal confirmation.
 - [ ] Full-volume performance not proven (native-grid streaming mock/real small tests only); need
-      full z-range runtime estimate on a real 8-9 um scroll and multi-GPU/optimization if required.
+      full z-range runtime estimate on one real 9.362 um volume (a single 8-9 um-band point, not a full
+      8-9 um benchmark; whole-volume runtime remains an extrapolation) and multi-GPU/optimization if required.
 - [ ] Actual Google Form submission and official email/contact are user actions; not performed here.
       Form draft remains local 0600 under `docs/vesuvius-dsh-20261218/submission/`.
 - [ ] Public repo update: current repo `fenix19830717a-sudo/vesuvius-3d-ink` remains private Round13

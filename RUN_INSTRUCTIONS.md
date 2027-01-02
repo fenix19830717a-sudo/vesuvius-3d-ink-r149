@@ -1,6 +1,6 @@
 # Run Instructions — Stage Candidate `candidate_infer.py`
 
-> Freeze 2027-01-02 (rev T11, 2027-01-02): measured V100 cuda throughput on one real volume (PHerc0139 9.362 µm, non-reserved, a single 8–9 µm-band point, not a full 8–9 µm benchmark) is in `outputs/jan2027/r3_throughput/`. Whole-volume runtime remains an extrapolation from that single measured spacing (WRITEUP §9.2/§9.7).
+> Freeze 2027-01-02 (rev T13, 2027-01-02): measured V100 cuda throughput on one real volume (PHerc0139 9.362 µm, non-reserved; OUT-OF-RANGE of the 8–9 µm evaluation band and of the 9.6 µm training nominal — a single reference point, not an 8–9 µm benchmark) is in `outputs/jan2027/r3_throughput/`. Whole-volume runtime remains an extrapolation from that single measured spacing (WRITEUP §9.2/§9.7).
 
 ## Requirements
 

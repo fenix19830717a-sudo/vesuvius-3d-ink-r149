@@ -143,16 +143,12 @@ No official attainment claim is made. All numbers are reproductions on public da
 shipped v4 model-only weights (SHA256 4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833,
 407,914,179 bytes).
 
-## 9.1 Cross-scroll transfer at evaluation resolution (R1) — measured, negative
+## 9.1 Cross-scroll transfer at evaluation resolution (R1) — measured on one 9.362 µm volume, negative
 
-The candidate v4 was fine-tuned on PHerc. Paris 4 at level 2 of the 2.400 µm scan
-(downsample factor 4, nominal 9.6 µm) — the same resolution band as the evaluation scrolls
-(8.64 / 9.362 µm). The earlier internal note that called this a "4.8 µm -> 9 µm resolution
-shift" was a mis-remembering of the pyramid level and is withdrawn: resolution is NOT the
-variable under test here.
+The candidate v4 was fine-tuned on PHerc. Paris 4 at level 2 of the 2.400 µm scan (downsample factor 4, nominal 9.6 µm). The single evaluation-side spacing we measured is 9.362 µm on PHerc. 0139 w016 — one concrete point in the 8–9 µm permit band, not a resampling-calibrated grid and not 8.64 µm. The earlier internal note that called this a "4.8 µm -> 9 µm resolution shift" was a mis-remembering of the pyramid level and is withdrawn: the transfer test below varies scroll, not nominal resolution, and measures a ~2.5 % scale difference from the 9.6 µm training nominal.
 
 The open question was instead whether v4 transfers to a labelled window of a scroll it never
-saw. We measured it on PHerc. 0139 window w016 (9.362 µm, official ink labels +
+saw. We measured it on PHerc. 0139 window w016 (9.362 µm, single measured spacing; official ink labels +
 supervision mask, correct r2 alignment), v4 model-only weights, no tuning:
 
 | quantity | value |
@@ -164,6 +160,8 @@ supervision mask, correct r2 alignment), v4 model-only weights, no tuning:
 | already-known cross-scroll R67 (PHerc.0500P2) | AUROC 0.5547 |
 | already-known cross-scroll R68 (PHerc.0841B) | AUROC 0.8305 |
 | delta vs dev | −0.5233 |
+
+9.362 µm is one measured volume spacing outside the 9.6 µm nominal training grid (SPACING_COMPLIANCE.json, OUT-OF-RANGE); it is not presented as the 8–9 µm evaluation resolution as a whole. 8.64 µm is not a spacing measured in this package.
 
 Interpretation: v4 transfers poorly and **unevenly** across scrolls (0.43 on PHerc.0139
 w016, 0.55 on R67, 0.83 on R68, 0.96 on its own dev). Resolution is not the variable;
@@ -188,7 +186,7 @@ Extrapolated (single-patch throughput × tile count):
 These are extrapolations from measured per-patch throughput, not full-scroll runs.
 Evidence: `outputs/jan2027/j3_overlap_timing/RUNTIME_ESTIMATE.md`.
 
-## 9.3 Training-data vs reserved regions (R4) — audited, knowingly UNKNOWN_cross_scan
+## 9.3 Training-data vs reserved regions (R4) — audited PASS_by_scroll_identity (v3, 2027-01-02)
 
 We audited all 980 source / 791 train patches against the 2027 Grand Prize reserved set
 (highest-z third of each listed 8–9 µm scroll volume, plus any other scan covering the same
@@ -198,15 +196,10 @@ physical region). Findings:
   appears in the manifest.
 - PHerc. Paris 4 is **not** in the 13-scroll GP13 list, so the volume-scoped reserved set
   contains no Paris 4 region; the volume-level intersection is empty by definition.
-- The remaining clause — "same physical region at any resolution" — can only be refuted by
-  cross-scan registration against every listed volume. No registration files / shared fiducials
-  are present in the repo, so the audit records **UNKNOWN_cross_scan** (not a silent PASS).
-- Disclosure: all 980 patches lie in the highest third of Paris 4's **own** z range
-  (z index ≥ 12630 of 18946). Because Paris 4 is not a listed volume the rule does not reserve
-  it; the overlap is reported so the committee can judge intent.
+- The remaining clause — "same physical region at any resolution" — was audited by scroll identity (v3, 2027-01-02): the 2027 eligibility files name 13 Grand Prize scrolls and 17 First Letters scrolls; PHerc. Paris 4 appears in neither list (prizeEligibility.json contains zero "paris"/"paris4" occurrences), atlasOverlay.json lists it as an independent identifier with no alias and 0 other identifier references. Verdict: **PASS_by_scroll_identity**. No cross-scan registration was performed (registration_files_used = 0), so the residual clause caveat stays disclosed. The v1 verdict UNKNOWN_cross_scan is superseded by v3.
+- Disclosures carried into v3: U4 — all 980 source patches lie in the highest third of Paris 4's own level-2 z range (z index ≥ 12630 of 18946); U2 — the two z-offset readings differ by 3.6672 mm; caveat — no cross-scan registration was performed.
 
-Evidence: `outputs/jan2027/j3_overlap_timing/RESERVED_OVERLAP_AUDIT.json` (verdict, unknowns,
-per-bbox checks) and the coordinate mapping in `map_native_bbox.py`.
+Evidence: outputs/jan2027/j3_overlap_timing/RESERVED_OVERLAP_AUDIT_V3.json (verdict PASS_by_scroll_identity; schema j3_reserved_overlap_audit_v3/1) supersedes RESERVED_OVERLAP_AUDIT.json (v1 UNKNOWN_cross_scan) and RESERVED_OVERLAP_AUDIT_V2.json; coordinate mapping in map_native_bbox.py.
 
 ## 9.4 Surface height-field arm — development evidence
 
@@ -216,6 +209,8 @@ Gate for that arm: both held-out scrolls r67 and r68 must simultaneously reach w
 and height MAE ≤3.0. Current status is reported honestly in that file; it is not an ink claim.
 
 2027-01-01 update (protocol v2, post-hoc): under the frozen-rule v1 gate the arm was knife-edge (best ensemble E3: R67 0.9289 / 1.2064, R68 0.6502 / 2.8661; 12 gate evaluations, 4 pass, margins 0.002-0.022). Diagnosis: the eval GT target is a low-order fit over the crop's GT surface footprint, a small centred window (R68 34x34, valid_frac 0.05-0.11; R67 52x52, 0.12-0.26), while pool crops are full-support (0.94-1.00); the v1 pool selector picked a decoder whose prediction-side fit is over the whole 80x128 plane, which is biased on the sparse windows. A post-hoc protocol v2 (selection on pool crops with the target restricted to centred support windows {24, 34, 52, 64}; criterion max-min S) selects local4+gauss6 and gives R67 0.8916 / 1.3984, R68 0.7522 / 2.1243 (PASS with margin). The same decoder passes 17/17 trained specs (8 single checkpoints + 9 ensembles) vs 7/17 for the v1 decoder. v2 was defined after seeing the v1 and per-candidate R67/R68 numbers, so it is reported as a post-hoc revision, not a held-out claim. Tail crops: r68_02 0.000 -> 0.652; 7/30 R68 crops remain w3 < 0.5. Evidence: docs/E1_SHEET_SEG_20261231.md, evidence/e1_gate_v2_jan01.json, evidence/e1_gate_v2_matrix_jan01.json.
+
+2027-01-02 update: independent-init members seed2301 (R68 0.6183 / 3.035 FAIL) and seed2303 (R68 0.5604 / 3.0619 FAIL) still miss single-member; ensembles that include a tilt3 member pass at R67 w3_nw ≥ 0.9155 / mae_nw ≤ 1.2633 and R68 w3_nw 0.6664–0.6825 / mae_nw 2.4810–2.6999 (PROGRESS_EVIDENCE_V2_20270102.md; e1_tilt3/results.json, e1_tilt3_ext/results.json). R68 keeps 7–9 of 30 crops with w3_nw < 0.5. Historical note: drafting text once called baseline R68 FAIL; the measured baseline v2_run14 is PASS (0.7522 / 2.1243).
 
 ## 9.5 Adaptation diagnostic on PHerc0139 (J4) — measured, negative cross-scroll
 
@@ -236,3 +231,45 @@ local outputs/jan2027/adapter/RESULTS.md, eval_B*.json, cross_scroll/*.json.
 
 No reading / letter attainment is claimed. No reserved-region reading is reported.
 Every number above is reproducible from the public repo and the cited files.
+
+## 9.7 Freeze 2027-01-02 — submission_freeze_20270102 (this copy)
+
+This copy is the frozen pre-submission package. Verification performed 2027-01-02 on this machine:
+
+- `SHA256SUMS` verified **1209/1209 OK**; shipped weight `weights/candidate_model.pth` SHA256
+  `4c3b30747491516ec76bda150aeba66488424bb0b69ca5b7e0ad658eaceda833` (407,914,179 bytes) re-confirmed.
+- Copied from `outputs/round149-20261219/submission_stage_20261219/` via
+  `rsync -a --no-hard-links` (excluding `__pycache__`, `*.pyc`, `*.bak*`, cache dirs). Copy is
+  byte-identical to source on all 1185 kept files (0 differing SHA), 5 excluded files (.bak ×4, .pyc ×1),
+  no hard links (every file `nlink=1`, inodes differ from source).
+- **GAP9 — bbox evidence (CLOSED 2027-01-02):** v4 was fine-tuned on all 14,298 extra-public
+  PHercParis4 patches (7 segments). The full per-patch bbox list is now shipped at
+  `evidence/gap9/extra_public_patches_full_14298.{json,csv}` (+`.sha256`), built deterministically
+  from the seven Dec-19 discovery outputs (input SHA256 verified, per-segment counts
+  1504/944/3313/4263/748/1307/2219; the 867-patch v3 subset is an exact subset). Cross-scan physical
+  regions: scroll-identity audit PASS (v3, §9.3); residual cross-scan registration caveat disclosed. No numbers were invented.
+- **R3 measured throughput (real V100 cuda run, this copy's `candidate_infer.py` + v4; OUT-OF-RANGE
+  reference — PHerc0139 9.362 µm exceeds YG's strict 8.000–9.000 µm):** three identical runs on
+  PHerc0139 9.362 µm (non-reserved scroll), ROI origin (6592, 2880, 3136) shape (384, 448, 512) =
+  0.0723 cm³ (formula 384·448·512·(9.362e-4 cm)³), crop 80×128×128 / stride 40/64/64, 864 tiles,
+  2688 blocks, torch peak GPU 9777.17 MiB (framework value) and nvidia-smi peak 18618 MiB (captured
+  on run3 via timestamped 0.5 s poller, 1445 samples). run1: inference 676.6 s / wall 684.5 s →
+  **0.783 s/patch**, 2.60 h/cm³ (infer) / 2.63 h/cm³ (wall); run2: inference 736.4 s / wall
+  744.5 s → 0.852 s/patch, 2.83 h/cm³ (infer) / 2.86 h/cm³ (wall); run3: inference 781.1 s / wall
+  788.9 s → 0.904 s/patch, 3.00 h/cm³ (infer) / 3.03 h/cm³ (wall); output SHA256 byte-identical
+  across all three runs (`f4f5431d…`). End-to-end (read+forward+blend+write incl fsync) is ≈2× the
+  forward-only 0.3789 s/patch in §9.2, so the §9.2 whole-volume numbers (~585 h) underestimate a
+  real full-volume run (~1209 h ≈ 50 d at the measured end-to-end rate — a theoretical
+  extrapolation, not a whole-volume run). No complete non-reserved 8.000–9.000 µm local input
+  exists, so no strict in-range measurement was possible (BLOCKED; see
+  `outputs/jan2027/r3_throughput/SPACING_COMPLIANCE.json`). Evidence:
+  `outputs/jan2027/r3_throughput/RESULTS.json` + `run_throughput.sh` + `run_r3_nvidia_smi.sh` +
+  per-run manifests. The 474 `reader_missing_chunks` are boundary-tile halo (global tile grid
+  overlaps the ROI by one crop), zero-filled by fill policy, not sparse holes inside the ROI
+  (in_zarr_c is a complete 336/336-chunk block). Local ROI speed is not a whole-volume performance
+  claim. Cumulative GPU occupancy (wall, 3 runs) = 684.5 + 744.5 + 788.9 = 2217.9 s =
+  **0.616 GPUh** (≤ 2 GPUh cap; inference-only sum = 0.609 GPUh; original two runs = 0.397 GPUh).
+- **J4 (PHerc0139 adapter) is diagnostic-only:** runA 400 steps window-C AUROC 0.6240, runB 800
+  steps 0.6381–0.6387; cross-scroll of the adapted weights R67 0.5547→0.5191, R68 0.8305→0.7805 —
+  no transfer, shipped v4 unchanged. Evidence: `outputs/jan2027/adapter/RESULTS.md`,
+  `cross_scroll/*.json`, `eval_*.json`; init `outputs/jan2027/j4_v4_weights/`.
